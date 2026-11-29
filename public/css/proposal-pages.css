@@ -8,7 +8,7 @@
 .page-hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(56px, 7vw, 104px) 0 clamp(64px, 8vw, 112px);
+  padding: clamp(40px, 5vw, 72px) 0 clamp(46px, 6vw, 78px);
   background:
     radial-gradient(780px 520px at 92% 8%, rgba(232, 98, 42, .11), transparent 62%),
     radial-gradient(680px 520px at 4% 96%, rgba(21, 92, 59, .12), transparent 60%),
@@ -81,13 +81,15 @@
 /* ------------------------------------------------------------------
    Blocs partagés
    ------------------------------------------------------------------ */
-.pblock { padding: clamp(64px, 8vw, 116px) 0; }
+.pblock { padding: clamp(46px, 6vw, 80px) 0; }
+.pblock--split { padding: clamp(36px, 4.5vw, 64px) 0; }
+.pblock--split .phead { margin-bottom: 20px; }
 .pblock--soft { background: var(--paper-soft); }
 .phead {
   display: grid;
   gap: 12px;
   max-width: 820px;
-  margin-bottom: clamp(34px, 5vw, 60px);
+  margin-bottom: clamp(24px, 3.5vw, 42px);
 }
 .phead h2 {
   margin: 0;
@@ -98,7 +100,7 @@
   letter-spacing: -.03em;
   color: var(--forest);
 }
-.pblock--logos .phead { margin-bottom: 30px; }
+.pblock--logos .phead { margin-bottom: 22px; }
 .marquee--page { padding: 6px 0; }
 .pblock p { line-height: 1.75; }
 
@@ -106,7 +108,7 @@
 .split-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
-  gap: clamp(36px, 6vw, 90px);
+  gap: clamp(24px, 3.5vw, 52px);
   align-items: center;
 }
 .split-copy { max-width: 65ch; }
@@ -122,7 +124,7 @@
 }
 .split-visual img {
   width: 100%;
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   filter: saturate(.88) contrast(1.03);
   transition: transform 600ms var(--ease-out);
@@ -405,7 +407,7 @@
 }
 
 /* Citations */
-.pblock--quote { padding: clamp(60px, 7vw, 100px) 0; }
+.pblock--quote { padding: clamp(44px, 5vw, 72px) 0; }
 .pquote {
   position: relative;
   max-width: 980px;
@@ -695,7 +697,7 @@ body.lightbox-open { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) {
   .pfilters button:hover { border-color: var(--orange); background: var(--white); }
 }
-.pteam { display: grid; gap: clamp(40px, 5vw, 64px); }
+.pteam { display: grid; gap: clamp(28px, 4vw, 48px); }
 .team-group[hidden],
 .team-card[hidden] { display: none !important; }
 .team-group__head {
@@ -1021,7 +1023,7 @@ body.lightbox-open { overflow: hidden; }
 
 /* Appel final */
 .pcta {
-  padding: clamp(58px, 7vw, 90px) 0;
+  padding: clamp(44px, 5vw, 68px) 0;
   background: var(--forest);
   color: var(--white);
 }
@@ -1066,10 +1068,10 @@ body.lightbox-open { overflow: hidden; }
 }
 
 @media (max-width: 640px) {
-  .page-hero { padding-top: 44px; }
+  .page-hero { padding-top: 36px; }
   .page-hero__title { font-size: clamp(2.7rem, 12vw, 4.2rem); }
   .page-hero__lede { margin-top: 20px; }
-  .pblock { padding: 58px 0; }
+  .pblock { padding: 44px 0; }
   .pcards--wide,
   .pcards--dense,
   .pcards--six,

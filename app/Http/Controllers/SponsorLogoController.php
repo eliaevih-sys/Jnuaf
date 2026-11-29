@@ -28,6 +28,11 @@ class SponsorLogoController extends Controller
 
         $path = Storage::disk('local')->path('sponsors/'.$logo->path);
 
+        // En déploiement, le stockage privé n'est pas versionné : repli sur le fichier public.
+        if (! is_file($path)) {
+            $path = public_path('images/proposal/partners/'.$logo->path);
+        }
+
         abort_unless(is_file($path), 404);
 
 

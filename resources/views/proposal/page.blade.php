@@ -181,7 +181,7 @@
                       <article class="team-card" data-countries="{{ implode('|', $member['countries'] ?? []) }}" data-reveal style="--d: {{ ($j % 4) * 60 }}ms">
                         <div class="team-card__photo">
                           @if (!empty($member['photo']))
-                            <img src="{{ asset($member['photo']) }}" alt="Portrait de {{ $member['name'] }}" loading="lazy">
+                            <img src="{{ asset($member['photo']) }}" alt="Portrait de {{ $member['name'] }}" style="object-position: {{ $member['photo_position'] ?? 'center top' }}" loading="lazy">
                           @else
                             <span aria-hidden="true">{{ $initials }}</span>
                           @endif
