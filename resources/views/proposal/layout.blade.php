@@ -7,8 +7,8 @@
   <meta name="description" content="Site officiel JNUAF — Journée du Numérique au Féminin : programmes, inscriptions, équipe, galerie et actualités.">
   <title>@yield('title', 'Proposition de refonte · JNUAF')</title>
   <link rel="stylesheet" href="{{ asset('fonts/fonts.css') }}?v=1">
-  <link rel="stylesheet" href="{{ asset('css/proposal.css') }}?v=26">
-  <link rel="stylesheet" href="{{ asset('css/proposal-pages.css') }}?v=18">
+  <link rel="stylesheet" href="{{ asset('css/proposal.css') }}?v=25">
+  <link rel="stylesheet" href="{{ asset('css/proposal-pages.css') }}?v=16">
 </head>
 <body class="proposal" id="top">
 

@@ -107,7 +107,6 @@ return array (
         0 => 'Côte d\'Ivoire',
       ),
       'photo' => 'images/proposal/team/08-axelle-fabiola-kouamé.jpg',
-      'photo_position' => 'center 42%',
       'linkedin' => '',
     ),
     8 => 

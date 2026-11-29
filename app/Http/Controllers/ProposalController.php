@@ -21,18 +21,14 @@ class ProposalController extends Controller
         View::share('proposalGallery', $media['gallery']);
         View::share('proposalSiteImages', $media['site']);
 
-        // Logos partenaires : fichiers versionnés dans public/ (déployables), repli sur le stockage privé.
+        // Logos partenaires : base de données en production, fichiers officiels locaux en repli.
         $partnerLogos = [];
         try {
             foreach (\App\Models\SponsorLogo::active()->orderBy('position')->get() as $logo) {
-                $publicFile = 'images/proposal/partners/' . $logo->path;
-                $src = is_file(public_path($publicFile))
-                    ? asset($publicFile)
-                    : route('sponsors.logo', $logo);
                 $partnerLogos[] = [
                     'name' => $logo->name,
                     'url' => $logo->url,
-                    'src' => $src . '?v=' . optional($logo->updated_at)->timestamp,
+                    'src' => route('sponsors.logo', $logo) . '?v=' . optional($logo->updated_at)->timestamp,
                 ];
             }
         } catch (\Throwable $e) {
