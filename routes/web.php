@@ -4,14 +4,13 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\CommitteeApplicationController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PartnerInquiryController;
 use App\Http\Controllers\RegistrationController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminMailboxController;
 
 /* ---------- Site public ---------- */
-Route::get('/', HomeController::class)->name('home');
+Route::get('/', fn () => redirect()->route('proposal'))->name('home');
 
 Route::middleware('throttle:public-forms')->group(function () {
     Route::post('/inscription', [RegistrationController::class, 'store'])->name('registration.store');
@@ -281,6 +280,8 @@ require __DIR__.'/blog.php';
 
 
 
+require __DIR__.'/proposal.php';
+
 Route::get('/carte-info', [\App\Http\Controllers\CardPublicController::class, 'info'])
 
     ->name('card.info');
@@ -319,3 +320,16 @@ Route::middleware(['guest', 'throttle:20,1'])->group(function () {
     \Illuminate\Support\Facades\Route::post('/contact', [\App\Http\Controllers\ChatbotController::class, 'handoff'])->middleware('throttle:5,10')->name('handoff');
 
 });
+
+Route::get('/visites.json', function (\Illuminate\Http\Request $request) {
+    $key = 'site_visit_counted';
+    if (!$request->session()->has($key)) {
+        $day = now()->toDateString();
+        $updated = \Illuminate\Support\Facades\DB::table('site_visits')->where('day', $day)->increment('views');
+        if (!$updated) {
+            \Illuminate\Support\Facades\DB::table('site_visits')->insertOrIgnore(['day' => $day, 'views' => 1]);
+        }
+        $request->session()->put($key, true);
+    }
+    return response()->json(['visits' => (int) \Illuminate\Support\Facades\DB::table('site_visits')->sum('views')]);
+})->middleware('throttle:60,1')->name('visites.json');

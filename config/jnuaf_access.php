@@ -4,9 +4,9 @@
 
 return [
 
-    // Grades de candidature qui ouvrent un acces de connexion. Membre n en ouvre aucun.
+    // Tout grade de candidature accepté ouvre un compte comité.
 
-    'grades' => ['pole_lead', 'city_colead', 'country_lead'],
+    'grades' => ['member', 'pole_lead', 'city_colead', 'country_lead'],
 
 ];
 
