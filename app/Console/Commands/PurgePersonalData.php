@@ -46,7 +46,10 @@ class PurgePersonalData extends Command
         });
 
         // Suppression modèle par modèle : l'événement « deleted » efface CV et lettre du disque.
-        $applications->chunkById(100, fn ($chunk) => $chunk->each->delete());
+        $applications->chunkById(100, fn ($chunk) => $chunk->each(function ($application) {
+            app(\App\Services\PhotoArchiveService::class)->purge('application', (int) $application->id);
+            $application->delete();
+        }));
 
         return self::SUCCESS;
     }

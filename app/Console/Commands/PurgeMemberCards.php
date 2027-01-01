@@ -112,6 +112,8 @@ class PurgeMemberCards extends Command
 
         }
 
+        app(\App\Services\PhotoArchiveService::class)->purge('card', (int) $card->id);
+
 
 
         $card->forceFill([

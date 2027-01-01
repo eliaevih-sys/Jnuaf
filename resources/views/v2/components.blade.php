@@ -1,46 +1,25 @@
-@extends('layouts.v2')
+@extends('proposal.layout')
 
 @section('title', 'Composants v2')
 
 @section('content')
-
-<section>
-
-  <div class="wrap">
-
-    <div class="sec-head">
-
-      <p class="eyebrow">Composants</p>
-
-      <h2>Boutons <span class="o">et cartes</span></h2>
-
-      <p class="lede">Démonstration des composants du design actuel, réutilisés tels quels.</p>
-
-    </div>
-
-    <div class="grid g2">
-
-      <div class="card">
-
-        <h3>Boutons</h3>
-
-        <p><a class="btn btn-green" href="#">Bouton vert</a> <a class="btn btn-orange" href="#">Bouton orange</a></p>
-
-      </div>
-
-      <div class="card">
-
-        <h3>Carte</h3>
-
-        <p class="muted">Exemple de carte avec le style actuel.</p>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
+@php
+  $demoHtml = '<div class="pcards pcards--wide">'
+    . '<article class="pcard"><span class="pcard__icon" aria-hidden="true">◆</span><h3>Boutons</h3><p>'
+    . '<a class="btn btn-primary" href="#">Bouton principal</a> '
+    . '<a class="btn btn-ghost" href="#">Bouton secondaire</a></p></article>'
+    . '<article class="pcard"><span class="pcard__icon" aria-hidden="true">◈</span><h3>Carte</h3>'
+    . '<p>Exemple de carte avec le style de la maquette.</p></article>'
+    . '</div>';
+  $page = [
+    'eyebrow' => 'Design system',
+    'title' => ['Composants', 'v2'],
+    'lead' => 'Démonstration des composants du design, réutilisés tels quels.',
+    'meta' => ['Boutons', 'Cartes', 'Formulaire'],
+    'blocks' => [
+      ['type' => 'html', 'html' => $demoHtml],
+    ],
+  ];
+@endphp
+@include('proposal.partials.page-content', ['page' => $page, 'slug' => 'components'])
 @endsection
-

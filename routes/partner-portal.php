@@ -25,5 +25,8 @@ Route::prefix('espace-partenaire/{token}')->where(['token' => '[a-f0-9]{64}'])
         Route::get('/documents', [PartnerPortalController::class, 'documents'])->name('documents');
         Route::get('/documents/{document}/{mode}', [PartnerPortalController::class, 'file'])
             ->whereNumber('document')->whereIn('mode', ['lire', 'telecharger'])->name('file');
+        Route::post('/logo', [PartnerPortalController::class, 'logo'])->middleware('throttle:5,10')->name('logo');
+        Route::get('/cv', [PartnerPortalController::class, 'cvs'])->name('cvs');
+        Route::get('/cv/{cv}', [PartnerPortalController::class, 'cvFile'])->whereNumber('cv')->middleware('throttle:60,1')->name('cv-file');
         Route::post('/deconnexion', [PartnerPortalController::class, 'logout'])->name('logout');
     });

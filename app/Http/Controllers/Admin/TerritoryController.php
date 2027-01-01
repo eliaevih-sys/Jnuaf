@@ -59,6 +59,8 @@ class TerritoryController extends Controller
             'code' => ['required', 'regex:/^[A-Z]{3}$/', Rule::unique('territories')->ignore($territory)],
             'city' => ['required', 'string', 'max:80'],
             'country' => ['required', 'string', 'max:80'],
+
+            'continent' => ['nullable', Rule::in((array) config('jnuaf_access.continents', []))],
             'capacity' => ['nullable', 'integer', 'min:1', 'max:100000'],
             'position' => ['required', 'integer', 'min:0', 'max:999'],
         ], ['code.regex' => 'Le code doit faire exactement 3 lettres (ex. ABJ).']);

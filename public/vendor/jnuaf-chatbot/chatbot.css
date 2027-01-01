@@ -48,7 +48,7 @@
 
 #jc-panel .jc-err{color:#c92a2a;font-size:13px;margin:6px 0}
 
-@media (max-width:480px){#jc-panel{right:0;bottom:0;width:100vw;max-width:100vw;height:100vh;max-height:100vh;border-radius:0}}
+@media (max-width:480px){#jc-panel{right:12px;bottom:78px;width:calc(100vw - 24px);max-width:calc(100vw - 24px);height:calc(100dvh - 150px);max-height:calc(100dvh - 150px);border-radius:14px}}
 #jc-panel button{font-family:inherit}
 
 #jc-panel .jc-fb button{color:#222;background:#fff}
@@ -57,3 +57,58 @@
 
 #jc-panel .jc-head button{color:#fff;background:none}
 #jc-panel .jc-bot a{color:#1c7ed6;text-decoration:underline;word-break:break-all}
+
+/* Page de conversation dédiée */
+#jc-chat-page {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #f7f7f7;
+}
+
+#jc-panel.jc-page {
+    position: fixed;
+    inset: 0;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    display: flex;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+#jc-panel.jc-page .jc-head {
+    flex: 0 0 auto;
+    padding: 16px 20px;
+}
+
+#jc-panel.jc-page #jc-log {
+    min-height: 0;
+    padding: 18px max(16px, calc((100% - 760px) / 2));
+}
+
+#jc-panel.jc-page form.jc-send {
+    flex: 0 0 auto;
+    padding: 12px max(12px, calc((100% - 760px) / 2));
+}
+
+#jc-panel.jc-page .jc-foot {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+}
+
+#jc-panel.jc-page .jc-msg {
+    max-width: min(85%, 680px);
+}
+
+@media (max-width: 767px) {
+    #jc-toggle {
+        width: 56px;
+        height: 56px;
+    }
+}

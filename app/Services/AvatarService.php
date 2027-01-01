@@ -194,6 +194,17 @@ class AvatarService
 
 
 
+    /** Archive la photo au lieu de la supprimer (remplacement ou retrait par la personne). */
+    public function archive(?string $name, int $userId): void
+    {
+        $path = $this->path($name);
+
+        if ($path && ! app(PhotoArchiveService::class)->archive($path, 'avatar', $userId)) {
+            // Archive impossible : la photo reste en place plutôt que d'être perdue.
+            report(new \RuntimeException('Photo de profil non archivée : '.$name));
+        }
+    }
+
     public function delete(?string $name): void
 
     {

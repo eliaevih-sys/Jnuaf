@@ -27,7 +27,7 @@ class DashboardController extends Controller
         $byProfile = $base()->toBase()->selectRaw('profile, count(*) as total')->groupBy('profile')->pluck('total', 'profile');
 
         $territories = Territory::active()->get()
-            ->when(! $user->isAdmin(), fn ($c) => $c->where('id', $user->territory_id));
+            ->when(! $user->isAdmin(), fn ($c) => $c->whereIn('id', $user->visibleTerritoryIds() ?? []));
 
         return view('admin.dashboard', [
             'total' => $base()->count(),

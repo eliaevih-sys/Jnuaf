@@ -14,6 +14,7 @@ Route::middleware('auth')->group(function () {
 
    Route::post('/admin/profil', [ProfileController::class, 'update'])->middleware('throttle:20,1')->name('admin.profile.update');
     Route::post('/admin/profil/photo', [ProfileController::class, 'photo'])->middleware('throttle:10,1')->name('admin.profile.photo');
+    Route::post('/admin/profil/equipe', [ProfileController::class, 'teamConsent'])->middleware('throttle:10,1')->name('admin.profile.team');
     Route::delete('/admin/profil/photo', [ProfileController::class, 'removePhoto'])->middleware('throttle:10,1')->name('admin.profile.photo.remove');
     Route::get('/admin/profil/photo/{user}', [ProfileController::class, 'avatar'])->middleware('throttle:240,1')->whereNumber('user')->name('admin.profile.avatar');
     Route::delete('/admin/profil/appareils/{device}', [ProfileController::class, 'forgetDevice'])->middleware('throttle:10,1')->whereNumber('device')->name('admin.profile.device.forget');

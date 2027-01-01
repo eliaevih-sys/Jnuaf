@@ -37,7 +37,7 @@
 
     var t = e.target;
 
-    if (t && t.hasAttribute && t.hasAttribute('data-autosubmit') && t.form) { t.form.submit(); }
+    if (t && t.hasAttribute && t.hasAttribute('data-autosubmit') && t.form) { if (t.form.requestSubmit) { t.form.requestSubmit(); } else { t.form.submit(); } } // requestSubmit : la fenêtre de code 2FA s'ouvre aussi ici
 
   });
 

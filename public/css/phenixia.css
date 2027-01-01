@@ -1,0 +1,54 @@
+/* PHENIXIA (lot 32) : bulle en bas à gauche, panneau guidé. */
+.phx-toggle{position:fixed;left:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border:0;border-radius:999px;background:var(--green-deep,#14592A);color:#fff;font:700 .95rem/1 inherit;box-shadow:0 12px 28px -12px rgba(0,0,0,.55);cursor:pointer;transition:transform .2s}
+.phx-toggle:hover{transform:translateY(-2px)}.phx-toggle-ico{font-size:1.15rem}
+.phx-panel{position:fixed;left:18px;bottom:78px;z-index:61;width:min(380px,calc(100vw - 36px));height:min(600px,calc(100vh - 110px));display:none;flex-direction:column;background:var(--card,#fff);color:var(--ink,#13281A);border:1px solid var(--line,#DCE6DD);border-radius:18px;box-shadow:0 24px 60px -24px rgba(0,0,0,.55);overflow:hidden}
+.phx-panel.open{display:flex}
+.phx-page{position:relative;left:auto;bottom:auto;width:100%;max-width:720px;margin:0 auto;height:calc(100vh - 180px);min-height:480px}
+.phx-page-active .phx-toggle{display:none}
+.phx-head{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:linear-gradient(120deg,var(--green-deep,#14592A),#1E7B35);color:#fff}
+.phx-avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);font-size:1.1rem}
+.phx-title{flex:1;display:grid;line-height:1.2}.phx-title b{font-size:1rem;letter-spacing:.04em}.phx-title small{font-size:.72rem;opacity:.85}
+.phx-icon{background:transparent;border:0;color:#fff;font-size:1.3rem;width:32px;height:32px;border-radius:8px;cursor:pointer}.phx-icon:hover{background:rgba(255,255,255,.15)}
+.phx-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg,#F7FAF6)}
+.phx-msg{max-width:86%;padding:9px 12px;border-radius:14px;font-size:.92rem;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.phx-bot{align-self:flex-start;background:var(--card,#fff);border:1px solid var(--line,#DCE6DD);border-bottom-left-radius:4px}
+.phx-me{align-self:flex-end;background:var(--orange,#F26B1D);color:#fff;border-bottom-right-radius:4px}
+.phx-msg a{color:inherit;font-weight:700}.phx-typing{opacity:.6;letter-spacing:.2em}
+.phx-chips{display:flex;flex-wrap:wrap;gap:6px}.phx-list{flex-direction:column;align-items:stretch}
+.phx-chip{border:1px solid var(--green,#1E7B35);background:var(--card,#fff);color:var(--green-deep,#14592A);border-radius:999px;padding:7px 12px;font:600 .85rem inherit;cursor:pointer;text-align:left}
+.phx-list .phx-chip{border-radius:12px}
+.phx-chip:hover:not(:disabled){background:var(--green,#1E7B35);color:#fff}.phx-chip:disabled{opacity:.45;cursor:default}
+.phx-chip.phx-picked{opacity:1;background:var(--green-soft,#E3F1E5)}.phx-ghost{border-style:dashed}
+.phx-form{display:grid;gap:6px;padding:12px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line,#DCE6DD)}
+.phx-form label{font-size:.82rem;font-weight:700}.phx-form input[type=email],.phx-form input[type=text],.phx-form textarea{padding:9px 10px;border-radius:10px;border:1px solid var(--line,#DCE6DD);font:inherit;background:var(--bg,#fff);color:inherit}
+.phx-check{display:flex!important;gap:8px;align-items:flex-start;font-weight:500!important;font-size:.8rem!important;line-height:1.35}
+.phx-err{margin:0;color:#B3261E;font-size:.82rem;min-height:1em}.phx-fine{margin:0;font-size:.72rem;opacity:.75}
+.phx-primary{display:inline-block;border:0;border-radius:999px;padding:9px 16px;background:var(--orange,#F26B1D);color:#fff;font:700 .9rem inherit;cursor:pointer;text-decoration:none;justify-self:start}
+.phx-wa{align-self:flex-start;background:#25D366}
+.phx-bar{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line,#DCE6DD);background:var(--card,#fff)}
+.phx-bar[hidden]{display:none}
+.phx-bar input{flex:1;padding:9px 12px;border-radius:999px;border:1px solid var(--line,#DCE6DD);font:inherit;background:var(--bg,#fff);color:inherit}
+.phx-send{border:0;border-radius:50%;width:38px;height:38px;background:var(--green-deep,#14592A);color:#fff;cursor:pointer}
+@media (max-width:767px){.phx-toggle-txt{display:none}.phx-toggle{padding:12px}}
+/* Lot 34 : réflexion animée et fiche d'un membre de l'équipe. */
+.phx-think{display:inline-flex;gap:5px;align-items:center;padding:12px 14px}
+.phx-think span{width:7px;height:7px;border-radius:50%;background:var(--green,#1E7B35);opacity:.35;animation:phx-dot 1.1s infinite}
+.phx-think span:nth-child(2){animation-delay:.18s}.phx-think span:nth-child(3){animation-delay:.36s}
+@keyframes phx-dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.phx-person{align-self:flex-start;display:flex;gap:12px;max-width:92%;padding:10px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line,#DCE6DD);box-shadow:0 10px 22px -18px rgba(0,0,0,.5);animation:phx-pop .35s ease both}
+.phx-person img{width:56px;height:70px;object-fit:cover;border-radius:10px;flex:0 0 auto}
+.phx-person b{display:block}.phx-person span{display:block;font-size:.85rem;color:var(--green,#1E7B35);font-weight:700}.phx-person small{display:block;font-size:.78rem;opacity:.75}
+.phx-person-act{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.phx-person-act .phx-primary{padding:6px 12px;font-size:.8rem;background:#0A66C2}
+.phx-link{font-size:.8rem;font-weight:700;color:var(--green-deep,#14592A)}
+@keyframes phx-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Lot 40 : statut de l'équipe et menu ☰ (transcription, son, fenêtre). */
+.phx-head{position:relative}
+.phx-status{display:flex;align-items:center;gap:6px;font-size:.74rem;opacity:.95}
+.phx-status i{width:8px;height:8px;border-radius:50%;background:#B8C2BA;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.phx-status.on i{background:#4ADE80;animation:phx-pulse 1.8s infinite}
+@keyframes phx-pulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%{box-shadow:0 0 0 6px rgba(74,222,128,0)}}
+.phx-menu{position:absolute;top:calc(100% - 4px);right:10px;z-index:5;display:grid;min-width:250px;padding:6px;border-radius:14px;background:#fff;color:#13281A;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);border:1px solid #E1EAE2}
+.phx-menu[hidden]{display:none}
+.phx-menu button{border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:10px;font:600 .86rem inherit;color:inherit;cursor:pointer}
+.phx-menu button:hover{background:#E6F3E8}

@@ -1,4 +1,4 @@
-
+﻿
 @php($logos = \App\Models\SponsorLogo::active()->get())
 
 @if ($logos->isNotEmpty())
@@ -7,7 +7,7 @@
 
 @php($passes = $animated ? [false, true] : [false])
 
-<section id="soutiens" class="sponsors-band" aria-label="Nos partenaires et sponsors">
+<section id="soutiens" class="sponsors-band pblock" aria-label="Nos partenaires et sponsors">
 
   <div class="wrap">
 

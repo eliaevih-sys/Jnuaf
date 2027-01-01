@@ -1,6 +1,6 @@
 <x-mail-layout
     :web-url="$webUrl"
-    reply-address="journeedunumeriqueaufeminin@gmail.com"
+    :reply-address="config('jnuaf.contact_email', 'contact@jnuaf.org')"
 >
     <h1 style="margin:0 0 20px;color:#14592A;font-size:23px;line-height:1.35">
         {{ $campaign->subject }}
@@ -45,7 +45,7 @@
                 ·
 
                 <a
-                    href="{{ route('home') }}#confidentialite"
+                    href="{{ route('v2.legal') }}"
                     style="color:#14592A"
                 >
                     Confidentialité

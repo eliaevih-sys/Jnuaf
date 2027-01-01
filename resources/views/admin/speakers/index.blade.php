@@ -1,8 +1,8 @@
 @extends('layouts.admin')
-@section('title', 'Intervenantes')
+@section('title', 'Intervenant(e)s')
 
 @section('content')
-<div class="top"><div><h1>Intervenantes &amp; mentors</h1><p class="muted" style="margin:0">Seules les fiches publiées apparaissent sur le site. Sans fiche publiée, le site affiche des emplacements « à annoncer ».</p></div></div>
+<div class="top"><div><h1>Intervenant(e)s &amp; mentors</h1><p class="muted" style="margin:0">Seules les fiches publiées apparaissent sur le site. Sans fiche publiée, le site affiche des emplacements « à annoncer ».</p></div></div>
 
 <div class="card tbl" style="margin-bottom:16px">
   <table>
@@ -33,7 +33,7 @@
 </div>
 
 <div class="card">
-  <h2>Ajouter une intervenante ou une mentor</h2>
+  <h2>Ajouter un(e) intervenant(e) ou un(e) mentor</h2>
   <form class="form" method="POST" action="{{ route('admin.speakers.store') }}" enctype="multipart/form-data">
     @csrf
     @include('admin.speakers.fields', ['s' => null])

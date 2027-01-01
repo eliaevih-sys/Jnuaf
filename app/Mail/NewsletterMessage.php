@@ -37,15 +37,16 @@ class NewsletterMessage extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
+            // L'expéditeur doit être le compte qui envoie (SMTP newsletter = team@) : sinon refus 553.
             from: new Address(
-                'no-reply@jnuaf.org',
-                'Équipe JNUAF'
+                (string) (config('mail.mailers.newsletter.username') ?: config('jnuaf.team_email', 'team@jnuaf.org')),
+                (string) config('jnuaf.newsletter_sender_name', 'Team JNUAF')
             ),
 
             replyTo: [
                 new Address(
-                    'journeedunumeriqueaufeminin@gmail.com',
-                    'Équipe JNUAF'
+                    (string) config('jnuaf.contact_email', 'contact@jnuaf.org'),
+                    (string) config('jnuaf.newsletter_sender_name', 'Team JNUAF')
                 ),
             ],
 
@@ -83,7 +84,9 @@ class NewsletterMessage extends Mailable
         return new Headers(
             text: $unsubscribeUrl
                 ? [
-                    'List-Unsubscribe' => '<'.$unsubscribeUrl.'>',
+                    // Lot 34 : bouton « Se désinscrire » de Gmail / Yahoo (désinscription en un clic, RFC 8058).
+                    'List-Unsubscribe' => '<'.$unsubscribeUrl.'-1clic>, <mailto:'.config('jnuaf.contact_email', 'contact@jnuaf.org').'?subject=desinscription>',
+                    'List-Unsubscribe-Post' => 'List-Unsubscribe=One-Click',
                 ]
                 : []
         );

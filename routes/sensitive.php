@@ -14,6 +14,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::post('/confirmation-sensible', [SensitiveActionController::class, 'verify'])->middleware('throttle:10,1')->name('sensitive.verify');
 
+    Route::post('/confirmation-sensible/verifier', [\App\Http\Controllers\Admin\SensitiveModalController::class, 'precheck'])->middleware('throttle:60,1')->name('sensitive.precheck');
+    Route::post('/confirmation-sensible/valider', [\App\Http\Controllers\Admin\SensitiveModalController::class, 'confirm'])->middleware('throttle:10,1')->name('sensitive.confirm');
     Route::get('/validations', [SensitiveActionController::class, 'index'])->name('sensitive.index');
 
     Route::post('/validations/{action}/approuver', [SensitiveActionController::class, 'approve'])->whereNumber('action')->middleware('throttle:10,1')->name('sensitive.approve');

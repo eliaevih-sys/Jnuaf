@@ -36,7 +36,8 @@ class TotpSettingsController extends Controller
 
     public function enable(Request $request, TotpService $totp, TwoFactorService $twoFactor): RedirectResponse
     {
-        $request->validate(['code' => ['required', 'string', 'max:10']], [
+        $request->validate(['code' => ['required', 'string', 'max:10', 'regex:/^\s*\d{6,8}\s*$/']], [
+            'code.regex' => 'Le code comporte 6 chiffres.',
             'code.required' => 'Saisissez le code à 6 chiffres affiché par votre application.',
         ]);
 

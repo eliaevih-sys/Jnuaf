@@ -44,9 +44,9 @@ class MemberCardMessage extends Mailable
 
         return new Envelope(
 
-            from: new Address('no-reply@jnuaf.org', 'JNUAF'),
+            from: new Address(config('jnuaf.team_email'), config('jnuaf.sender_name', 'PHENIXIA de la JNUAF')),
 
-            replyTo: [new Address('team@jnuaf.org', 'JNUAF')],
+            replyTo: [new Address(config('jnuaf.team_email'), 'JNUAF')],
 
             subject: 'Votre carte de membre JNUAF',
 

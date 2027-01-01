@@ -14,6 +14,8 @@
       @if ($i->phone)<dt>Téléphone</dt><dd>{{ $i->phone }}</dd>@endif
       <dt>Pays</dt><dd>{{ $i->country }}</dd>
       <dt>Formes souhaitées</dt><dd>{{ implode("\n", $i->typeLabels()) }}</dd>
+      @if ($i->org_type)<dt>Type d’organisation</dt><dd>{{ config('jnuaf.partners.org_types.'.$i->org_type) ?? $i->org_type }}</dd>@endif
+      @if ($i->offers)<dt>Offres visées</dt><dd>{{ implode(', ', array_map(fn ($o) => config('jnuaf.partners.offers.'.$o)[0] ?? $o, (array) $i->offers)) }}</dd>@endif
       <dt>Message</dt><dd style="font-weight:400">{{ $i->message }}</dd>
       <dt>Reçue le</dt><dd>{{ $i->created_at->format('d/m/Y H:i') }}</dd>
       <dt>Dernier suivi</dt><dd>{{ $i->handled_at ? $i->handled_at->format('d/m/Y H:i').' par '.($i->handler?->name ?? '—') : '—' }}</dd>

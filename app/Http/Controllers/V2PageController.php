@@ -34,11 +34,17 @@ class V2PageController extends Controller
 
 
 
-    public function register(): View
-
+    public function register(?string $territoire = null): View
     {
-
         $territories = Territory::active()->get();
+        $locked = null;
+
+        if ($territoire !== null) {
+            $locked = $territories->first(fn (Territory $t) => strtoupper((string) $t->code) === strtoupper($territoire));
+            abort_unless($locked, 404);
+            $territories = collect([$locked]);
+        }
+
 
 
 
@@ -49,6 +55,8 @@ class V2PageController extends Controller
             'profiles' => Profile::cases(),
 
             'registrationsOpen' => (bool) config('jnuaf.registrations_open'),
+
+            'lockedTerritory' => $locked,
 
             'fullTerritoryIds' => $territories->filter(fn (Territory $t) => $t->isFull())->pluck('id')->all(),
 

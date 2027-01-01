@@ -17,7 +17,7 @@ use RuntimeException;
 
 class NewsletterService
 {
-    public const SOURCES = ['manual' => 'Liste ajoutée manuellement', 'users' => 'Comptes du site', 'registrations' => 'Inscriptions'];
+    public const SOURCES = ['manual' => 'Liste ajoutée manuellement', 'users' => 'Comptes du site', 'registrations' => 'Inscriptions', 'site' => 'Inscrits via le site (pied de page)'];
 
     public function normalize(string $email): string { return mb_strtolower(trim($email)); }
 

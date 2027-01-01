@@ -96,7 +96,8 @@ class TwoFactorController extends Controller
             return redirect()->route('login')->withErrors(['email' => 'Votre session de connexion a expiré. Recommencez.']);
         }
 
-        $request->validate(['code' => ['required', 'string', 'max:20']], [
+        $request->validate(['code' => ['required', 'string', 'max:20', 'regex:/^[A-Za-z0-9\- ]{4,20}$/']], [
+            'code.regex' => 'Code invalide : chiffres (ou code de secours) uniquement.',
             'code.required' => 'Saisissez le code reçu par email ou un code de secours.',
         ]);
 

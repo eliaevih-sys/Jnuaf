@@ -6,6 +6,7 @@
   @if ($registration->accessibility_needs)
     <p>Vous nous avez signalé un besoin spécifique ({{ $registration->accessibility_needs }}) : votre coordination territoriale en est informée.</p>
   @endif
+  <p style="text-align:center;margin:22px 0"><a href="{{ $registration->calendarUrl() }}" style="background:#14592A;color:#fff;text-decoration:none;font-weight:bold;padding:13px 22px;border-radius:999px;display:inline-block">📅 Ajouter à mon agenda</a></p>
   <p>Un empêchement ? Utilisez le lien personnel reçu lors de votre inscription pour libérer votre place.</p>
   <p style="margin-bottom:0">À très vite,<br>Le Bureau de Pilotage de la JNUAF</p>
 </x-mail-layout>

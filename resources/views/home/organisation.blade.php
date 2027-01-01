@@ -1,7 +1,7 @@
-<section id="qui-sommes-nous">
+<section class="pblock" id="qui-sommes-nous">
   <div class="wrap">
     <div class="about-grid">
-      <div class="sec-head" style="margin-bottom:0">
+      <div class="sec-head phead" style="margin-bottom:0">
         <p class="eyebrow">Qui sommes-nous</p>
         <h2>{{ config('jnuaf.organisation.name') }}, <span class="o">une organisation</span></h2>
         <svg class="underline" viewBox="0 0 180 12" aria-hidden="true"><path d="M2 9 C 50 2, 120 2, 178 7"/></svg>
@@ -11,20 +11,20 @@
         </div>
       </div>
       <div class="org-vs">
-        <div class="vs-card">
+        <div class="vs-card pcard">
           <span class="tag">L'organisation</span>
           <h3>{{ config('jnuaf.organisation.name') }}</h3>
           <p>La plateforme permanente : programmes, communauté, partenariats et déploiement territorial.</p>
         </div>
-        <div class="vs-card o">
+        <div class="vs-card o pcard">
           <span class="tag">Le temps fort</span>
           <h3>JNUAF {{ config('jnuaf.edition') }}</h3>
-          <p>La grande journée annuelle qui rassemble toute la communauté dans chaque territoire. <a href="#evenement">Découvrir →</a></p>
+          <p>La grande journée annuelle qui rassemble toute la communauté dans chaque territoire. <a href="{{ route('home') }}#evenement">Découvrir →</a></p>
         </div>
       </div>
     </div>
 
-    <div class="sec-head" style="margin-top:72px">
+    <div class="sec-head phead" style="margin-top:72px">
       <p class="eyebrow">Notre histoire</p>
       <h2>De 2021 <span class="o">à aujourd'hui</span></h2>
     </div>
@@ -33,15 +33,16 @@
         <li><span class="when">{{ $step['period'] }}</span><h3>{{ $step['title'] }}</h3><p>{{ $step['text'] }}</p></li>
       @endforeach
     </ol>
+    <p style="margin-top:22px"><a class="btn btn-orange cta-glow" href="{{ route('v2.editions') }}">Voir les éditions en détail <span aria-hidden="true">&rarr;</span></a></p>
 
-    <div class="sec-head" style="margin-top:72px">
+    <div class="sec-head phead" style="margin-top:72px">
       <p class="eyebrow">Notre modèle d'intervention</p>
       <h2>De la découverte <span class="o">à l'emploi</span></h2>
       <p class="lede">Un parcours continu, du premier contact avec le numérique jusqu'à l'insertion professionnelle.</p>
     </div>
     <ol class="model">
       @foreach (config('jnuaf.model') as $i => $m)
-        <li><span class="num">{{ $i + 1 }}</span><h3>{{ $m['verb'] }}</h3><p>{{ $m['text'] }}</p></li>
+        <li><div class="model-head"><span class="num">{{ $i + 1 }}</span><h3>{{ $m['verb'] }}</h3></div><p>{{ $m['text'] }}</p></li>
       @endforeach
     </ol>
   </div>

@@ -19,15 +19,15 @@
     <form class="form" method="POST" action="{{ route('admin.profile.photo') }}" enctype="multipart/form-data">
       @csrf
       <label>Photo de profil<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label>
-      <p class="muted">JPG, PNG ou WebP, 4 Mo maximum. L'image est recadrée en carré.</p>
+      <p class="muted" style="margin:4px 0 0">JPG, PNG ou WebP, 250 × 300 pixels minimum. Elle remplace aussi la photo de votre candidature et de votre carte de membre ; l’ancienne est archivée.</p>
       <button class="btn sm" type="submit">Enregistrer la photo</button>
     </form>
-    @if($user->avatar_path)
-    <form method="POST" action="{{ route('admin.profile.photo.remove') }}" style="margin-top:8px" data-confirm="Supprimer votre photo de profil ?">
-      @csrf @method('DELETE')
-      <button class="btn danger sm" type="submit">Supprimer la photo</button>
+    @php($teamConsent = $user->team_public_consent_at || ($user->committee_application_id && optional(\App\Models\CommitteeApplication::find($user->committee_application_id))->photo_public_consent_at))
+    <form class="form" method="POST" action="{{ route('admin.profile.team') }}" style="margin-top:14px">
+      @csrf
+      <label class="consent"><input type="checkbox" name="team_public" value="1" @checked($teamConsent)> <span>J’accepte que ma photo, mon nom et mon pôle soient affichés publiquement sur la page Équipe du site. Je peux retirer cet accord à tout moment.</span></label>
+      <button class="btn sm ghost" type="submit">Enregistrer mon choix</button>
     </form>
-    @endif
 
     <form class="form" method="POST" action="{{ route('admin.profile.update') }}" style="margin-top:18px">
       @csrf

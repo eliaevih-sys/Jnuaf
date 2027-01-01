@@ -1,5 +1,5 @@
 @php
-    $replyAddress = 'journeedunumeriqueaufeminin@gmail.com';
+    $replyAddress = config('jnuaf.contact_email', 'contact@jnuaf.org');
 
     $lines = [
         'JNUAF — Newsletter',
@@ -45,7 +45,7 @@
         $lines[] = 'Me désinscrire : '.$unsubscribeUrl;
     }
 
-    $lines[] = 'Confidentialité : '.route('home').'#confidentialite';
+    $lines[] = 'Confidentialité : '.route('v2.legal');
 
     echo implode(PHP_EOL, $lines).PHP_EOL;
 @endphp

@@ -1,6 +1,6 @@
 <x-mail-layout>
   <p style="margin-top:0">Bonjour {{ $registration->first_name }},</p>
-  <p>Merci pour votre inscription @if ($registration->isEventOnly()) &agrave; <b>{{ $registration->eventTitle() }}</b>. Toutes les places de cet &eacute;v&eacute;nement sont @else &agrave; la <b>JNUAF {{ $registration->edition }}</b>. Toutes les places du territoire <b>{{ $registration->territory->cityWithPreposition() }}</b> sont @endif actuellement prises : vous êtes inscrite sur <b>liste d'attente</b>.</p>
+  <p>Merci pour votre inscription @if ($registration->isEventOnly()) &agrave; <b>{{ $registration->eventTitle() }}</b>. Toutes les places de cet &eacute;v&eacute;nement sont @else &agrave; la <b>JNUAF {{ $registration->edition }}</b>. Toutes les places du territoire <b>{{ $registration->territory->cityWithPreposition() }}</b> sont @endif actuellement prises : vous êtes inscrit(e) sur <b>liste d'attente</b>.</p>
   <p>Dès qu'une place se libère, elle vous est attribuée automatiquement, dans l'ordre d'inscription : vous recevrez alors un email de confirmation avec votre badge d'entrée.</p>
   <p>Vous pouvez consulter votre inscription, la modifier ou vous retirer de la liste avec votre lien personnel :</p>
   <p style="text-align:center;margin:24px 0">

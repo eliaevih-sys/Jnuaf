@@ -2,6 +2,7 @@
   <label>Code (3 lettres)<input name="code" value="{{ $t?->code }}" maxlength="3" required style="text-transform:uppercase" placeholder="ABJ"></label>
   <label>Ville<input name="city" value="{{ $t?->city }}" required></label>
   <label>Pays<input name="country" value="{{ $t?->country }}" required></label>
+  <label>Continent<select name="continent"><option value="">Non défini</option>@foreach ((array) config('jnuaf_access.continents', []) as $c)<option value="{{ $c }}" @selected($t?->continent === $c)>{{ $c }}</option>@endforeach</select></label>
 </div>
 <div class="row">
   <label>Capacité (places)<input type="number" name="capacity" min="1" value="{{ $t?->capacity }}" placeholder="illimitée"></label>

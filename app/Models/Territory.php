@@ -12,7 +12,7 @@ class Territory extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['code', 'city', 'country', 'capacity', 'position', 'is_active'];
+    protected $fillable = ['code', 'city', 'country', 'continent', 'capacity', 'position', 'is_active'];
 
     protected function casts(): array
     {

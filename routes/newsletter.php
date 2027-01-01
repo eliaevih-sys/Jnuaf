@@ -37,4 +37,8 @@ Route::prefix('newsletter/{token}')->where(['token' => '[a-f0-9]{64}'])
         Route::get('/pieces/{attachment}', [NewsletterPublicController::class, 'file'])->name('file');
         Route::get('/desinscription', [NewsletterPublicController::class, 'unsubscribe'])->name('unsubscribe');
         Route::post('/desinscription', [NewsletterPublicController::class, 'confirm'])->name('unsubscribe.confirm');
+        // Lot 34 : désinscription « en un clic » demandée par Gmail et Yahoo (POST sans jeton CSRF, RFC 8058).
+        Route::post('/desinscription-1clic', [NewsletterPublicController::class, 'oneClick'])
+            ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class, \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class])
+            ->name('unsubscribe.oneclick');
     });

@@ -10,13 +10,14 @@ class PartnerInquiry extends Model
 {
     protected $fillable = [
         'organization', 'contact_name', 'job_title', 'email', 'phone', 'country',
-        'types', 'message', 'consented_at', 'status', 'notes',
+        'types', 'message', 'consented_at', 'status', 'notes', 'org_type', 'offers',
     ];
 
     protected function casts(): array
     {
         return [
             'types' => 'array',
+            'offers' => 'array',
             'status' => InquiryStatus::class,
             'consented_at' => 'datetime',
             'handled_at' => 'datetime',

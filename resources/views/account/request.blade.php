@@ -52,11 +52,11 @@ button{margin-top:14px;width:100%;padding:12px 20px;border-radius:999px;border:2
 
 <h1>Mon espace JNUAF</h1>
 
-<p>Saisissez l'adresse e-mail de votre compte. Nous vous enverrons un lien de connexion personnel.</p>
+<p>Membre du comité, participant·e ou partenaire : saisissez votre adresse e-mail. Si elle est connue, vous recevrez le lien vers votre espace.</p>
 
 @if ($sent)
 
-  <div class="ok">Si un compte existe pour cette adresse, un lien de connexion vient d'&ecirc;tre envoy&eacute;. Il est valable 15 minutes.</div>
+  <div class="ok">Si cette adresse est connue, un e-mail vient de vous &ecirc;tre envoy&eacute; avec le lien vers votre espace. Pensez &agrave; regarder dans les ind&eacute;sirables.</div>
 
 @endif
 
@@ -86,6 +86,7 @@ button{margin-top:14px;width:100%;padding:12px 20px;border-radius:999px;border:2
 
 </main>
 
+<script src="{{ asset('js/input-guard.js') }}?v=2" defer></script>
 </body>
 
 </html>

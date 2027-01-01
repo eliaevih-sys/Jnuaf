@@ -148,7 +148,8 @@ class ChatbotController extends Controller
 
         return response()->json([
 
-            'welcome' => "Bonjour ! Je suis l'assistant de la JNUAF. Posez-moi votre question ou choisissez un sujet.",
+            'welcome' => 'Bonjour ! Je suis '.config('jnuaf.assistant_name', 'PHENIXIA').", l'assistant de la JNUAF. Posez-moi votre question ou choisissez un sujet.",
+            'name' => config('jnuaf.assistant_name', 'PHENIXIA'),
 
             'privacy' => "Ne saisissez pas de donn\u{e9}es personnelles dans vos questions. Les conversations sont conserv\u{e9}es 6 mois.",
 
@@ -206,7 +207,8 @@ class ChatbotController extends Controller
 
             ? ['type' => 'faq', 'faq_id' => (int) $faq->id, 'question' => (string) $faq->question, 'text' => (string) $faq->answer]
 
-            : $engine->answer($text);
+            // Lot 32 : plus de réponse libre fabriquée à partir des pages ; seulement des questions validées proches.
+            : ['type' => 'none', 'suggestions' => array_map(fn ($s) => ['id' => $s['id'], 'question' => $s['q']], \App\Support\PhenixiaFaq::suggest($text))];
 
 
 
@@ -214,7 +216,7 @@ class ChatbotController extends Controller
 
         if ($res['type'] === 'none') {
 
-            $reply = "Je n'ai pas trouv\u{e9} de r\u{e9}ponse pr\u{e9}cise. Choisissez une question proche ou contactez l'\u{e9}quipe.";
+            $reply = "Je n\u{2019}ai pas d\u{2019}information fiable sur ce point dans nos documents, et je pr\u{e9}f\u{e8}re ne pas vous r\u{e9}pondre au hasard. Votre question est transmise \u{e0} l\u{2019}\u{e9}quipe. Vous pouvez aussi choisir une question proche ci-dessous ou \u{e9}crire \u{e0} ".config('jnuaf.team_email').'.';
 
             $engine->recordUnanswered($this->mask($text));
 
@@ -405,7 +407,7 @@ class ChatbotController extends Controller
 
                 function ($m) {
 
-                    $m->to('journeedunumeriqueaufeminin@gmail.com')->subject('Chatbot JNUAF : demande de contact');
+                    $m->to('journeedunumeriqueaufeminin@gmail.com')->subject(config('jnuaf.assistant_name', 'PHENIXIA').' (chatbot JNUAF) : demande de contact');
 
                 }
 

@@ -14,5 +14,6 @@
     @yield('form')
   </div>
 <script src="{{ asset('js/admin-ui.js') }}?v2" defer></script>
+<script src="{{ asset('js/input-guard.js') }}?v=2" defer></script>
 </body>
 </html>

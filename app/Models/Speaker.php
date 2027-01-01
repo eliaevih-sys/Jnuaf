@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Storage;
 
 class Speaker extends Model
 {
-    protected $fillable = ['name', 'session', 'bio', 'photo_path', 'territory_id', 'is_published', 'position'];
+    protected $fillable = ['name', 'session', 'linkedin', 'bio', 'photo_path', 'territory_id', 'is_published', 'position', 'registration_id'];
 
     protected ?string $archivedPhotoSource = null;
 

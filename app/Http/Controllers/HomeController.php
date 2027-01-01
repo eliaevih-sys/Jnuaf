@@ -40,7 +40,7 @@ class HomeController extends Controller
 
 
 
-        if ($this->variant() === 'new') {
+        if (in_array($this->variant(), ['new', 'v2'], true)) {
 
             try {
 

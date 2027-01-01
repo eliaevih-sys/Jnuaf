@@ -1,6 +1,6 @@
 <section>
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head phead">
       <p class="eyebrow">Votre parcours</p>
       <h2>De l'inscription <span class="o">à l'entrée</span></h2>
     </div>

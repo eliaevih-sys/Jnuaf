@@ -31,7 +31,7 @@
 
             <h1 class="jm-title">Nouveau message</h1>
 
-            <p class="jm-subtitle">Envoyé depuis team@jnuaf.org. Les réponses reviennent dans la même boîte.</p>
+            <p class="jm-subtitle">Envoyé depuis {{ config('jnuaf.team_email') }}. Les réponses reviennent dans la même boîte.</p>
 
         </div>
 
@@ -61,7 +61,7 @@
 
           enctype="multipart/form-data"
 
-          data-compose-send data-msg-schedule="Programmer l&rsquo;envoi de ce message ?" data-msg-dated="Une date de programmation est renseign&eacute;e. Envoyer maintenant &agrave; la place ?" data-msg-send="Envoyer ce message depuis team@jnuaf.org ?">
+          data-compose-send data-msg-schedule="Programmer l&rsquo;envoi de ce message ?" data-msg-dated="Une date de programmation est renseign&eacute;e. Envoyer maintenant &agrave; la place ?" data-msg-send="Envoyer ce message depuis {{ config('jnuaf.team_email') }} ?">
 
         @csrf
 
@@ -69,7 +69,7 @@
 
         <label class="jm-label" for="jm-from">De</label>
 
-        <input class="jm-input" id="jm-from" type="text" value="JNUAF &lt;team@jnuaf.org&gt;" readonly>
+        <input class="jm-input" id="jm-from" type="text" value="JNUAF &lt;{{ config('jnuaf.team_email') }}&gt;" readonly>
 
 
 

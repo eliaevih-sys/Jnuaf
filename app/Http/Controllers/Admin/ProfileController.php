@@ -74,67 +74,77 @@ class ProfileController extends Controller
 
 
 
+    /**
+     * Nouvelle photo de profil : elle remplace aussi la photo de la candidature comité
+     * et celle des cartes de membre actives ; les anciennes partent en archives.
+     */
     public function photo(Request $request, AvatarService $avatars): RedirectResponse
-
     {
-
         $request->validate(['photo' => ['required', 'file', 'max:4096', 'mimes:jpg,jpeg,png,webp']], [
-
             'photo.required' => 'Choisissez une image.',
-
             'photo.max' => 'La photo doit faire 4 Mo au plus.',
-
             'photo.mimes' => 'Formats acceptés : JPG, PNG ou WebP.',
-
         ]);
 
-
-
         $user = $request->user();
+        $photos = app(\App\Services\PhotoCollectionService::class);
+        $tmp = $photos->normalize($request->file('photo'));
 
-        $name = $avatars->save($user, $request->file('photo'));
+        try {
+            $done = $photos->apply((string) $user->email, $tmp, true);
+        } finally {
+            @unlink($tmp);
+        }
 
-        $previous = $user->avatar_path;
+        $others = array_values(array_diff($done, ['profil']));
 
-
-
-        $user->forceFill(['avatar_path' => $name])->save();
-
-        $avatars->delete($previous);
-
-
-
-        return back()->with('status', 'Photo de profil mise à jour.');
-
+        return back()->with('status', 'Photo de profil mise à jour.'
+            .($others ? ' Également remplacée sur : '.implode(', ', $others).'.' : ''));
     }
 
+    /**
+     * Accord (ou retrait) d'affichage public sur la page Équipe : photo, nom, pôle.
+     * Pour un membre du comité, l'accord est aussi reporté sur sa candidature.
+     */
+    public function teamConsent(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+        $accepted = $request->boolean('team_public');
+        $at = $accepted ? now() : null;
 
+        $user->forceFill(['team_public_consent_at' => $at])->save();
+
+        if ($user->committee_application_id) {
+            \App\Models\CommitteeApplication::whereKey($user->committee_application_id)
+                ->update(['photo_public_consent_at' => $at]);
+        }
+
+        return back()->with('status', $accepted
+            ? 'Merci : votre photo, votre nom et votre pôle peuvent apparaître sur la page Équipe.'
+            : 'Vous n’apparaissez plus sur la page Équipe.');
+    }
 
     public function removePhoto(Request $request, AvatarService $avatars): RedirectResponse
-
     {
-
         $user = $request->user();
-
         $previous = $user->avatar_path;
-
-
-
         $user->forceFill(['avatar_path' => null])->save();
+        $avatars->archive($previous, (int) $user->id);
 
-        $avatars->delete($previous);
-
-
-
-        return back()->with('status', 'Photo de profil supprimée.');
-
+        return back()->with('status', 'Photo de profil retirée (conservée dans les archives).');
     }
-
-
 
     public function avatar(Request $request, User $user, AvatarService $avatars)
 
     {
+
+        // Visible par les comptes connectés (discussions, équipe), mais pas la photo d'un compte
+        // suspendu ou anonymisé, sauf pour la personne elle-même et le Bureau de Pilotage.
+        $viewer = $request->user();
+        abort_unless(
+            $viewer->is($user) || $viewer->isAdmin() || ($user->suspended_at === null && $user->anonymized_at === null),
+            404
+        );
 
         $path = $avatars->path($user->avatar_path);
 

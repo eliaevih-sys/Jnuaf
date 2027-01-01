@@ -1,0 +1,861 @@
+/* JNUAF — couche de design validée, appliquée à la version fonctionnelle.
+   Design uniquement : aucune route, aucun contrôleur, aucun attribut fonctionnel
+   n’est modifié. Les variables sont préfixées pour ne pas écraser le site existant. */
+
+:root {
+  --p-paper: #FBF8F2;
+  --p-paper-soft: #F5EFE4;
+  --p-warm: #F3E3D3;
+  --p-ink: #122A1C;
+  --p-forest: #0E3D28;
+  --p-forest-2: #155C3B;
+  --p-muted: #667066;
+  --p-line: rgba(18, 42, 28, .15);
+  --p-orange: #E8622A;
+  --p-orange-deep: #C94D17;
+  --p-orange-ink: #A84314;
+  --p-gold: #C7A25A;
+  --p-gold-soft: #F0D9A8;
+  --p-white: #FFFFFF;
+  --p-red: #B42318;
+  --p-red-soft: #FDE9E6;
+
+  --p-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  --p-sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --p-caps: "Anybody", "Arial Narrow", sans-serif;
+  --p-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+
+  --p-ease-out: cubic-bezier(.23, 1, .32, 1);
+  --p-dur: 200ms;
+  --p-dur-fast: 150ms;
+}
+
+html[data-theme="dark"] {
+  --p-paper: #0D1A11;
+  --p-paper-soft: #142519;
+  --p-warm: #183420;
+  --p-ink: #E9F2EA;
+  --p-muted: #A5B9AA;
+  --p-line: rgba(233, 242, 234, .16);
+  --p-forest-2: #4CC46B;
+  --p-gold-soft: #F0D9A8;
+}
+
+/* ------------------------------------------------------------------ Base */
+[data-jnuaf-design] {
+  color: var(--p-ink);
+  font-family: var(--p-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+[data-jnuaf-design] a { color: inherit; text-decoration: none; }
+[data-jnuaf-design] img { display: block; max-width: 100%; }
+[data-jnuaf-design] button,
+[data-jnuaf-design] input,
+[data-jnuaf-design] select,
+[data-jnuaf-design] textarea { font: inherit; }
+[data-jnuaf-design] button { cursor: pointer; }
+[data-jnuaf-design] :focus-visible {
+  outline: 2px solid var(--p-orange);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+[data-jnuaf-design] .visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+[data-jnuaf-design] .eyebrow,
+[data-jnuaf-design] .social-title {
+  margin: 0;
+  font: 700 .68rem var(--p-caps);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--p-orange-ink);
+}
+[data-jnuaf-design] .lede { max-width: 65ch; color: var(--p-muted); }
+
+/* ------------------------------------------------------------ Boutons */
+[data-jnuaf-design] .btn,
+[data-jnuaf-design] .btn-orange,
+[data-jnuaf-design] .btn.o {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--p-orange);
+  color: var(--p-white);
+  font: 700 .88rem/1 var(--p-sans);
+  padding: 12px 20px;
+  text-decoration: none;
+  transition:
+    background-color var(--p-dur-fast) var(--p-ease-out),
+    border-color var(--p-dur-fast) var(--p-ease-out),
+    color var(--p-dur-fast) var(--p-ease-out),
+    transform var(--p-dur-fast) var(--p-ease-out);
+}
+[data-jnuaf-design] .btn:hover,
+[data-jnuaf-design] .btn-orange:hover,
+[data-jnuaf-design] .btn.o:hover { background: var(--p-orange-deep); color: var(--p-white); }
+[data-jnuaf-design] .btn:active,
+[data-jnuaf-design] .btn-orange:active,
+[data-jnuaf-design] .btn.o:active { transform: scale(.97); }
+[data-jnuaf-design] .btn.ghost,
+[data-jnuaf-design] .btn.g {
+  background: transparent;
+  border-color: var(--p-line);
+  color: var(--p-ink);
+}
+[data-jnuaf-design] .btn.ghost:hover,
+[data-jnuaf-design] .btn.g:hover { border-color: var(--p-orange); color: var(--p-orange-ink); }
+[data-jnuaf-design] .btn.danger {
+  background: transparent;
+  border-color: var(--p-red);
+  color: var(--p-red);
+}
+[data-jnuaf-design] .btn.sm { padding: 7px 13px; font-size: .78rem; }
+
+/* ---------------------------------------------------- Champs & formulaires */
+[data-jnuaf-design] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="submit"]),
+[data-jnuaf-design] select,
+[data-jnuaf-design] textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--p-line);
+  border-radius: 10px;
+  background: var(--p-paper-soft);
+  color: var(--p-ink);
+  font: inherit;
+  font-size: .9rem;
+  transition: border-color var(--p-dur) var(--p-ease-out), background-color var(--p-dur) var(--p-ease-out);
+}
+[data-jnuaf-design] textarea { min-height: 100px; line-height: 1.5; resize: vertical; }
+[data-jnuaf-design] input[type="checkbox"],
+[data-jnuaf-design] input[type="radio"] { width: auto; padding: 0; }
+[data-jnuaf-design] input:focus,
+[data-jnuaf-design] select:focus,
+[data-jnuaf-design] textarea:focus {
+  border-color: var(--p-orange);
+  background: var(--p-white);
+  outline: 0;
+}
+[data-jnuaf-design] input[type="file"] {
+  padding: 10px 12px;
+  border: 1px dashed rgba(14, 61, 40, .34);
+  border-radius: 12px;
+  background: var(--p-paper-soft);
+  color: var(--p-ink);
+  font-size: .82rem;
+}
+[data-jnuaf-design] input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--p-forest);
+  color: var(--p-white);
+  font: 700 .76rem var(--p-sans);
+  cursor: pointer;
+}
+[data-jnuaf-design] input[type="file"]:active::file-selector-button { transform: scale(.97); }
+
+/* ----------------------------------------------------------- Tableaux */
+[data-jnuaf-design] table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+[data-jnuaf-design] th,
+[data-jnuaf-design] td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--p-line);
+  text-align: left;
+  vertical-align: top;
+}
+[data-jnuaf-design] th {
+  font: 700 .68rem var(--p-caps);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--p-muted);
+}
+[data-jnuaf-design] tbody tr:hover { background: rgba(232, 98, 42, .05); }
+[data-jnuaf-design] .pill,
+[data-jnuaf-design] .badge-count {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--p-paper-soft);
+  color: var(--p-forest);
+  font: 700 .72rem/1.4 var(--p-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+[data-jnuaf-design] .pill.o { background: rgba(232, 98, 42, .12); color: var(--p-orange-ink); }
+[data-jnuaf-design] .pill.r { background: var(--p-red-soft); color: var(--p-red); }
+[data-jnuaf-design] .pill.g { background: var(--p-paper-soft); color: var(--p-muted); }
+
+/* -------------------------------------------------- Cartes & messages */
+[data-jnuaf-design] .card {
+  border: 1px solid var(--p-line);
+  border-radius: 16px;
+  background: var(--p-white);
+  box-shadow: 0 22px 50px -44px rgba(14, 61, 40, .8);
+}
+[data-jnuaf-design] .flash {
+  border: 1px solid rgba(14, 61, 40, .18);
+  border-radius: 12px;
+  background: var(--p-paper-soft);
+  color: var(--p-forest);
+  font-weight: 600;
+}
+[data-jnuaf-design] .errors {
+  border: 1px solid rgba(180, 35, 24, .22);
+  border-radius: 12px;
+  background: var(--p-red-soft);
+  color: var(--p-red);
+}
+
+/* ------------------------------------------------------- Réseaux sociaux */
+[data-jnuaf-design] .social-title { color: var(--p-gold-soft); opacity: .8; }
+[data-jnuaf-design] .socials,
+[data-jnuaf-design] .social-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-jnuaf-design] .socials a,
+[data-jnuaf-design] .social-links a {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .08);
+  color: var(--p-white);
+  transition: border-color var(--p-dur-fast) var(--p-ease-out), background-color var(--p-dur-fast) var(--p-ease-out), transform var(--p-dur-fast) var(--p-ease-out);
+}
+[data-jnuaf-design] .socials a:hover,
+[data-jnuaf-design] .social-links a:hover { border-color: var(--p-orange); background: rgba(232, 98, 42, .22); }
+[data-jnuaf-design] .socials a:active,
+[data-jnuaf-design] .social-links a:active { transform: scale(.97); }
+[data-jnuaf-design] .social-icon { width: 20px; height: 20px; flex: none; color: currentColor; }
+[data-jnuaf-design] .socials a::after,
+[data-jnuaf-design] .social-links a::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  width: max-content;
+  max-width: 240px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #0E2A17;
+  color: var(--p-white);
+  font: 500 .78rem/1.35 var(--p-sans);
+  text-align: center;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms var(--p-ease-out), transform 150ms var(--p-ease-out);
+  z-index: 20;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+}
+[data-jnuaf-design] .socials a:hover::after,
+[data-jnuaf-design] .socials a:focus-visible::after,
+[data-jnuaf-design] .social-links a:hover::after,
+[data-jnuaf-design] .social-links a:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+[data-jnuaf-design] .socials li:first-child a::after,
+[data-jnuaf-design] .social-links li:first-child a::after { left: 0; transform: translateY(4px); }
+[data-jnuaf-design] .socials li:first-child a:hover::after,
+[data-jnuaf-design] .social-links li:first-child a:focus-visible::after,
+[data-jnuaf-design] .social-links li:first-child a:hover::after,
+[data-jnuaf-design] .social-links li:first-child a:focus-visible::after { transform: translateY(0); }
+
+/* ------------------------------------------------------------- Public */
+[data-jnuaf-design="public"] body,
+[data-jnuaf-design="public"] {
+  background: var(--p-paper);
+  color: var(--p-ink);
+}
+[data-jnuaf-design="public"] .wrap { max-width: 1240px; }
+[data-jnuaf-design="public"] h1,
+[data-jnuaf-design="public"] h2,
+[data-jnuaf-design="public"] h3 {
+  font-family: var(--p-serif);
+  font-weight: 400;
+  letter-spacing: -.02em;
+}
+[data-jnuaf-design="public"] h2 { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.05; }
+[data-jnuaf-design="public"] .brand-logo {
+  width: 48px;
+  height: 48px;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--p-white);
+  box-shadow: 0 8px 22px -14px rgba(14, 61, 40, .8);
+}
+[data-jnuaf-design="public"] .nav {
+  background: color-mix(in srgb, var(--p-paper) 92%, transparent);
+  border-bottom: 1px solid var(--p-line);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+@media (min-width: 981px) {
+  [data-jnuaf-design="public"] .nav ul a {
+    height: 42px;
+    padding: 0 13px;
+    border-radius: 999px;
+    color: var(--p-ink);
+    font-size: .86rem;
+    font-weight: 600;
+    line-height: 42px;
+    transition: background-color var(--p-dur-fast) var(--p-ease-out), color var(--p-dur-fast) var(--p-ease-out), transform var(--p-dur-fast) var(--p-ease-out);
+  }
+  [data-jnuaf-design="public"] .nav ul a:hover { background: var(--p-paper-soft); color: var(--p-orange-ink); }
+  [data-jnuaf-design="public"] .nav ul a:active { transform: scale(.97); }
+}
+@media (max-width: 980px) {
+  [data-jnuaf-design="public"] .nav ul a {
+    border-radius: 10px;
+    color: var(--p-ink);
+    font-weight: 600;
+  }
+}
+[data-jnuaf-design="public"] .card,
+[data-jnuaf-design="public"] .panel,
+[data-jnuaf-design="public"] .value,
+[data-jnuaf-design="public"] .terr-card,
+[data-jnuaf-design="public"] .spk,
+[data-jnuaf-design="public"] .gal-folder,
+[data-jnuaf-design="public"] .prog li {
+  border: 1px solid var(--p-line);
+  border-radius: 16px;
+  background: var(--p-white);
+  box-shadow: 0 24px 50px -46px rgba(14, 61, 40, .8);
+}
+[data-jnuaf-design="public"] .stat b,
+[data-jnuaf-design="public"] .fig b,
+[data-jnuaf-design="public"] .t-code {
+  font-variant-numeric: tabular-nums;
+  color: var(--p-orange-ink);
+}
+[data-jnuaf-design="public"] footer {
+  background: #0A2015;
+  color: rgba(255, 255, 255, .66);
+  padding-block: clamp(60px, 8vw, 84px) 26px;
+}
+[data-jnuaf-design="public"] footer h4 { color: var(--p-gold-soft); font: 700 .65rem var(--p-caps); letter-spacing: .22em; text-transform: uppercase; }
+[data-jnuaf-design="public"] footer a:hover { color: var(--p-white); }
+
+/* Espace partenaires : mêmes tokens sans changer la structure. */
+[data-jnuaf-design="public"].partner-page { background: var(--p-paper); color: var(--p-ink); }
+[data-jnuaf-design="public"] .partner-header { background: color-mix(in srgb, var(--p-paper) 94%, transparent); border-bottom-color: var(--p-line); }
+[data-jnuaf-design="public"] .partner-brand { color: var(--p-forest); }
+[data-jnuaf-design="public"] .partner-card,
+[data-jnuaf-design="public"] .partner-panel {
+  border: 1px solid var(--p-line);
+  border-radius: 16px;
+  background: var(--p-white);
+}
+
+/* --------------------------------------------------------------- Admin */
+[data-jnuaf-design="admin"] body,
+[data-jnuaf-design="admin"] { background: var(--p-paper); color: var(--p-ink); }
+[data-jnuaf-design="admin"] h1,
+[data-jnuaf-design="admin"] h2,
+[data-jnuaf-design="admin"] h3 {
+  font-family: var(--p-serif);
+  font-weight: 400;
+  letter-spacing: -.015em;
+}
+[data-jnuaf-design="admin"] h1 { font-size: 1.7rem; }
+[data-jnuaf-design="admin"] h2 { font-size: 1.2rem; }
+[data-jnuaf-design="admin"] .side {
+  background: var(--p-forest);
+  color: var(--p-white);
+  border-right: 1px solid rgba(255, 255, 255, .08);
+}
+[data-jnuaf-design="admin"] .side .brand-logo {
+  width: 42px;
+  height: 42px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--p-white);
+}
+[data-jnuaf-design="admin"] .side a.nav,
+[data-jnuaf-design="admin"] .side summary {
+  border-radius: 999px;
+  color: rgba(255, 255, 255, .82);
+  font-weight: 600;
+  transition: background-color var(--p-dur-fast) var(--p-ease-out), color var(--p-dur-fast) var(--p-ease-out), transform var(--p-dur-fast) var(--p-ease-out);
+}
+[data-jnuaf-design="admin"] .side a.nav:hover,
+[data-jnuaf-design="admin"] .side summary:hover { background: rgba(255, 255, 255, .1); color: var(--p-white); }
+[data-jnuaf-design="admin"] .side a.nav:active { transform: scale(.97); }
+[data-jnuaf-design="admin"] .side a.nav[aria-current="page"] {
+  background: var(--p-orange);
+  color: var(--p-white);
+  opacity: 1;
+}
+[data-jnuaf-design="admin"] .main { background: var(--p-paper); }
+[data-jnuaf-design="admin"] .card {
+  border: 1px solid var(--p-line);
+  border-radius: 16px;
+  background: var(--p-white);
+  box-shadow: 0 20px 44px -44px rgba(14, 61, 40, .8);
+}
+[data-jnuaf-design="admin"] .stat b,
+[data-jnuaf-design="admin"] .stat.o b {
+  font-family: var(--p-serif);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--p-orange-ink);
+}
+[data-jnuaf-design="admin"] .pill { background: var(--p-paper-soft); color: var(--p-forest); }
+[data-jnuaf-design="admin"] .pill.o { background: rgba(232, 98, 42, .12); color: var(--p-orange-ink); }
+[data-jnuaf-design="admin"] .login {
+  max-width: 440px;
+  margin: clamp(40px, 10vh, 100px) auto;
+  padding: 30px;
+  border: 1px solid var(--p-line);
+  border-radius: 18px;
+  background: var(--p-white);
+  box-shadow: 0 30px 70px -56px rgba(14, 61, 40, .9);
+}
+
+/* ------------------------------------------------------------------
+   Alignement final sur la maquette jnuaf (design uniquement).
+   Le contenu, les routes et les attributs fonctionnels restent ceux
+   de jnuaf-complete : seules les valeurs visuelles sont reprises.
+   ------------------------------------------------------------------ */
+:root {
+  --p-script: "Caveat Brush", "Segoe Print", cursive;
+  --p-ease-soft: cubic-bezier(.33, 1, .68, 1);
+  --p-header-h: 78px;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--p-header-h) + 18px); }
+
+[data-jnuaf-design] { font-size: 16px; line-height: 1.6; }
+
+/* Conteneur : même mesure de lecture que la maquette. */
+[data-jnuaf-design] .wrap {
+  width: min(100% - 48px, 1240px);
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+@media (max-width: 640px) {
+  [data-jnuaf-design] .wrap { width: min(100% - 32px, 1240px); }
+}
+
+/* Typographie : on neutralise l'affiche uppercase héritée. */
+[data-jnuaf-design] h1,
+[data-jnuaf-design] h2,
+[data-jnuaf-design] h3 { text-transform: none; font-stretch: normal; }
+[data-jnuaf-design] h1,
+[data-jnuaf-design] h2,
+[data-jnuaf-design] h3,
+[data-jnuaf-design] .hero-title { color: var(--p-forest); }
+[data-jnuaf-design] .hero-title { font-stretch: normal; text-transform: none; }
+[data-jnuaf-design] .script { font-family: var(--p-script); font-weight: 400; color: var(--p-forest-2); }
+[data-jnuaf-design] .lede { font-size: 1rem; }
+
+/* Bandeau supérieur : la couleur et la typographie de la maquette. */
+[data-jnuaf-design] .topbar {
+  background: var(--p-forest);
+  color: rgba(255, 255, 255, .68);
+  font: 600 .7rem var(--p-caps);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+[data-jnuaf-design] .topbar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding-block: 9px;
+  width: min(100% - 48px, 1240px);
+}
+[data-jnuaf-design] .topbar strong,
+[data-jnuaf-design] .topbar a { color: var(--p-gold-soft); font-weight: 700; }
+[data-jnuaf-design] .topbar a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* En-tête : hauteur, souplesse et marque éditoriale. */
+[data-jnuaf-design] .nav .wrap { min-height: var(--p-header-h); }
+[data-jnuaf-design] .nav ul { gap: 0; }
+[data-jnuaf-design] .nav ul li { position: relative; display: flex; align-items: center; }
+[data-jnuaf-design] .nav ul a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--p-ink);
+  font-size: .86rem;
+  font-weight: 600;
+}
+[data-jnuaf-design] .nav ul a::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 6px;
+  height: 1px;
+  background: var(--p-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--p-dur) var(--p-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-jnuaf-design] .nav ul a:hover { background: rgba(232, 98, 42, .06); color: var(--p-orange-ink); }
+  [data-jnuaf-design] .nav ul a:hover::after { transform: scaleX(1); }
+}
+[data-jnuaf-design] .brand__text { display: grid; line-height: 1.05; }
+[data-jnuaf-design] .brand__text b {
+  font-family: var(--p-serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: -.02em;
+}
+[data-jnuaf-design] .brand__text small {
+  font: 700 .55rem var(--p-caps);
+  letter-spacing: .2em;
+  color: var(--p-muted);
+  text-transform: uppercase;
+}
+
+/* Sous-menus : même surface que le mega-menu, avec les liens de jnuaf-complete. */
+[data-jnuaf-design] .sub,
+[data-jnuaf-design] .nav ul ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  min-width: 0 !important;
+  width: min(520px, calc(100vw - 32px));
+  margin-top: 10px;
+  padding: 12px !important;
+  border: 1px solid var(--p-line);
+  border-radius: 0 0 18px 18px !important;
+  background: var(--p-white);
+  box-shadow: 0 30px 60px -34px rgba(14, 61, 40, .65);
+}
+[data-jnuaf-design] .sub-head,
+[data-jnuaf-design] .sub .sub-head {
+  grid-column: 1 / -1;
+  margin: 2px 8px 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--p-line);
+  font: 700 .62rem var(--p-caps);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--p-orange-ink);
+}
+[data-jnuaf-design] .sub a,
+[data-jnuaf-design] .sub .sub-ico {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 10px;
+  align-items: start;
+  min-width: 0;
+  padding: 10px 12px !important;
+  border-radius: 12px;
+  color: var(--p-ink);
+  box-shadow: none;
+}
+[data-jnuaf-design] .sub .sub-ico {
+  width: 26px;
+  height: 26px;
+  grid-template-columns: none;
+  place-items: center;
+  border: 1px solid var(--p-line);
+  border-radius: 50%;
+  font-family: var(--p-serif);
+  font-size: .78rem;
+  color: var(--p-orange-ink);
+}
+
+/* Le sous-menu reste masqué tant qu'il n'est pas ouvert (comportement conservé). */
+@media (min-width: 981px) {
+  [data-jnuaf-design] .nav .has-sub:hover > ul.sub,
+  [data-jnuaf-design] .nav .has-sub:focus-within > ul.sub,
+  [data-jnuaf-design] .nav .has-sub.open > ul.sub { display: grid !important; }
+}
+@media (max-width: 980px) {
+  [data-jnuaf-design] .nav .has-sub.open > ul.sub { display: grid !important; }
+}
+
+/* Boutons : variantes et ombre de la maquette. */
+[data-jnuaf-design] .btn,
+[data-jnuaf-design] .btn-orange,
+[data-jnuaf-design] .btn.o {
+  padding: 12px 18px;
+  font: 700 .84rem/1.2 var(--p-sans);
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  transition:
+    background-color var(--p-dur) var(--p-ease-out),
+    color var(--p-dur) var(--p-ease-out),
+    border-color var(--p-dur) var(--p-ease-out),
+    transform var(--p-dur-fast) var(--p-ease-out),
+    box-shadow var(--p-dur) var(--p-ease-out);
+}
+[data-jnuaf-design] .btn:hover:not(:active),
+[data-jnuaf-design] .btn-orange:hover:not(:active) { transform: none; }
+[data-jnuaf-design] .btn-primary,
+[data-jnuaf-design] .btn-orange,
+[data-jnuaf-design] .btn.o { box-shadow: 0 14px 30px -18px rgba(232, 98, 42, .95); }
+[data-jnuaf-design] .btn-primary { background: var(--p-orange); color: var(--p-white); }
+[data-jnuaf-design] .btn-dark { background: var(--p-forest); color: var(--p-white); }
+[data-jnuaf-design] .btn-light { background: var(--p-paper); color: var(--p-forest); }
+[data-jnuaf-design] .btn-ghost,
+[data-jnuaf-design] .btn.ghost,
+[data-jnuaf-design] .btn.g {
+  background: transparent;
+  border-color: var(--p-line);
+  color: var(--p-ink);
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-jnuaf-design] .btn-ghost:hover,
+  [data-jnuaf-design] .btn.ghost:hover,
+  [data-jnuaf-design] .btn.g:hover { border-color: var(--p-ink); background: var(--p-white); color: var(--p-forest); }
+  [data-jnuaf-design] .btn-primary:hover .arrow,
+  [data-jnuaf-design] .btn-orange:hover .arrow,
+  [data-jnuaf-design] .btn-dark:hover .arrow { transform: translateX(4px); }
+}
+[data-jnuaf-design] .btn .arrow { transition: transform var(--p-dur) var(--p-ease-out); }
+[data-jnuaf-design] .nav-space {
+  height: 42px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--p-ink);
+  font-size: .82rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-jnuaf-design] .nav-space:hover { background: rgba(14, 61, 40, .06); color: var(--p-forest); }
+}
+[data-jnuaf-design] .nav-space svg { width: 16px; height: 16px; }
+
+/* Hero de la maquette, appliqué au contenu existant. */
+[data-jnuaf-design="public"] .hero-title {
+  font-family: var(--p-serif);
+  font-size: clamp(4.6rem, 10.5vw, 9.2rem);
+  font-weight: 400;
+  line-height: .84;
+  letter-spacing: -.045em;
+}
+[data-jnuaf-design="public"] .hero-title .g { color: var(--p-forest); }
+[data-jnuaf-design="public"] .hero-title .o {
+  margin-top: 12px;
+  margin-left: .06em;
+  font-size: .55em;
+  font-style: italic;
+  letter-spacing: -.035em;
+  color: var(--p-orange);
+}
+[data-jnuaf-design="public"] .hero-full {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 26px 0 0;
+  font: 700 .72rem var(--p-caps);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--p-ink);
+}
+[data-jnuaf-design="public"] .hero-full::before { content: ""; width: 42px; height: 1px; background: var(--p-orange); }
+[data-jnuaf-design="public"] .tagline {
+  max-width: 20ch;
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  line-height: 1.08;
+}
+
+/* Cartes : rayon, densité et survol de la maquette. */
+[data-jnuaf-design="public"] .card,
+[data-jnuaf-design="public"] .panel,
+[data-jnuaf-design="public"] .value,
+[data-jnuaf-design="public"] .terr-card,
+[data-jnuaf-design="public"] .spk,
+[data-jnuaf-design="public"] .gal-folder,
+[data-jnuaf-design="public"] .prog li,
+[data-jnuaf-design="public"] .entry {
+  padding: 28px 26px;
+  border: 1px solid var(--p-line);
+  border-left: 1px solid var(--p-line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--p-white) 62%, transparent);
+  box-shadow: 0 24px 50px -46px rgba(14, 61, 40, .8);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-jnuaf-design="public"] a.card:hover,
+  [data-jnuaf-design="public"] a.panel:hover,
+  [data-jnuaf-design="public"] a.value:hover,
+  [data-jnuaf-design="public"] a.terr-card:hover,
+  [data-jnuaf-design="public"] a.spk:hover,
+  [data-jnuaf-design="public"] a.gal-folder:hover,
+  [data-jnuaf-design="public"] a.entry:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232, 98, 42, .45);
+    background: var(--p-white);
+    box-shadow: 0 28px 54px -40px rgba(14, 61, 40, .75);
+  }
+}
+
+/* Formulaires : champs ivoire et accent orange. */
+[data-jnuaf-design] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="submit"]),
+[data-jnuaf-design] select,
+[data-jnuaf-design] textarea {
+  padding: 12px 14px;
+  background: var(--p-paper);
+}
+[data-jnuaf-design] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="submit"]):hover,
+[data-jnuaf-design] select:hover,
+[data-jnuaf-design] textarea:hover { border-color: rgba(14, 61, 40, .32); }
+[data-jnuaf-design] input:focus,
+[data-jnuaf-design] select:focus,
+[data-jnuaf-design] textarea:focus { box-shadow: 0 0 0 3px rgba(232, 98, 42, .12); }
+[data-jnuaf-design] .form-card .field input:focus,
+[data-jnuaf-design] .form-card .field select:focus,
+[data-jnuaf-design] .form-card .field textarea:focus { box-shadow: 0 0 0 3px rgba(232, 98, 42, .12); }
+[data-jnuaf-design] input[type="checkbox"],
+[data-jnuaf-design] input[type="radio"] { accent-color: var(--p-orange); }
+
+/* Tableaux : densité et en-têtes de la maquette. */
+[data-jnuaf-design] th,
+[data-jnuaf-design] td { padding: 10px; }
+[data-jnuaf-design] th {
+  font-family: var(--p-sans);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: none;
+  color: var(--p-muted);
+}
+[data-jnuaf-design="admin"] th { position: static; background: transparent; color: var(--p-muted); }
+[data-jnuaf-design] tbody tr:hover { background: color-mix(in srgb, var(--p-paper-soft) 50%, transparent); }
+
+/* Pied de page : grille et bande inférieur de la maquette. */
+[data-jnuaf-design="public"] footer .wrap {
+  grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+  gap: 42px;
+}
+[data-jnuaf-design="public"] footer .ft-strip,
+[data-jnuaf-design="public"] footer .ft-bottom { grid-column: 1 / -1; }
+[data-jnuaf-design="public"] footer h4 { margin: 0 0 16px; }
+[data-jnuaf-design="public"] .ft-bottom {
+  margin-top: 54px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  font-size: .74rem;
+}
+[data-jnuaf-design="public"] footer a:hover { transform: translateX(3px); }
+
+/* Admin : retour à la charte de jnuaf (admin.css), y compris là où
+   admin-v3.css imposait ses propres valeurs avec !important. */
+[data-jnuaf-design="admin"] .side {
+  background: var(--p-forest) !important;
+  color: var(--p-white) !important;
+  border-right: 1px solid rgba(255, 255, 255, .08) !important;
+}
+[data-jnuaf-design="admin"] .side .brand {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 4px 14px !important;
+}
+[data-jnuaf-design="admin"] .side a.nav,
+[data-jnuaf-design="admin"] .side summary {
+  background: transparent !important;
+  color: rgba(255, 255, 255, .82) !important;
+  border-radius: 9px !important;
+  opacity: .85 !important;
+  font-size: .94rem !important;
+  font-weight: 600 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-jnuaf-design="admin"] .side a.nav:hover,
+  [data-jnuaf-design="admin"] .side summary:hover {
+    background: rgba(255, 255, 255, .08) !important;
+    color: var(--p-white) !important;
+    opacity: 1 !important;
+  }
+}
+[data-jnuaf-design="admin"] .side a.nav[aria-current="page"] {
+  background: rgba(255, 255, 255, .16) !important;
+  color: var(--p-white) !important;
+  opacity: 1 !important;
+}
+[data-jnuaf-design="admin"] .btn {
+  background: var(--p-forest) !important;
+  border-color: transparent !important;
+  color: var(--p-white) !important;
+  box-shadow: none !important;
+  padding: 9px 15px !important;
+  font-size: .9rem !important;
+}
+[data-jnuaf-design="admin"] .btn.o,
+[data-jnuaf-design="admin"] .btn.btn-orange,
+[data-jnuaf-design="admin"] .btn.primary {
+  background: var(--p-orange) !important;
+  color: var(--p-white) !important;
+}
+[data-jnuaf-design="admin"] .btn.ghost,
+[data-jnuaf-design="admin"] .btn.g {
+  background: transparent !important;
+  border-color: var(--p-line) !important;
+  color: var(--p-ink) !important;
+}
+[data-jnuaf-design="admin"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="submit"]),
+[data-jnuaf-design="admin"] select,
+[data-jnuaf-design="admin"] textarea {
+  padding: 10px 12px !important;
+  border: 1px solid var(--p-line) !important;
+  border-radius: 10px !important;
+  background: var(--p-paper) !important;
+  color: var(--p-ink) !important;
+  font-size: .9rem !important;
+}
+[data-jnuaf-design="admin"] input:focus,
+[data-jnuaf-design="admin"] select:focus,
+[data-jnuaf-design="admin"] textarea:focus {
+  border-color: var(--p-orange) !important;
+  box-shadow: 0 0 0 3px rgba(232, 98, 42, .12) !important;
+}
+
+/* Mode sombre : on garde des surfaces cohérentes avec la charte. */
+html[data-theme="dark"] {
+  --p-white: #16281B;
+  --p-orange-ink: #F3A17B;
+}
+html[data-theme="dark"] [data-jnuaf-design] .card,
+html[data-theme="dark"] [data-jnuaf-design="public"] footer { color: var(--p-ink); }
+html[data-theme="dark"] [data-jnuaf-design] .socials a,
+html[data-theme="dark"] [data-jnuaf-design] .social-links a { color: #FFFFFF; }
+
+/* --------------------------------------------------------- Mouvement */
+@media (prefers-reduced-motion: reduce) {
+  [data-jnuaf-design] *,
+  [data-jnuaf-design] *::before,
+  [data-jnuaf-design] *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

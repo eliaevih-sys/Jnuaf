@@ -288,7 +288,7 @@ class AutoIssueCards extends Command
 
                 Mail::mailer('team')->raw(implode("\n", $lines), function ($m) use ($to) {
 
-                    $m->from('team@jnuaf.org', 'JNUAF')->to($to)->subject("JNUAF : cartes de membre \u{e9}mises automatiquement");
+                    $m->from(config('jnuaf.team_email'), config('jnuaf.sender_name', 'PHENIXIA de la JNUAF'))->to($to)->subject("JNUAF : cartes de membre \u{e9}mises automatiquement");
 
                 });
 

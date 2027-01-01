@@ -32,7 +32,22 @@ class Setting extends Model
         'legal_publisher' => 'jnuaf.legal.publisher',
         'legal_director' => 'jnuaf.legal.director',
         'legal_host' => 'jnuaf.legal.host',
+        'notify_local_leads' => 'jnuaf.notify_local_leads',
+        'phx_hours_europe' => 'jnuaf.phenixia_hours.europe', 'phx_hours_africa' => 'jnuaf.phenixia_hours.africa',
+        'auto_day_before' => 'jnuaf.auto.day_before', 'auto_attestations' => 'jnuaf.auto.attestations',
+        'auto_survey' => 'jnuaf.auto.survey', 'auto_weekly' => 'jnuaf.auto.weekly',
+        // Référencement et annonces (lot 32).
+        'seo_google_verification' => 'jnuaf.seo.google_verification', 'seo_bing_verification' => 'jnuaf.seo.bing_verification',
+        'seo_ga4_id' => 'jnuaf.seo.ga4_id', 'seo_ads_id' => 'jnuaf.seo.ads_id',
+        // Signataires des courriers par pays (lot 31).
+        'sign_ci_name' => "jnuaf.letters.signatories.Côte d'Ivoire.name", 'sign_ci_gender' => "jnuaf.letters.signatories.Côte d'Ivoire.gender",
+        'sign_fr_name' => 'jnuaf.letters.signatories.France.name', 'sign_fr_gender' => 'jnuaf.letters.signatories.France.gender',
+        'sign_sn_name' => 'jnuaf.letters.signatories.Sénégal.name', 'sign_sn_gender' => 'jnuaf.letters.signatories.Sénégal.gender',
+        'sign_ma_name' => 'jnuaf.letters.signatories.Maroc.name', 'sign_ma_gender' => 'jnuaf.letters.signatories.Maroc.gender',
     ];
+
+    /** Codes des pays signataires (paramètres sign_<code>_name / sign_<code>_gender). */
+    public const SIGNATORY_COUNTRIES = ['ci' => "Côte d'Ivoire", 'fr' => 'France', 'sn' => 'Sénégal', 'ma' => 'Maroc'];
 
     public static function values(): array
     {

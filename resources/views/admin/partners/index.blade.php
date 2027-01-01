@@ -2,6 +2,7 @@
 @section('title', 'Demandes partenaires')
 
 @section('content')
+@include('admin.partials.tabs', ['tabs' => [['admin.partners.index', 'admin.partners.*', 'Demandes partenaires'], ['admin.partner-portal.index', 'admin.partner-portal.*', 'Documents & espaces partenaires'], ['admin.partner-logos.index', 'admin.partner-logos.*', 'Logos à publier']]])
 <div class="top"><div><h1>Demandes de partenariat</h1><p class="muted" style="margin:0">{{ $inquiries->total() }} demande(s) reçue(s) via le site</p></div><a class="btn ghost" href="{{ route('admin.partners.export', request()->query()) }}">Exporter en CSV</a></div>
 
 <form class="card filters" method="GET">

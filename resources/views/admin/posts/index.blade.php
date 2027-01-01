@@ -3,6 +3,7 @@
 @section('title', 'Articles')
 
 @section('content')
+@include('admin.partials.tabs', ['tabs' => [['admin.posts.index', 'admin.posts.*', 'Articles'], ['admin.comments.index', 'admin.comments.*', 'Commentaires']]])
 
 <div class="page-head">
 

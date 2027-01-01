@@ -49,7 +49,7 @@
 
             <span class="jm-dot" aria-hidden="true"></span>
 
-            team@jnuaf.org
+            {{ config('jnuaf.team_email') }}
 
         </div>
 
@@ -302,7 +302,7 @@
 
         <footer class="jm-footer">
 
-            {{ count($messages) }} message(s) affiché(s) · Compte team@jnuaf.org
+            {{ count($messages) }} message(s) affiché(s) · Compte {{ config('jnuaf.team_email') }}
 
         </footer>
 

@@ -13,7 +13,7 @@ class CommitteeApplication extends Model
     use HasFactory;
 
     protected $fillable = [
-        'full_name', 'email', 'phone', 'country', 'pole',
+        'full_name', 'email', 'phone', 'country', 'pole', 'linkedin',
         'cv_path', 'letter_path', 'consented_at', 'status', 'notes',
     ];
 
@@ -75,5 +75,10 @@ static::saved(function (self $application) {
     public function reviewer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reviewed_by');
+    }
+
+    public function territory(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Territory::class);
     }
 }

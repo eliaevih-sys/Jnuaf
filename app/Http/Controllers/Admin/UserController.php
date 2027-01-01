@@ -60,7 +60,20 @@ private function inviteUrl(User $user): string
 
 
 
-        $user = User::create($data + ['password' => $plainPassword]);
+        $data['email'] = mb_strtolower(trim((string) $data['email']));
+        $user = new User(\Illuminate\Support\Arr::except($data, ['role']) + ['password' => $plainPassword]);
+        $user->role = $data['role'];
+        $user->save();
+
+        // Même personne déjà retenue au comité avec cette adresse : on fusionne (un seul compte, pas de doublon).
+        $application = \App\Models\CommitteeApplication::where('status', 'accepted')->whereRaw('LOWER(email) = ?', [$data['email']])->first();
+        if ($application && ! User::where('committee_application_id', $application->id)->exists()) {
+            try {
+                app(\App\Services\CommitteeAccountService::class)->linkExisting($application, $user, $request->user(), $request);
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
 
 
 
@@ -68,7 +81,7 @@ private function inviteUrl(User $user): string
 
             Mail::to($user->email)->send(new AccountCreated($user, $this->inviteUrl($user)));
 
-            $status = 'Compte créé. Une invitation valable 72 heures a été envoyée à l’adresse email du compte.';
+            $status = 'Compte créé. Une invitation valable '.intdiv((int) config('auth.passwords.invitations.expire'), 60).' heures a été envoyée à l’adresse email du compte.';
 
         } catch (\Throwable $exception) {
 
@@ -126,13 +139,13 @@ $data = $this->validated($request, $user);
 
             if (! $user->is($request->user())) {
 
-                abort(403, 'Ce compte est protege.');
+                abort(403, 'Ce compte est protégé.');
 
             }
 
             if (mb_strtolower((string) $data['email']) !== mb_strtolower((string) $user->email) || $data['role'] !== Role::Admin->value) {
 
-                return back()->withErrors(['email' => 'Ce compte est protege : son adresse et son role ne peuvent pas etre modifies ici.']);
+                return back()->withErrors(['email' => 'Ce compte est protégé : son adresse et son rôle ne peuvent pas être modifiés ici.']);
 
             }
 
@@ -150,7 +163,9 @@ $data = $this->validated($request, $user);
         
 $before = $this->describe($user);
 
-        $user->update($data);
+        $user->fill(\Illuminate\Support\Arr::except($data, ['role']));
+        $user->role = $data['role'];
+        $user->save();
 
 
 
@@ -202,8 +217,13 @@ $before = $this->describe($user);
         abort_if($user->is($request->user()), 422, 
 'Vous ne pouvez pas supprimer votre propre compte.');
 
-        abort_if($user->isSuperAdmin(), 403, 'Ce compte est protege et ne peut pas etre supprime.');
-        abort_if((int) $user->getKey() === 1, 403, 'Ce compte est protege et ne peut pas etre supprime.');
+        abort_if($user->isSuperAdmin(), 403, 'Ce compte est protégé et ne peut pas être supprimé.');
+        // Plutôt qu'un identifiant figé : on ne supprime jamais le dernier administrateur actif.
+        abort_if(
+            $user->isAdmin() && User::where('role', \App\Enums\Role::Admin)->whereNull('suspended_at')->whereKeyNot($user->getKey())->doesntExist(),
+            403,
+            'Impossible de supprimer le dernier administrateur actif.'
+        );
 
         if (! $request->user()->isSuperAdmin()) {
 
@@ -222,7 +242,7 @@ $details = $this->describe($user);
         $this->audit('Compte supprimé', $details, $request);
 
 
-        return back()->with('status', 'Compte desactive : anonymisation definitive dans 30 jours (restaurable).');
+        return back()->with('status', 'Compte désactivé : anonymisation définitive dans 30 jours (restaurable).');
     }
 
     
@@ -230,7 +250,7 @@ $details = $this->describe($user);
 public function resetPassword(Request $request, User $user): RedirectResponse
 
     {
-        abort_if($user->isSuperAdmin(), 403, 'Ce compte est protege.');
+        abort_if($user->isSuperAdmin(), 403, 'Ce compte est protégé.');
 
         abort_if($user->is($request->user()), 422, 'Pour votre propre compte, utilisez « Mon profil » ou « Mot de passe oublié ».');
 
@@ -341,7 +361,7 @@ public function resetPassword(Request $request, User $user): RedirectResponse
 
 
 
-        return back()->with('status', 'Le compte est suspendu. Sa suppression doit etre confirmee par le super admin.');
+        return back()->with('status', 'Le compte est suspendu. Sa suppression doit être confirmée par le super admin.');
 
     }    private function describe(User $user): array
 

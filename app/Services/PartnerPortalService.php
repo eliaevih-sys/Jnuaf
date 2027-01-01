@@ -25,7 +25,10 @@ class PartnerPortalService
 
         return DB::table('users')->whereRaw('LOWER(TRIM(email)) = ?', [$email])->exists()
             || DB::table('registrations')->whereNull('anonymized_at')
-                ->whereRaw('LOWER(TRIM(email)) = ?', [$email])->exists();
+                ->whereRaw('LOWER(TRIM(email)) = ?', [$email])->exists()
+            // Partenaires : adresse d'une demande de partenariat reçue, ou d'un contact de prospection.
+            || DB::table('partner_inquiries')->whereRaw('LOWER(TRIM(email)) = ?', [$email])->exists()
+            || DB::table('prospects')->whereRaw('LOWER(TRIM(contact_email)) = ?', [$email])->exists();
     }
 
     public function event(PartnerShare $share, string $kind, ?string $detail = null, ?int $document = null): void
@@ -177,7 +180,7 @@ class PartnerPortalService
 
         if (! $this->knownEmail($share->email)) {
             throw ValidationException::withMessages([
-                'email' => 'Cette adresse n’est plus présente dans les comptes ou inscriptions non anonymisées.',
+                'email' => 'Cette adresse n’est liée à aucun compte, inscription, demande de partenariat ou contact de prospection.',
             ]);
         }
 

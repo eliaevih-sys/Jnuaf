@@ -32,13 +32,17 @@ class EventPageController extends Controller
 
     {
 
-        $event = Event::with('territory')->where('slug', $slug)->where('is_published', true)->firstOrFail();
+        // Un événement non publié reste visible en aperçu pour le Bureau de Pilotage (bouton « Voir » de l'admin).
+        $preview = (bool) auth()->user()?->isAdmin();
+        $event = Event::with('territory')->where('slug', $slug)->when(! $preview, fn ($q) => $q->where('is_published', true))->firstOrFail();
 
 
 
         if ($event->type === 'jnuaf') {
 
-            return redirect(route('home', array_filter(['territoire' => $event->territory?->code])) . '#inscription');
+            return $event->territory
+                ? redirect()->route('v2.register.city', strtolower((string) $event->territory->code))
+                : redirect()->route('v2.register');
 
         }
 
@@ -46,7 +50,7 @@ class EventPageController extends Controller
 
         $end = $event->ends_at ?? $event->starts_at;
 
-        $closed = ! $event->registration_open || ($end && $end->isPast());
+        $closed = ! $event->is_published || ! $event->registration_open || ($end && $end->isPast());
 
         $taken = Registration::where('event_id', $event->id)->where('status', RegistrationStatus::Confirmed)->count();
 

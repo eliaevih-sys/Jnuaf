@@ -41,7 +41,7 @@ class ChatService
 
             'global' => true,
 
-            'territory' => $user->isAdmin() || (int) $user->territory_id === (int) $room->territory_id,
+            'territory' => $user->canAccessTerritory($room->territory_id !== null ? (int) $room->territory_id : null),
 
             'direct' => in_array((int) $user->id, [(int) $room->user_a_id, (int) $room->user_b_id], true),
 
@@ -65,7 +65,7 @@ class ChatService
 
             ? Territory::query()->orderBy('city')->get()
 
-            : Territory::query()->whereKey($user->territory_id)->get();
+            : Territory::query()->whereIn('id', $user->visibleTerritoryIds() ?? [])->orderBy('city')->get();
 
 
 
@@ -274,7 +274,7 @@ public function postAttachment(User $user, ChatRoom $room, \Illuminate\Http\Uplo
 
 
     
-    public const EMOJIS = ['í ½í±', 'â¤ï¸', 'í ½í¸‚', 'í ½í¸®', 'í ¼í¾‰'];
+    public const EMOJIS = ["\u{1F44D}", "\u{2764}\u{FE0F}", "\u{1F602}", "\u{1F62E}", "\u{1F389}"]; // lot 35 : vrais Ã©mojis UTF-8 (les anciens octets Ã©taient invalides : les rÃ©actions Ã©chouaient)
 
 
 
@@ -316,7 +316,8 @@ public function postAttachment(User $user, ChatRoom $room, \Illuminate\Http\Uplo
 
         abort_unless(in_array($emoji, self::EMOJIS, true), 422, 'RÃ©action inconnue.');
 
-        abort_unless($message->trashed() === false, 422, 'Message supprimÃ©.');
+        // Lot 35 : le modÃ¨le n'a pas Â« SoftDeletes Â» : trashed() provoquait une erreur 500 Ã  chaque rÃ©action.
+        abort_unless($message->deleted_at === null, 422, 'Message supprimÃ©.');
 
 
 

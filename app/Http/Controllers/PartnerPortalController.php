@@ -167,6 +167,60 @@ class PartnerPortalController extends Controller
             ['Content-Type' => 'application/pdf'], $mode === 'lire' ? 'inline' : 'attachment'));
     }
 
+    /** Boîte à CV VIP : CV de participant·es vérifié·es, si le Bureau de Pilotage a ouvert l'accès à cet espace. */
+    public function cvs(Request $request, string $token, PartnerPortalService $portal)
+    {
+        $share = $portal->findToken($token);
+        if (! $this->logged($request, $share)) {
+            return $this->headers(redirect()->route('partner-portal.landing', $token));
+        }
+        $access = \App\Models\PartnerCvAccess::where('partner_share_id', $share->id)->first();
+        abort_unless($access && $portal->knownEmail($share->email), 403);
+        $items = \App\Models\CvSubmission::forPartners($access->countries ?: null)
+            ->when($request->filled('seeking'), fn ($q) => $q->where('seeking', $request->string('seeking')))
+            ->when($request->filled('q'), fn ($q) => $q->where('field', 'like', '%'.$request->string('q').'%'))
+            ->latest()->paginate(25)->withQueryString();
+
+        return $this->headers(response()->view('partner-portal.cvs', ['share' => $share, 'token' => $token, 'items' => $items, 'access' => $access]));
+    }
+
+    public function cvFile(Request $request, string $token, int $cv, PartnerPortalService $portal)
+    {
+        $share = $portal->findToken($token);
+        abort_unless($this->logged($request, $share) && $portal->knownEmail($share->email), 403);
+        $access = \App\Models\PartnerCvAccess::where('partner_share_id', $share->id)->first();
+        abort_unless($access, 403);
+        $item = \App\Models\CvSubmission::forPartners($access->countries ?: null)->findOrFail($cv);
+        abort_unless(is_file($item->filePath()), 404);
+        $portal->event($share, 'cv_téléchargé', $item->full_name.' (#'.$item->id.')');
+
+        return $this->headers(response()->download($item->filePath(), 'CV - '.$item->full_name.'.pdf', ['Content-Type' => 'application/pdf'], 'attachment'));
+    }
+
+    /** Dépôt du logo par le partenaire : en attente de publication par le Bureau de Pilotage (prévenu par e-mail). */
+    public function logo(Request $request, string $token, PartnerPortalService $portal)
+    {
+        $share = $portal->findToken($token);
+        abort_unless($this->logged($request, $share) && $portal->knownEmail($share->email), 403);
+        $data = $request->validate([
+            'logo' => ['required', 'file', 'mimes:png,jpg,jpeg,webp', 'max:2048', 'dimensions:min_width=120,min_height=40'],
+            'url' => ['nullable', 'url', 'max:255'],
+        ], ['logo.mimes' => 'Logo au format PNG, JPG ou WebP.', 'logo.max' => 'Logo de 2 Mo au maximum.', 'logo.dimensions' => 'Logo trop petit (120 × 40 pixels au minimum).']);
+        $mime = (string) $request->file('logo')->getMimeType();
+        $ext = ['image/png' => 'png', 'image/webp' => 'webp'][$mime] ?? 'jpg';
+        \Illuminate\Support\Facades\File::ensureDirectoryExists(\App\Models\PartnerLogoSubmission::dir(), 0750);
+        $stored = \Illuminate\Support\Str::random(32).'.'.$ext;
+        $request->file('logo')->move(\App\Models\PartnerLogoSubmission::dir(), $stored);
+        \App\Models\PartnerLogoSubmission::where('partner_share_id', $share->id)->where('status', 'pending')->update(['status' => 'rejected']);
+        \App\Models\PartnerLogoSubmission::create(['partner_share_id' => $share->id, 'name' => $share->name, 'url' => $data['url'] ?? null,
+            'stored' => $stored, 'mime' => $ext === 'jpg' ? 'image/jpeg' : $mime, 'status' => 'pending']);
+        $portal->event($share, 'logo_déposé');
+        $portal->admins('partner_logo_'.$share->id.'_'.time(), 'Logo à publier : '.$share->name,
+            $share->name.' a déposé son logo dans son espace partenaire. Publiez-le en un clic depuis l\'admin (Logos des partenaires).');
+
+        return $this->headers(redirect()->route('partner-portal.documents', $token)->with('status', 'Merci ! Votre logo a bien été reçu ; il sera publié très prochainement.'));
+    }
+
     public function logout(Request $request, string $token, PartnerPortalService $portal)
     {
         $share = $portal->findToken($token);

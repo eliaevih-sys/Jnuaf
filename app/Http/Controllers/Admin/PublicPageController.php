@@ -46,6 +46,9 @@ class PublicPageController extends Controller
 
         'legal' => '/legal',
         'team' => '/equipe',
+        // Lot 38 : pages préparées, masquées tant qu'elles ne sont pas prêtes (le menu affiche « Bientôt »).
+        'impact' => '/impact', 'agenda' => '/agenda', 'resources' => '/ressources', 'stories' => '/temoignages',
+        'route' => '/ma-route', 'mentors' => '/mentorat', 'campus' => '/organiser-sur-mon-campus', 'press' => '/presse', 'en' => '/en',
 
     ];
 

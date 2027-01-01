@@ -249,7 +249,7 @@
               
 <button type="button" data-react-emoji="{{ $emoji }}" title="{{ $emoji }}">
 
-              <img src="{{ '/me/public/images/emoji/'.(['Ì†ΩÌ±ç'=>'1f44d','‚ù§Ô∏è'=>'2764','Ì†ΩÌ∏Ç'=>'1f602','Ì†ΩÌ∏Æ'=>'1f62e','Ì†ºÌæâ'=>'1f389'][$emoji] ?? '').'.svg' }}" alt="" width="18" height="18" style="vertical-align:middle">
+              <img src="{{ '/me/public/images/emoji/'.(["\u{1F44D}"=>'1f44d',"\u{2764}\u{FE0F}"=>'2764',"\u{1F602}"=>'1f602',"\u{1F62E}"=>'1f62e',"\u{1F389}"=>'1f389'][$emoji] ?? '').'.svg' }}" alt="" width="18" height="18" style="vertical-align:middle">
 
             </button>
 
@@ -319,7 +319,8 @@
   var last = parseInt(log.dataset.last || '0', 10);
 
   var current = log.dataset.current;
-  var base = log.dataset.poll.split('/admin/')[0];
+  // Lot 36 : base de l'admin d√©duite de l'adresse r√©elle (adresse secr√®te ou /admin).
+  var base = log.dataset.poll.split('/discussions/')[0];
 
   var baseTitle = document.title;
 
@@ -353,7 +354,7 @@
   
 var emojis = JSON.parse(log.dataset.emojis || '[]');
 
-  var emojiFiles = { 'Ì†ΩÌ±ç': '1f44d', '‚ù§Ô∏è': '2764', 'Ì†ΩÌ∏Ç': '1f602', 'Ì†ΩÌ∏Æ': '1f62e', 'Ì†ºÌæâ': '1f389' };
+  var emojiFiles = { '\uD83D\uDC4D': '1f44d', '\u2764\uFE0F': '2764', '\uD83D\uDE02': '1f602', '\uD83D\uDE2E': '1f62e', '\uD83C\uDF89': '1f389' };
 
   function emojiImg(emoji) {
 
@@ -372,6 +373,9 @@ var emojis = JSON.parse(log.dataset.emojis || '[]');
 
 
 
+  /* Lot 41 : r√©actions existantes affich√©es √† l'ouverture de la page. */
+  var initialReactions = @json($reactions ?? []);
+  setTimeout(function () { Object.keys(initialReactions).forEach(function (id) { var box = log.querySelector('[data-reactions="' + id + '"]'); if (box) renderReactions(box, initialReactions[id]); }); }, 0);
   function renderReactions(box, data) {
 
     box.innerHTML = '';
@@ -404,7 +408,7 @@ var emojis = JSON.parse(log.dataset.emojis || '[]');
 
     try {
 
-      var r = await fetch(base + '/admin/discussions/messages/' + id + '/reactions', {
+      var r = await fetch(base + '/discussions/messages/' + id + '/reactions', {
 
         method: 'POST',
 
@@ -436,7 +440,7 @@ var emojis = JSON.parse(log.dataset.emojis || '[]');
 
     try {
 
-      var r = await fetch(base + url, {
+      var r = await fetch((/^https?:/.test(url) ? url : base + url), {
 
         method: 'DELETE',
 
@@ -660,7 +664,7 @@ emojis.forEach(function (emoji) {
 
       db.type = 'button';
 
-      db.dataset.delete = '/admin/discussions/messages/' + m.id;
+      db.dataset.delete = '/discussions/messages/' + m.id;
 
       db.textContent = 'Supprimer';
 
@@ -867,4 +871,5 @@ document.addEventListener('visibilitychange', function () {
   log.scrollTop = log.scrollHeight;
 })();
 </script>
+<script src="{{ asset('js/admin-chat-plus.js') }}?v=1" defer></script>
 @endsection

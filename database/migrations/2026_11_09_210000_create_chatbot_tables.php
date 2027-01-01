@@ -110,7 +110,10 @@ return new class extends Migration {
 
                 $t->timestamps();
 
-                $t->fullText(['question', 'keywords', 'variants', 'answer']);
+                // Index plein texte : MySQL / MariaDB uniquement (absent de SQLite, base de test).
+                if (\Illuminate\Support\Facades\DB::getDriverName() !== 'sqlite') {
+                    $t->fullText(['question', 'keywords', 'variants', 'answer']);
+                }
 
             });
 

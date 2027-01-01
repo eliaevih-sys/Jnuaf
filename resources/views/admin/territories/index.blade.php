@@ -19,7 +19,7 @@
             </form>
           </details>
         </td>
-        <td data-label="Pays">{{ $t->country }}</td>
+        <td data-label="Pays">{{ $t->country }}@if ($t->continent)<br><span class="muted">{{ $t->continent }}</span>@endif</td>
         <td data-label="Inscrites"><span>{{ $t->confirmed_count }}@if ($t->waitlisted_count) <span class="pill o">+ {{ $t->waitlisted_count }} en attente</span>@endif</span></td>
         <td data-label="Capacité"><span>
           @if ($t->capacity)

@@ -249,6 +249,12 @@ if (lb) {
     } else if (!el.validity.valid) {
       const key = Object.keys(MSG).find(k => el.validity[k]);
       msg = el.type === 'file' && el.validity.valueMissing ? (/image/.test(el.accept) ? 'Ajoutez une photo.' : 'Ajoutez un fichier PDF.') : (MSG[key] || el.validationMessage);
+      if (key === 'typeMismatch' && el.type === 'url') msg = 'Lien invalide : collez l’adresse complète, ex. https://www.linkedin.com/in/votre-nom';
+    } else if (el.value.trim() !== '' && /^(text|textarea)$/.test(el.type === 'textarea' ? 'textarea' : el.type) && !/(^|_)(email|phone|website)$/.test(el.name)) {
+      const letters = (el.value.match(/\p{L}/gu) || []).length;
+      const isName = /(^|_)(name|first_name|last_name|full_name|contact_name)$/.test(el.name);
+      if (isName && !/^[\p{L}\p{M}][\p{L}\p{M}'’ .\-]*$/u.test(el.value.trim())) msg = 'Lettres uniquement, s’il vous plaît.';
+      else if (letters < 2) msg = 'Indiquez un vrai texte.';
     }
     setErr(el, msg);
     return !msg;

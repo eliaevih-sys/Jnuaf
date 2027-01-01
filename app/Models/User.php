@@ -15,7 +15,9 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    protected $fillable = ['name', 'email', 'password', 'role', 'territory_id'];
+    // « role » volontairement absent : il ne s'attribue que de façon explicite ($user->role = ...),
+    // jamais par remplissage en masse depuis une requête.
+    protected $fillable = ['name', 'email', 'password', 'territory_id'];
 
     protected $hidden = ['password', 'remember_token', 'two_factor_recovery', 'totp_secret'];
 
@@ -24,6 +26,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'last_login_at' => 'datetime',
+            'team_public_consent_at' => 'datetime',
             'must_change_password' => 'boolean',
             'two_factor_enabled' => 'boolean',
             'two_factor_recovery' => 'encrypted:array',
@@ -158,7 +161,10 @@ public function avatarUrl(): ?string
 
 
 
-        return $this->isAdmin() && $central !== '' && mb_strtolower((string) $this->email) === $central;
+        $email = mb_strtolower((string) $this->email);
+
+        // Lot 42 : adresse centrale + équipe déclarée dans le .env (JNUAF_SUPER_ADMINS).
+        return $this->isAdmin() && (($central !== '' && $email === $central) || in_array($email, (array) config('jnuaf.super_admins', []), true));
 
     }
 
@@ -166,76 +172,82 @@ public function avatarUrl(): ?string
 
 
     
-private ?array $visibleIdsCache = null;
+    /** Types de perimetre geres par user_scopes. */
+    public const SCOPE_TYPES = ['city', 'country', 'continent', 'global'];
 
-
+    private ?array $visibleIdsCache = null;
 
     private bool $visibleIdsCached = false;
 
+    /** Coordination : administrateur ou role technique coordinator. Un membre n'a pas ces droits. */
+    public function canCoordinate(): bool
+    {
+        $role = $this->role instanceof Role ? $this->role : Role::tryFrom((string) $this->role);
 
+        return $role === Role::Admin || $role === Role::Coordinator;
+    }
 
     /**
-
      * Territoires visibles : null = tous (administrateur). Refus par defaut : aucun rattachement = aucun territoire.
-
+     * Un membre est limite a sa ville. Une coordination ajoute ses perimetres (ville, pays, continent, global).
      *
-
      * @return array<int, int>|null
-
      */
-
     public function visibleTerritoryIds(): ?array
-
     {
-
         if ($this->isAdmin()) {
-
             return null;
-
         }
 
         if ($this->visibleIdsCached) {
-
             return $this->visibleIdsCache;
-
         }
-
-
 
         $ids = $this->territory_id ? [(int) $this->territory_id] : [];
 
-        $scopes = \Illuminate\Support\Facades\DB::table('user_scopes')->where('user_id', $this->id)->get();
+        if ($this->canCoordinate()) {
+            $scopes = \Illuminate\Support\Facades\DB::table('user_scopes')->where('user_id', $this->id)->get();
 
-        foreach ($scopes as $scope) {
+            foreach ($scopes as $scope) {
+                $query = match (true) {
+                    $scope->scope_type === 'city' && $scope->scope_id => Territory::whereKey($scope->scope_id),
+                    $scope->scope_type === 'country' && $scope->scope_value => Territory::where('country', $scope->scope_value),
+                    $scope->scope_type === 'continent' && $scope->scope_value => Territory::where('continent', $scope->scope_value),
+                    $scope->scope_type === 'global' => Territory::query(),
+                    default => null,
+                };
 
-            if ($scope->scope_type === 'city' && $scope->scope_id) {
-
-                $ids[] = (int) $scope->scope_id;
-
-            } elseif ($scope->scope_type === 'country' && $scope->scope_value) {
-
-                $ids = array_merge($ids, Territory::where('country', $scope->scope_value)->pluck('id')->map(fn ($v) => (int) $v)->all());
-
-            } elseif ($scope->scope_type === 'continent' && $scope->scope_value) {
-
-                $ids = array_merge($ids, Territory::where('continent', $scope->scope_value)->pluck('id')->map(fn ($v) => (int) $v)->all());
-
+                if ($query) {
+                    $ids = array_merge($ids, $query->pluck('id')->map(fn ($v) => (int) $v)->all());
+                }
             }
-
         }
 
         $this->visibleIdsCached = true;
 
-
-
         return $this->visibleIdsCache = array_values(array_unique($ids));
-
     }
 
+    /** Le territoire fait-il partie du perimetre de ce compte ? */
+    public function canAccessTerritory(?int $territoryId): bool
+    {
+        $ids = $this->visibleTerritoryIds();
 
+        if ($ids === null) {
+            return true;
+        }
+
+        return $territoryId !== null && in_array((int) $territoryId, $ids, true);
+    }
+
+    /** Vide le cache du perimetre (apres un changement de grade ou de perimetre). */
+    public function forgetTerritoryCache(): void
+    {
+        $this->visibleIdsCache = null;
+        $this->visibleIdsCached = false;
+    }
 
     /** Territoire auquel l'utilisateur est restreint (null = tous). */
-
     public function scopedTerritoryId(): ?int
     {
         return $this->isAdmin() ? null : $this->territory_id;

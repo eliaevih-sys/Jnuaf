@@ -14,7 +14,7 @@
 
   <form method="GET" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
 
-    @if ($isAdmin)<select name="ville" data-autosubmit><option value="0">Toutes les villes</option>@foreach ($territories as $t)<option value="{{ $t->id }}" @selected($cityId === $t->id)>{{ $t->city }}</option>@endforeach</select>@endif
+    @if ($isAdmin || $territories->count() > 1)<select name="ville" data-autosubmit><option value="0">{{ $isAdmin ? 'Toutes les villes' : 'Tout mon périmètre' }}</option>@foreach ($territories as $t)<option value="{{ $t->id }}" @selected($cityId === $t->id)>{{ $t->city }}</option>@endforeach</select>@endif
 
     <select name="jours" data-autosubmit>@foreach ([7 => '7 jours', 30 => '30 jours', 90 => '90 jours'] as $v => $l)<option value="{{ $v }}" @selected($days === $v)>{{ $l }}</option>@endforeach</select>
 

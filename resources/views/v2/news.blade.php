@@ -1,11 +1,28 @@
+@extends('proposal.layout')
 
-@extends('layouts.v2')
-
-@section('title', "Actualit\u{e9}s")
+@section('title', 'Actualités')
 
 @section('content')
-
-<section><div class="wrap"><div class="sec-head"><p class="eyebrow">Actualit&eacute;s</p><h2>Nos <span class="o">actualit&eacute;s</span></h2><p class="lede">Les derni&egrave;res nouvelles de la JNUAF.</p></div><p>Contenu &agrave; compl&eacute;ter.</p></div></section>
-
+@php
+  $page = [
+    'eyebrow' => 'Actualités',
+    'title' => ['Nos', 'actualités'],
+    'lead' => 'Les dernières nouvelles de la JNUAF.',
+    'meta' => ['À venir'],
+    'blocks' => [
+      [
+        'type' => 'soon',
+        'title' => 'Le fil d’actualité arrive bientôt',
+        'text' => 'Retrouvez dès maintenant les articles publiés sur la page Actualités.',
+      ],
+    ],
+    'cta' => [
+      'title' => 'Ne rien manquer',
+      'text' => 'Consultez le fil d’actualités déjà en ligne.',
+      'label' => 'Voir toutes les actualités',
+      'href' => route('blog.index'),
+    ],
+  ];
+@endphp
+@include('proposal.partials.page-content', ['page' => $page, 'slug' => 'news'])
 @endsection
-

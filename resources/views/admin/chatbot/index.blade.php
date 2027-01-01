@@ -13,7 +13,8 @@
 <div class="page-head">
 
   <h1>Chatbot</h1>
-  <a class="btn" href="{{ route('admin.chatbot.sources') }}">Sources : PDF, liens, articles</a>
+  <a class="btn btn-green" href="{{ route('admin.chatbot.faqs') }}">Questions-réponses de PHENIXIA</a>
+  <a class="btn" href="{{ route('admin.chatbot.sources') }}">Documents et liens appris (PDF, pages, articles)</a>
 
   <form method="POST" action="{{ route('admin.chatbot.toggle') }}" style="display:inline">@csrf
 
@@ -102,37 +103,37 @@
 
 <h2>Questions sans r&eacute;ponse : apprendre au chatbot</h2>
 
+<p class="muted" style="margin-top:-6px">Le chatbot relit aussi chaque heure les pages publiques du site et les articles du blog : beaucoup de questions trouvent désormais leur réponse sans intervention. Les questions trop courtes ou sans sens (« ok », un prénom) peuvent être ignorées.</p>
+<div class="cb-grid">
 @forelse ($unanswered as $u)
-
-  <div class="card" style="margin-bottom:12px">
-
-    <p><strong>{{ $u->sample ?: $u->normalized }}</strong> <small>({{ $u->occurrences }} fois, derni&egrave;re le {{ $u->last_seen_at ? \Illuminate\Support\Carbon::parse($u->last_seen_at)->format('d/m/Y H:i') : '-' }})</small></p>
-
-    <form method="POST" action="{{ route('admin.chatbot.answer', $u->id) }}">
-
-      @csrf
-
-      <label>Question &agrave; enregistrer<input type="text" name="question" value="{{ $u->sample }}" required maxlength="255"></label>
-
-      <label>R&eacute;ponse<textarea name="answer" rows="3" required maxlength="2000"></textarea></label>
-
-      <label>Mots-cl&eacute;s (facultatif)<input type="text" name="keywords" maxlength="500"></label>
-
-      <label>Cat&eacute;gorie (facultatif)<input type="text" name="category" maxlength="60"></label>
-
-      <button class="btn btn-green" type="submit">R&eacute;pondre et apprendre</button>
-
-    </form>
-
-    <form method="POST" action="{{ route('admin.chatbot.ignore', $u->id) }}" style="margin-top:6px">@csrf<button class="btn" type="submit">Ignorer</button></form>
-
+  <div class="card cb-q">
+    <p class="cb-q-head"><strong>{{ \Illuminate\Support\Str::limit($u->sample ?: $u->normalized, 90) }}</strong><small>{{ $u->occurrences }} fois · {{ $u->last_seen_at ? \Illuminate\Support\Carbon::parse($u->last_seen_at)->format('d/m H:i') : '-' }}</small></p>
+    <details>
+      <summary class="btn sm">Répondre</summary>
+      <form method="POST" action="{{ route('admin.chatbot.answer', $u->id) }}" class="cb-form">
+        @csrf
+        <input type="text" name="question" value="{{ $u->sample }}" required maxlength="255" aria-label="Question à enregistrer">
+        <textarea name="answer" rows="3" required maxlength="2000" placeholder="Réponse" aria-label="Réponse"></textarea>
+        <input type="text" name="keywords" maxlength="500" placeholder="Mots-clés (facultatif)" aria-label="Mots-clés">
+        <input type="text" name="category" maxlength="60" placeholder="Catégorie (facultatif)" aria-label="Catégorie">
+        <button class="btn sm" type="submit">Répondre et apprendre</button>
+      </form>
+    </details>
+    <form method="POST" action="{{ route('admin.chatbot.ignore', $u->id) }}">@csrf<button class="btn sm ghost" type="submit">Ignorer</button></form>
   </div>
-
 @empty
-
   <div class="card"><p>Aucune question en attente.</p></div>
-
 @endforelse
+</div>
+<style>
+.cb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;align-items:start}
+.cb-q{margin:0;display:grid;gap:8px}
+.cb-q-head{margin:0;display:grid;gap:2px}
+.cb-q-head small{opacity:.7}
+.cb-q details[open]{grid-column:1/-1}
+.cb-form{display:grid;gap:6px;margin-top:8px}
+.cb-q>form,.cb-q details{display:inline-block}
+</style>
 
 
 

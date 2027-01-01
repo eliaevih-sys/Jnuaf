@@ -21,12 +21,12 @@ class PasswordResetController extends Controller
 
     public function email(Request $request): RedirectResponse
     {
-        $request->validate(['email' => ['required', 'email']]);
+        $request->validate(['email' => ['required', 'email', 'max:150']]);
 
         Password::sendResetLink($request->only('email'));
 
         // Même réponse que le compte existe ou non : on ne révèle pas quels emails ont un compte.
-        return back()->with('status', 'Si un compte existe pour cette adresse, un lien de réinitialisation vient d\'être envoyé (valable 3 minutes).');
+        return back()->with('status', 'Si un compte existe pour cette adresse, un lien de réinitialisation vient d\'être envoyé (valable '.(int) config('auth.passwords.users.expire').' minutes).');
     }
 
     public function edit(Request $request, string $token): View
@@ -38,7 +38,7 @@ class PasswordResetController extends Controller
     {
         $request->validate([
             'token' => ['required'],
-            'email' => ['required', 'email'],
+            'email' => ['required', 'email', 'max:150'],
             'password' => ['required', 'confirmed', new \App\Rules\StrongPassword(null, (string) $request->input('email'))],
         ]);
 

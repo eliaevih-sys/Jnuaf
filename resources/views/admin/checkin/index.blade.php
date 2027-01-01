@@ -39,6 +39,44 @@
     </div>
   </div>
 </div>
+{{-- Lot 35 : toutes les personnes attendues, filtrables, avec sélection et actions en masse. --}}
+<div class="card" style="margin-top:18px">
+  <h2 style="margin-top:0">Liste des inscrit(e)s</h2>
+  <form class="filters" method="GET" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+    <label style="flex:2 1 200px">Recherche<input type="search" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="Nom ou code badge"></label>
+    <label style="flex:1 1 130px">Ville<select name="territory"><option value="">Toutes</option>@foreach ($territories as $t)<option value="{{ $t->id }}" @selected(($filters['territory'] ?? '') == $t->id)>{{ $t->city }}</option>@endforeach</select></label>
+    <label style="flex:1 1 130px">Profil<select name="profile"><option value="">Tous</option>@foreach ($profiles as $v => $l)<option value="{{ $v }}" @selected(($filters['profile'] ?? '') === $v)>{{ $l }}</option>@endforeach</select></label>
+    <label style="flex:1 1 130px">Présence<select name="presence"><option value="">Tous</option><option value="present" @selected(($filters['presence'] ?? '') === 'present')>Présent(e)s</option><option value="absent" @selected(($filters['presence'] ?? '') === 'absent')>Attendu(e)s</option></select></label>
+    <button class="btn" type="submit">Filtrer</button>
+    <a class="btn ghost" href="{{ route('admin.checkin.index') }}">Réinitialiser</a>
+  </form>
+  <form id="bulk-form" method="POST" action="{{ route('admin.checkin.bulk') }}" data-bulk-max="100" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0">@csrf
+    <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="bulk-all"> Tout</label>
+    <span class="muted"><b id="bulk-count">0</b> sélectionné(e)s</span>
+    <button class="btn sm" type="submit" name="action" value="checkin" data-bulk-confirm="Pointer {n} personne(s) comme présente(s) ?" disabled>Marquer présent(e)</button>
+    <button class="btn sm ghost" type="submit" name="action" value="undo" data-bulk-confirm="Annuler le pointage de {n} personne(s) ?" disabled>Annuler le pointage</button>
+    @if (auth()->user()->isAdmin())<button class="btn sm o" type="submit" name="action" value="attestation" data-bulk-confirm="Envoyer l’attestation à {n} personne(s) pointée(s) ?" disabled>Envoyer l’attestation</button>@endif
+  </form>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th style="width:34px"></th><th>Nom</th><th>Profil</th><th>Ville</th><th>Badge</th><th>Présence</th></tr></thead>
+    <tbody>
+    @forelse ($list as $r)
+      <tr>
+        <td data-label=""><input type="checkbox" class="bulk-item" name="ids[]" value="{{ $r->id }}" form="bulk-form" aria-label="Sélectionner {{ $r->fullName() }}"></td>
+        <td class="lead"><a href="{{ route('admin.registrations.show', $r) }}"><b>{{ $r->fullName() }}</b></a></td>
+        <td data-label="Profil"><span class="pill">{{ $r->profile->label() }}</span></td>
+        <td data-label="Ville">{{ $r->territory?->city }}</td>
+        <td data-label="Badge"><code>{{ $r->badge_code }}</code></td>
+        <td data-label="Présence">@if ($r->checked_in_at)<span class="pill g">Présent(e) · {{ $r->checked_in_at->format('d/m H:i') }}</span>@if ($r->attestation_sent_at) <span class="pill">Attestation envoyée</span>@endif @else<span class="pill o">Attendu(e)</span>@endif</td>
+      </tr>
+    @empty
+      <tr><td colspan="6" class="muted">Personne ne correspond à ces filtres.</td></tr>
+    @endforelse
+    </tbody>
+  </table></div>
+  {{ $list->links('admin.partials.pager') }}
+</div>
+<script src="{{ asset('js/admin-bulk.js') }}?v=2" defer></script>
 @endsection
 
 @push('scripts')

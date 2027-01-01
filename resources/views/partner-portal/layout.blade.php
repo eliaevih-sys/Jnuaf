@@ -442,9 +442,13 @@
             }
         }
     </style>
+    <link
+        rel="stylesheet"
+        href="{{ asset('css/jnuaf-design.css') }}?v=4"
+    >
 </head>
 
-<body class="partner-page">
+<body class="partner-page" data-jnuaf-design="public">
 
 <header class="partner-header">
     <div class="partner-header-inner">
@@ -521,7 +525,7 @@
         </p>
 
         <p>
-            <a href="{{ route('home') }}#confidentialite">
+            <a href="{{ route('v2.legal') }}">
                 Confidentialité
             </a>
             ·
@@ -657,5 +661,6 @@
 
 @stack('scripts')
 
+<script src="{{ asset('js/input-guard.js') }}?v=2" defer></script>
 </body>
 </html>

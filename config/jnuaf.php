@@ -114,6 +114,23 @@ return [
             'institution' => 'Partenariat institutionnel (école, collectivité, bailleur)',
             'other' => 'Autre',
         ],
+        // Reconstruction contrôlée : offres et types d’organisation attendus par le formulaire partenaire.
+        'offers' => [
+            'sponsoring' => ['Sponsoring', 'Soutenir financièrement une édition ou un programme.'],
+            'skills' => ['Mécénat de compétences', 'Partager l’expertise de vos équipes.'],
+            'venue' => ['Accueil d’un événement', 'Recevoir une étape de la Tournée du Numérique.'],
+            'equipment' => ['Équipements & logistique', 'Fournir matériel, lieux ou moyens techniques.'],
+            'jobs' => ['Stages & emplois', 'Proposer des opportunités à la communauté.'],
+            'media' => ['Partenariat média', 'Relayer et couvrir nos actions.'],
+        ],
+        'org_types' => [
+            'company' => 'Entreprise',
+            'school' => 'École / université',
+            'institution' => 'Collectivité / institution',
+            'ngo' => 'Association / ONG',
+            'media' => 'Média',
+            'other' => 'Autre',
+        ],
         'benefits' => [
             'Visibilité auprès d\'une communauté franco-africaine engagée pour l\'égalité dans le numérique.',
             'Accès à un vivier de talents féminins : étudiantes, jeunes diplômées, reconversions.',

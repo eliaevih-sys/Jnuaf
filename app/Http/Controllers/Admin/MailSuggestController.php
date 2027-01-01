@@ -26,9 +26,7 @@ class MailSuggestController extends Controller
 
         $user = $request->user();
 
-        $role = $user->role instanceof \BackedEnum ? $user->role->value : (string) $user->role;
-
-        abort_unless($role === 'admin', 403);
+        abort_unless($user->isAdmin(), 403);
 
 
 

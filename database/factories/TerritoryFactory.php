@@ -13,7 +13,7 @@ class TerritoryFactory extends Factory
     public function definition(): array
     {
         return [
-            'code' => strtoupper($this->faker->unique()->lexify('???')),
+            'code' => 'Q'.strtoupper($this->faker->unique()->lexify('??')),
             'city' => $this->faker->city(),
             'country' => $this->faker->country(),
             'position' => 0,

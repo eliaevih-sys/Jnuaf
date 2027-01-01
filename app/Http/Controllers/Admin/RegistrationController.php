@@ -28,7 +28,47 @@ class RegistrationController extends Controller
             'territories' => $this->territoriesFor($request),
             'profiles' => Profile::options(),
             'filters' => $request->only(['q', 'territory', 'profile', 'status', 'presence']),
+            // Lot 35 : onglets par profil (avec nombre de candidatures en étude).
+            'tabs' => collect(Profile::cases())->mapWithKeys(fn ($p) => [$p->value => [
+                'label' => $p->label(),
+                'total' => Registration::currentEdition()->visibleTo($request->user())->where('profile', $p->value)->count(),
+                'pending' => Registration::currentEdition()->visibleTo($request->user())->where('profile', $p->value)->where('status', RegistrationStatus::Pending)->count(),
+            ]])->all(),
         ]);
+    }
+
+    /** Lot 35 : actions en masse sur les inscriptions (valider / refuser les candidatures, renvoyer les badges). */
+    public function bulk(Request $request, RegistrationService $service): RedirectResponse
+    {
+        $data = $request->validate([
+            'action' => ['required', Rule::in(['confirm', 'reject', 'resend'])],
+            'ids' => ['required', 'array', 'min:1', 'max:100'],
+            'ids.*' => ['integer'],
+        ]);
+        $done = 0;
+        $skipped = 0;
+        foreach (Registration::currentEdition()->visibleTo($request->user())->whereIn('id', $data['ids'])->get() as $r) {
+            try {
+                if ($data['action'] === 'confirm' && $r->status === RegistrationStatus::Pending) {
+                    $service->changeStatus($r, RegistrationStatus::Confirmed);
+                    $done++;
+                } elseif ($data['action'] === 'reject' && $r->status === RegistrationStatus::Pending) {
+                    $service->changeStatus($r, RegistrationStatus::Rejected);
+                    $done++;
+                } elseif ($data['action'] === 'resend' && $r->status === RegistrationStatus::Confirmed) {
+                    $service->sendConfirmation($r);
+                    $done++;
+                } else {
+                    $skipped++;
+                }
+            } catch (\Throwable $e) {
+                report($e);
+                $skipped++;
+            }
+        }
+        $label = ['confirm' => 'candidature(s) validée(s) : badge envoyé', 'reject' => 'candidature(s) refusée(s) : personne prévenue', 'resend' => 'badge(s) renvoyé(s)'][$data['action']];
+
+        return back()->with('status', $done.' '.$label.($skipped ? ' · '.$skipped.' ignorée(s) (statut non concerné)' : '').'.');
     }
 
     public function show(Request $request, Registration $registration): View
@@ -42,6 +82,13 @@ class RegistrationController extends Controller
     {
         $this->authorizeAccess($request, $registration);
 
+        // Lot 32 : civilité seule (pour accorder l'attestation), sans toucher au statut.
+        if ($request->has('civility') && ! $request->has('status')) {
+            $c = $request->validate(['civility' => ['nullable', 'in:f,m']])['civility'] ?? null;
+            $registration->forceFill(['civility' => $c ?: null])->save();
+
+            return back()->with('status', 'Civilité enregistrée : l’attestation est accordée en conséquence.');
+        }
         $data = $request->validate(['status' => ['required', Rule::enum(RegistrationStatus::class)]]);
         // Confirmer envoie le badge ; libérer une place confirmée promeut la liste d'attente.
         $service->changeStatus($registration, RegistrationStatus::from($data['status']));
@@ -145,7 +192,7 @@ class RegistrationController extends Controller
                     ->orWhere('email', 'like', $term)
                     ->orWhere('badge_code', 'like', $term));
             })
-            ->when($user->isAdmin() && $request->filled('territory'), fn (Builder $q) => $q->where('territory_id', $request->integer('territory')))
+            ->when($request->filled('territory') && $user->canAccessTerritory($request->integer('territory')), fn (Builder $q) => $q->where('territory_id', $request->integer('territory')))
             ->when($request->filled('profile'), fn (Builder $q) => $q->where('profile', $request->string('profile')))
             ->when($request->filled('status'), fn (Builder $q) => $q->where('status', $request->string('status')))
             ->when($request->input('presence') === 'present', fn (Builder $q) => $q->whereNotNull('checked_in_at'))
@@ -154,12 +201,19 @@ class RegistrationController extends Controller
 
     private function territoriesFor(Request $request)
     {
-        return $request->user()->isAdmin() ? Territory::active()->get() : collect();
+        $ids = $request->user()->visibleTerritoryIds();
+
+        if ($ids === null) {
+            return Territory::active()->get();
+        }
+
+        // Filtre par ville utile seulement pour un perimetre de plusieurs villes (pays, continent, global).
+        return count($ids) > 1 ? Territory::active()->whereIn('id', $ids)->get() : collect();
     }
 
     private function authorizeAccess(Request $request, Registration $registration): void
     {
         $user = $request->user();
-        abort_unless($user->isAdmin() || $registration->territory_id === $user->territory_id, 403);
+        abort_unless($user->canAccessTerritory($registration->territory_id), 403);
     }
 }

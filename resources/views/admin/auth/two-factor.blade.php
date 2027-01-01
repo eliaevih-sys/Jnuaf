@@ -35,7 +35,7 @@
   <form method="POST" action="{{ route('two-factor.verify') }}">
     @csrf
     <label for="code">Code de vérification</label>
-    <input id="code" type="text" name="code" required maxlength="20" autocomplete="one-time-code" autofocus>
+    <input id="code" type="text" name="code" required maxlength="20" autocomplete="one-time-code" data-only="code" autofocus>
     <div class="hint">Vous pouvez aussi saisir un code de secours (format XXXX-XXXX).</div>
     <button class="main" type="submit">Valider</button>
   </form>
@@ -45,5 +45,6 @@
     <form method="POST" action="{{ route('two-factor.cancel') }}">@csrf<button type="submit">Annuler</button></form>
   </div>
 </div>
+<script src="{{ asset('js/input-guard.js') }}?v=2" defer></script>
 </body>
 </html>

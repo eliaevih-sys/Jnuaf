@@ -4,6 +4,9 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\MeaningfulText;
+use App\Rules\PersonName;
+
 
 
 use App\Models\Event;
@@ -88,15 +91,15 @@ class StoreEventRegistrationRequest extends FormRequest
 
         return [
 
-            'last_name' => ['required', 'string', 'min:2', 'max:80'],
+            'last_name' => ['required', 'string', 'min:2', 'max:80', new PersonName],
 
-            'first_name' => ['required', 'string', 'min:2', 'max:80'],
+            'first_name' => ['required', 'string', 'min:2', 'max:80', new PersonName],
 
             'email' => ['required', 'email:rfc', 'max:150', Rule::unique('registrations', 'email')->where('edition', 'evt-' . $event->id)],
 
             'phone' => ['required', 'regex:/^\+?[0-9 .\-]{8,20}$/'],
 
-            'city' => ['required', 'string', 'min:2', 'max:80'],
+            'city' => ['required', 'string', 'min:2', 'max:80', new MeaningfulText],
 
             'territory_id' => $event->territory_id ? ['nullable'] : ['required', Rule::exists('territories', 'id')->where('is_active', true)],
 

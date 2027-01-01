@@ -12,10 +12,10 @@ enum Profile: string
     public function label(): string
     {
         return match ($this) {
-            self::Participante => 'Participante',
+            self::Participante => 'Participant(e)',
             self::Benevole => 'Bénévole',
             self::Mentor => 'Mentor',
-            self::Intervenante => 'Intervenante',
+            self::Intervenante => 'Intervenant(e)',
         };
     }
 
@@ -31,5 +31,11 @@ enum Profile: string
     public static function options(): array
     {
         return collect(self::cases())->mapWithKeys(fn ($c) => [$c->value => $c->label()])->all();
+    }
+
+    /** Profils dont l'inscription est une candidature étudiée avant confirmation et badge. */
+    public function requiresReview(): bool
+    {
+        return in_array($this, [self::Benevole, self::Mentor, self::Intervenante], true);
     }
 }

@@ -22,6 +22,11 @@
     <dl class="kv">
       <dt>Badge</dt><dd><code>{{ $r->badge_code }}</code></dd>
       <dt>Profil</dt><dd>{{ $r->profile->label() }}</dd>
+      <dt>Civilité</dt><dd>
+        <form method="POST" action="{{ route('admin.registrations.update', $r) }}" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">@csrf @method('PATCH')
+          <select name="civility" aria-label="Civilité" style="width:auto"><option value="">Non précisée (attestation neutre)</option><option value="f" @selected($r->civility === 'f')>Madame</option><option value="m" @selected($r->civility === 'm')>Monsieur</option></select>
+          <button class="btn sm ghost" type="submit">Enregistrer</button>
+        </form></dd>
       <dt>Statut</dt><dd>{{ $r->status->label() }}</dd>
       <dt>Email</dt><dd><a href="mailto:{{ $r->email }}">{{ $r->email }}</a></dd>
       <dt>Téléphone</dt><dd>{{ $r->phone }}</dd>

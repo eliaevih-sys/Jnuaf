@@ -1,5 +1,5 @@
 
-<x-mail-layout reply-address="team@jnuaf.org">
+<x-mail-layout :reply-address="config('jnuaf.team_email')">
 
     <h1 style="margin:0 0 20px;color:#14592A;font-size:23px;line-height:1.35">
 

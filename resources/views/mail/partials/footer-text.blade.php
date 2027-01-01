@@ -1,8 +1,10 @@
 @foreach (config('jnuaf.contacts', []) as $c)
 
-{!! $c['label'] !!} : {!! $c['phone'] !!}
+{!! $c['label'] !!} : {!! $c['phone'] !!} (WhatsApp : https://wa.me/{!! $c['whatsapp'] ?? preg_replace('/\D+/', '', $c['phone']) !!})
 
 @endforeach
+
+{!! "Nous écrire : ".config('jnuaf.contact_email', 'contact@jnuaf.org') !!}
 
 {!! "Suivez-nous :" !!}
 

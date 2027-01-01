@@ -513,7 +513,7 @@ if (in_array($scope, ['all', 'speakers'], true)) {
             $old = $user->avatar_path;
             $user->forceFill(['avatar_path' => $name])->save();
             if ($old && $old !== $name) {
-                app(AvatarService::class)->delete($old);
+                app(AvatarService::class)->archive($old, (int) $user->id);
             }
 
             $done[] = 'profil';
@@ -539,7 +539,7 @@ if (in_array($scope, ['all', 'speakers'], true)) {
             $oldPhoto = $app->photo_path;
             $app->forceFill(['photo_path' => $name, 'photo_consented_at' => now(), 'photo_rejected_at' => null, 'photo_reject_reason' => null])->save();
             if ($oldPhoto && $oldPhoto !== $name && preg_match('/^[0-9]+-[a-z0-9]{24}\.jpg$/', $oldPhoto) === 1) {
-                @unlink($dir.'/'.$oldPhoto);
+                app(PhotoArchiveService::class)->archive($dir.'/'.$oldPhoto, 'application', (int) $app->id);
             }
 
             $done[] = 'candidature';

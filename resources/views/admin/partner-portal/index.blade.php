@@ -1,6 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'Documents partenaires')
 @section('content')
+@include('admin.partials.tabs', ['tabs' => [['admin.partners.index', 'admin.partners.*', 'Demandes partenaires'], ['admin.partner-portal.index', 'admin.partner-portal.*', 'Documents & espaces partenaires'], ['admin.partner-logos.index', 'admin.partner-logos.*', 'Logos à publier']]])
 <h1>Documents partenaires</h1>
 @if(session('status'))<p class="card">{{ session('status') }}</p>@endif
 @if($errors->any())<div class="card">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif

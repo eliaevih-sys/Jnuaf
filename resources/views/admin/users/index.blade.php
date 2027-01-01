@@ -2,7 +2,7 @@
 @section('title', 'Comptes & exports')
 
 @section('content')
-<div class="top"><div><h1>Comptes de l'équipe</h1><p class="muted" style="margin:0">Une coordination ne voit et ne pointe que les inscriptions de son territoire.</p></div></div>
+<div class="top"><div><h1>Comptes de l'équipe</h1><p class="muted" style="margin:0">Une coordination voit et pointe les inscriptions de son périmètre (sa ville, plus pays, continent ou global si attribués). Un membre du comité n'a accès qu'au pointage de sa ville, aux discussions et à son profil.</p></div></div>
 
 <div class="card tbl" style="margin-bottom:16px">
   <table class="stack">
@@ -35,7 +35,7 @@
           </details>
         </td>
         <td data-label="Rôle"><span class="pill {{ $user->isAdmin() ? 'o' : '' }}">{{ $user->role->label() }}</span></td>
-        <td data-label="Territoire">{{ $user->territory?->city ?? '—' }}</td>
+        <td data-label="Territoire">{{ $user->territory?->city ?? '—' }}@unless ($user->isAdmin())<br><a class="muted" href="{{ route('admin.users.scopes', $user) }}">Périmètre</a>@endunless</td>
         <td data-label="Connexion">{{ $user->last_login_at?->format('d/m/Y H:i') ?? 'Jamais' }}@if($user->must_change_password)<br><span class="muted">Mot de passe temporaire en cours</span>@endif</td>
         <td>@if ($user->suspended_at && auth()->user()->isSuperAdmin())<form class="inline" method="POST" action="{{ route('admin.users.reactivate', $user) }}">@csrf<button class="btn sm o" type="submit">R&eacute;activer</button></form> @endif @unless ($user->is(auth()->user()) || $user->isSuperAdmin())<form class="inline" method="POST" action="{{ route('admin.users.destroy', $user) }}" data-confirm="Supprimer ce compte ? Sans validation du super admin, le compte sera seulement suspendu en attendant sa d&eacute;cision.">@csrf @method('DELETE')<button class="btn danger sm">Supprimer</button></form>@endunless</td>
       </tr>

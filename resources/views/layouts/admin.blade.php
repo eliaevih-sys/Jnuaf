@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-sensitive-base="{{ url('admin/confirmation-sensible') }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -23,73 +23,56 @@
 
       : 0;
 
+  // Menu regroupé par usage (lot 30) : chaque page reste à la même adresse.
   $navGroups = [
-
-    ['label' => "\u{c9}v\u{e9}nements", 'items' => [
-
+    ['label' => "📅 \u{c9}v\u{e9}nements", 'items' => [
       ['admin.events.index', 'admin.events.*', "\u{c9}v\u{e9}nements", true],
-
-      ['admin.territories.index', 'admin.territories.*', 'Territoires', true],
-
-      ['admin.program.index', 'admin.program.*', 'Programme', true],
-
-      ['admin.speakers.index', 'admin.speakers.*', 'Intervenantes', true],
-
-      ['admin.registrations.index', 'admin.registrations.*', 'Inscriptions', false],
-
+      ['admin.registrations.index', 'admin.registrations.*', 'Inscriptions', 'coord'],
       ['admin.checkin.index', 'admin.checkin.*', 'Pointage', false],
-
+      ['admin.program.index', 'admin.program.*', 'Programme', true],
+      ['admin.speakers.index', 'admin.speakers.*', 'Intervenant(e)s', true],
+      ['admin.territories.index', 'admin.territories.*', 'Territoires', true],
     ]],
-
-    ['label' => "Communaut\u{e9}", 'items' => [
-
-      ['admin.committee.index', 'admin.committee.*', "Candidatures comit\u{e9}", true],
-      ['admin.grades.index', 'admin.grades.*', "Grades du comit\u{e9}", true],
-
+    ['label' => "🧑‍🤝‍🧑 Comit\u{e9}", 'items' => [
+      ['admin.committee.index', ['admin.committee.*', 'admin.grades.*'], "Candidatures & page \u{c9}quipe", true],
+      ['admin.poles.board', 'admin.poles.*', "Mon p\u{f4}le", 'pole'],
       ['admin.cards.index', 'admin.cards.*', 'Cartes de membre', true],
-
-      ['admin.partners.index', 'admin.partners.*', 'Demandes partenaires', true],
-
-      ['admin.partner-portal.index', 'admin.partner-portal.*', 'Documents partenaires', true],
-
+      ['admin.drive.index', 'admin.drive.*', "Drive", false],
+    ]],
+    ['label' => '🤝 Partenaires', 'items' => [
+      ['admin.partners.index', ['admin.partners.*', 'admin.partner-portal.*', 'admin.partner-logos.*'], 'Demandes & documents', true],
+      ['admin.prospects.index', 'admin.prospects.*', "Prospection", 'partenariats'],
+      ['admin.letters.index', 'admin.letters.*', "Courriers partenariats", 'partenariats'],
       ['admin.sponsors.index', 'admin.sponsors.*', 'Bandeau partenaires', true],
-
+      ['admin.cvbox.index', 'admin.cvbox.*', "Bo\u{ee}te \u{e0} CV VIP", true],
     ]],
-
-    ['label' => 'Communication', 'items' => [
-
-      ['admin.newsletter.index', 'admin.newsletter.*', 'Newsletter', true],
-
-      ['admin.mailbox.inbox', 'admin.mailbox.*', 'Messagerie', true],
-
-      ['admin.chat.show', 'admin.chat.*', 'Discussions', false],
-
-      ['admin.posts.index', 'admin.posts.*', 'Articles du blog', true],
+    ['label' => '🌐 Site & blog', 'items' => [
+      ['admin.posts.index', ['admin.posts.*', 'admin.comments.*'], 'Blog & commentaires', true],
       ['admin.pages.index', 'admin.pages.*', 'Pages publiques', true],
+      ['admin.impact.index', 'admin.impact.*', "Chiffres d\u{2019}impact", true],
+      ['admin.content.home', ['admin.content.*', 'admin.interventions.*', 'admin.surveys.*'], 'Contenus & demandes', true],
       ['admin.gallery.index', 'admin.gallery.*', 'Galerie', true],
-      ['admin.chatbot.index', 'admin.chatbot.*', 'Chatbot', true],
-
+      ['admin.chatbot.index', 'admin.chatbot.*', 'Chatbot PHENIXIA', true],
+      ['admin.preview.index', 'admin.preview.*', "Coup d\u{2019}\u{153}il", true],
     ]],
-
-    ['label' => 'Administration', 'items' => [
-
+    ['label' => '✉️ Communication', 'items' => [
+      ['admin.newsletter.index', 'admin.newsletter.*', 'Newsletter', true],
+      ['admin.mailbox.inbox', 'admin.mailbox.*', 'Messagerie', true],
+      ['admin.chat.show', 'admin.chat.*', 'Discussions', false],
+    ]],
+    ['label' => '⚙️ Administration', 'items' => [
       ['admin.sensitive.index', 'admin.sensitive.*', 'Validations', true, true],
-      ['admin.trash.index', 'admin.trash.*', 'Corbeille', true, false],
-
       ['admin.users.index', 'admin.users.*', "Comptes & exports", true],
-
-      ['admin.security.index', 'admin.security.*', "Journal de s\u{e9}curit\u{e9}", true],
-
-      ...(auth()->user()?->isSuperAdmin() ? [['admin.audit.rights', 'admin.audit.*', 'Audit des droits', true]] : []),
       ['admin.settings.edit', 'admin.settings.*', "Param\u{e8}tres", true],
-
+      ['admin.security.index', 'admin.security.*', "Journal de s\u{e9}curit\u{e9}", true],
+      ...(auth()->user()?->isSuperAdmin() ? [['admin.audit.rights', 'admin.audit.*', 'Audit des droits', true]] : []),
+      ['admin.trash.index', 'admin.trash.*', 'Corbeille', true, false],
     ]],
-
   ];
 
   $navGroups = collect($navGroups)->map(function ($g) use ($u) {
 
-      $g['items'] = array_values(array_filter($g['items'], fn ($i) => $u->isAdmin() || ! $i[3]));
+      $g['items'] = array_values(array_filter($g['items'], fn ($i) => $u->isAdmin() || $i[3] === false || ($i[3] === 'coord' && $u->canCoordinate()) || ($i[3] === 'partenariats' && \App\Support\PoleAccess::inPole($u, \App\Support\PoleAccess::PARTNERSHIPS)) || ($i[3] === 'pole' && (\App\Support\PoleAccess::poleKey($u) !== null || $u->canCoordinate()))));
 
       return $g;
 
@@ -109,7 +92,7 @@
 
   <nav class="side-nav" id="admin-nav" aria-label="Navigation principale">
 
-    <a class="nav" href="{{ route('admin.dashboard') }}" @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif>Tableau de bord</a>
+    @if ($u->canCoordinate())<a class="nav" href="{{ route('admin.dashboard') }}" @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif>🏠 Tableau de bord</a>@endif
 
     @foreach ($navGroups as $g)
 
@@ -156,5 +139,7 @@
 @stack('scripts')
 <script src="{{ asset('js/admin-ui.js') }}?v2" defer></script>
 <script src="{{ asset('js/admin-nav.js') }}?v=1" defer></script>
+<script src="{{ asset('js/sensitive-modal.js') }}?v=1" defer></script>
+<script src="{{ asset('js/input-guard.js') }}?v=2" defer></script>
 </body>
 </html>

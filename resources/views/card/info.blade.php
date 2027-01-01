@@ -59,7 +59,7 @@
 
     <h2>À quoi sert la carte</h2>
 
-    <p>La carte de membre atteste l'appartenance de son titulaire à JNUAF.ORG. Elle est délivrée aux membres du Bureau de Pilotage, aux points focaux, aux membres du comité d'organisation, ainsi qu'aux intervenantes et mentors.</p>
+    <p>La carte de membre atteste l'appartenance de son titulaire à JNUAF.ORG. Elle est délivrée aux membres du Bureau de Pilotage, aux points focaux, aux membres du comité d'organisation, ainsi qu'aux intervenant(e)s et mentors.</p>
 
   </section>
 
@@ -73,7 +73,7 @@
 
       <li>Bureau de Pilotage, points focaux et comité d'organisation : 3 ans.</li>
 
-      <li>Intervenantes et mentors : 1 an, renouvelable.</li>
+      <li>Intervenant(e)s et mentors : 1 an, renouvelable.</li>
 
     </ul>
 

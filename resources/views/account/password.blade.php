@@ -76,6 +76,7 @@ button{margin-top:14px;width:100%;padding:12px 20px;border-radius:999px;border:2
 
 </main>
 
+<script src="{{ asset('js/input-guard.js') }}?v=2" defer></script>
 </body>
 
 </html>

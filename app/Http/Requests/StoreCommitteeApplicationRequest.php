@@ -2,6 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\MeaningfulText;
+use App\Rules\PersonName;
+
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -17,7 +20,14 @@ class StoreCommitteeApplicationRequest extends FormRequest
 
     protected function getRedirectUrl(): string
     {
-        return route('home').'#candidature';
+        return route('v2.committee');
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'email' => mb_strtolower(trim((string) $this->input('email'))),
+        ]);
     }
 
     public function rules(): array
@@ -25,10 +35,18 @@ class StoreCommitteeApplicationRequest extends FormRequest
         $max = config('jnuaf.committee.max_file_kb');
 
         return [
-            'full_name' => ['required', 'string', 'min:3', 'max:120'],
-            'email' => ['required', 'email:rfc', 'max:150'],
+            'full_name' => ['required', 'string', 'min:3', 'max:120', new PersonName],
+            'email' => [
+                'required',
+                'email:rfc',
+                'max:150',
+                Rule::unique('committee_applications', 'email'),
+            ],
             'phone' => ['required', 'regex:/^\+?[0-9 ().-]{8,20}$/'],
             'country' => ['required', Rule::in(config('jnuaf.committee.countries'))],
+            // Ville de candidature : uniquement une ville active de la JNUAF dans le pays choisi.
+            'territory_id' => ['required', 'integer', Rule::exists('territories', 'id')->where('is_active', true)->where('country', (string) $this->input('country'))],
+            'linkedin' => ['required', 'url', 'max:255', 'regex:#^https?://([a-z]{2,3}\.)?linkedin\.com/#i'],
             'pole' => ['required', Rule::in(config('jnuaf.committee.poles'))],
             // mimes s'appuie sur le contenu réel du fichier, pas seulement sur l'extension.
             'cv' => ['required', 'file', 'mimes:pdf', "max:{$max}"],
@@ -83,31 +101,15 @@ class StoreCommitteeApplicationRequest extends FormRequest
     public function messages(): array
     {
         return [
-
-
-            'photo.required' => "Ajoutez votre photo (elle servira \u{e0} votre carte de membre).",
-
-            'photo.mimes' => "La photo doit \u{ea}tre au format JPG, PNG ou WebP.",
-
-            'photo.max' => "La photo ne doit pas d\u{e9}passer 8 Mo.",
-
-            'photo.dimensions' => "La photo est trop petite (250 x 300 pixels au minimum).",
-
-            'photo.uploaded' => "La photo n'a pas pu \u{ea}tre envoy\u{e9}e (fichier trop lourd pour le serveur).",
-
-            'cv.mimes' => 'Le CV doit être au format PDF.',
-            'letter.mimes' => 'La lettre doit être au format PDF.',
-            'cv.max' => 'Le CV dépasse 2 Mo.',
-            'letter.max' => 'La lettre dépasse 2 Mo.',
-            'phone.regex' => "Numéro invalide, indiquez l'indicatif.",
-            'consent.accepted' => 'Cochez la case pour que le Bureau puisse conserver votre candidature.',
+            'email.unique' => 'Une candidature avec cette adresse e-mail existe déjà. Une seule candidature est autorisée.',
+            'linkedin.regex' => 'Indiquez l’adresse de votre profil LinkedIn (https://www.linkedin.com/in/...).',
+            'linkedin.url' => 'Indiquez l’adresse de votre profil LinkedIn (https://www.linkedin.com/in/...).',
         ];
     }
-
     public function attributes(): array
     {
         return [
-            'full_name' => 'nom et prénom', 'phone' => 'numéro WhatsApp', 'country' => 'pays',
+            'full_name' => 'nom et prénom', 'phone' => 'numéro WhatsApp', 'country' => 'pays', 'territory_id' => 'ville', 'linkedin' => 'profil LinkedIn',
             'pole' => 'pôle', 'cv' => 'CV', 'letter' => 'lettre de motivation',
         ];
     }

@@ -52,9 +52,9 @@ class SendMailboxTest extends Command
 
                 function ($message) use ($to) {
 
-                    $message->from('team@jnuaf.org', 'JNUAF')
+                    $message->from(config('jnuaf.team_email'), 'JNUAF')
 
-                        ->replyTo('team@jnuaf.org', 'JNUAF')
+                        ->replyTo(config('jnuaf.team_email'), 'JNUAF')
 
                         ->to($to)
 

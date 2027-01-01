@@ -35,6 +35,10 @@ class RequireSensitiveAction
         $level = (int) $level;
 
         $fingerprint = $svc->fingerprint($request, $key);
+        // Action rejouée après la page de code : « retour » doit ramener à la page d'origine.
+        if (($return = $request->session()->pull('sensitive.return_to')) && str_contains((string) $request->headers->get('referer'), 'confirmation-sensible')) {
+            $request->headers->set('referer', $return);
+        }
 
         $label = $svc->label($key);
 
@@ -46,7 +50,9 @@ class RequireSensitiveAction
 
             if ($user->isSuperAdmin()) {
 
-                if ($svc->takeFresh($request, $fingerprint)) {
+                // Un code valide ouvre une courte fenêtre (2 min) pour enchaîner les actions critiques
+                // (ex. valider une candidature puis créer le compte) sans ressaisir de code.
+                if ($svc->takeFresh($request, $fingerprint) || (time() - (int) $request->session()->get('sensitive.critical_at', 0)) < 120) {
 
                     $done("Action critique ex\u{e9}cut\u{e9}e");
 
@@ -117,6 +123,8 @@ class RequireSensitiveAction
             'url' => $request->fullUrl(),
 
             'back' => $back,
+            // Pour relancer l'action dès que le code est validé (sans la refaire à la main).
+            'input' => self::replayable($request),
 
         ]);
 
@@ -126,5 +134,14 @@ class RequireSensitiveAction
 
     }
 
-}
 
+    /** Données du formulaire rejouables (null si un fichier est joint : il faudra relancer à la main). */
+    private static function replayable(Request $request): ?array
+    {
+        if ($request->isMethod('GET') || count($request->allFiles()) > 0) {
+            return null;
+        }
+
+        return $request->except(['_token']);
+    }
+}

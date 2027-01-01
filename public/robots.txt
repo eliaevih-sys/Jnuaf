@@ -1,2 +1,13 @@
+# jnuaf.org : le site public est sous /me/public/
 User-agent: *
-Disallow:
+Disallow: /me/public/chatbot
+Disallow: /me/public/mon-inscription/
+Disallow: /me/public/espace-partenaire/
+Disallow: /me/public/equipe/accord/
+Disallow: /me/public/equipe/linkedin/
+Disallow: /me/public/newsletter/
+Disallow: /me/public/account
+Disallow: /me/public/photo/
+Allow: /
+
+Sitemap: https://jnuaf.org/me/public/sitemap.xml

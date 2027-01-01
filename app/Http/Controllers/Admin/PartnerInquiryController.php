@@ -55,6 +55,9 @@ class PartnerInquiryController extends Controller
         ]);
 
         $inquiry->forceFill($data + ['handled_by' => $request->user()->id, 'handled_at' => now()])->save();
+        if (in_array($data['status'] ?? null, ['discussion', 'signed'], true)) {
+            app(\App\Services\PartnerOnboarding::class)->signed($inquiry); // espace partenaire + invitation automatiques
+        }
 
         return back()->with('status', 'Demande mise à jour.');
     }
@@ -90,6 +93,9 @@ class PartnerInquiryController extends Controller
             }
 
             $inquiry->forceFill(['status' => $target, 'handled_by' => $request->user()->id, 'handled_at' => now()])->save();
+            if (in_array($data['status'], ['discussion', 'signed'], true)) {
+                app(\App\Services\PartnerOnboarding::class)->signed($inquiry);
+            }
 
             $done++;
 
@@ -101,7 +107,7 @@ class PartnerInquiryController extends Controller
 
         if ($same) {
 
-            $msg .= ', '.$same.' deja dans ce statut';
+            $msg .= ', '.$same.' déjà dans ce statut';
 
         }
 

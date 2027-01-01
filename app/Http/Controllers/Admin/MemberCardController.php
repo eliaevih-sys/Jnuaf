@@ -640,7 +640,7 @@ class MemberCardController extends Controller
 
                 'key' => $key,
 
-                'group' => 'Intervenantes et mentors',
+                'group' => 'Intervenant(e)s et mentors',
 
                 'label' => $registration->fullName().' — '.$registration->profile->label().' — '.$registration->territory->city.($registration->photo_path ? ' (photo fournie)' : ''),
 
@@ -670,5 +670,80 @@ class MemberCardController extends Controller
 
     }
 
-}
 
+    /**
+     * Actions en masse sur les cartes cochées : vérifier (bilan des statuts), envoyer par e-mail, renouveler,
+     * révoquer, supprimer (uniquement des cartes déjà révoquées ou expirées).
+     */
+    public function bulk(Request $request, MemberCardService $cards): RedirectResponse
+    {
+        $this->guard($request);
+        $data = $request->validate([
+            'action' => ['required', 'in:verify,send,renew,revoke,delete'],
+            'ids' => ['required', 'array', 'min:1', 'max:200'],
+            'ids.*' => ['integer'],
+        ], ['ids.required' => 'Cochez au moins une carte.']);
+        $selected = MemberCard::whereIn('id', $data['ids'])->get();
+        $done = 0;
+        $skipped = 0;
+
+        switch ($data['action']) {
+            case 'verify':
+                $valid = $selected->filter->isActive()->count();
+                $revoked = $selected->filter->isRevoked()->count();
+                $expired = $selected->count() - $valid - $revoked;
+
+                return back()->with('status', "Vérification de {$selected->count()} carte(s) : {$valid} valide(s), {$expired} expirée(s), {$revoked} révoquée(s).");
+            case 'send':
+                foreach ($selected as $card) {
+                    if (! $card->isActive() || ! filter_var((string) $card->email, FILTER_VALIDATE_EMAIL)) {
+                        $skipped++;
+                        continue;
+                    }
+                    try {
+                        Mail::mailer('team')->to($card->email)->send(new MemberCardMessage($card, $cards->pdfFor($card), $cards->filename($card)));
+                        $card->forceFill(['sent_at' => now()])->save();
+                        $done++;
+                        usleep(300000); // boîte team@ partagée : envois espacés
+                    } catch (\Throwable $e) {
+                        report($e);
+                        $skipped++;
+                    }
+                }
+
+                return back()->with('status', "{$done} carte(s) envoyée(s)".($skipped ? ", {$skipped} ignorée(s) (non valide, sans e-mail ou échec)." : '.'));
+            case 'renew':
+                foreach ($selected as $card) {
+                    if ($card->isRevoked() || $card->anonymized_at !== null) {
+                        $skipped++;
+                        continue;
+                    }
+                    $start = $card->valid_until->copy()->max(now()->startOfDay());
+                    $card->forceFill(['valid_until' => $start->addYears($cards->validityYears($card->category))->toDateString()])->save();
+                    $done++;
+                }
+
+                return back()->with('status', "{$done} carte(s) renouvelée(s)".($skipped ? ", {$skipped} révoquée(s) ignorée(s)." : '.').' Pensez à les renvoyer.');
+            case 'revoke':
+                foreach ($selected as $card) {
+                    if (! $card->isRevoked()) {
+                        $card->forceFill(['revoked_at' => now()])->save();
+                        $done++;
+                    }
+                }
+
+                return back()->with('status', "{$done} carte(s) révoquée(s).");
+            default: // delete
+                foreach ($selected as $card) {
+                    if ($card->isActive()) {
+                        $skipped++; // une carte valide se révoque d'abord
+                        continue;
+                    }
+                    $card->delete();
+                    $done++;
+                }
+
+                return back()->with('status', "{$done} carte(s) supprimée(s)".($skipped ? ", {$skipped} carte(s) encore valide(s) non supprimée(s) : révoquez-les d'abord." : '.'));
+        }
+    }
+}

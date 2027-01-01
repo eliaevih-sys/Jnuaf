@@ -32,7 +32,11 @@ class CommitteeAccountController extends Controller
 
         try {
 
-            $user = $service->create($application, $request->user(), $request);
+            [$user, $how] = $service->createOrLink($application, $request->user(), $request);
+
+            if ($how === 'fusionné') {
+                return back()->with('status', 'Candidature rattachée au compte existant de '.$user->email.' : aucun doublon créé.');
+            }
 
         } catch (\DomainException $e) {
 
@@ -42,11 +46,13 @@ class CommitteeAccountController extends Controller
 
 
 
-        return back()->with('status', $service->mailSent
+        $message = $service->mailSent
 
-            ? 'Compte cree. Une invitation valable 72 heures a ete envoyee a '.$user->email.'.'
+            ? 'Compte créé. Une invitation valable '.intdiv((int) config('auth.passwords.invitations.expire'), 60).' heures a été envoyée à '.$user->email.'.'
 
-            : "Compte cree, mais l'envoi de l'invitation a echoue. Utilisez Reinitialiser le mot de passe sur la page Comptes.");
+            : "Compte créé, mais l'envoi de l'invitation a échoué. Utilisez « Réinitialiser le mot de passe » sur la page Comptes.";
+
+        return back()->with('status', trim($message.' '.$service->notice));
 
     }
 

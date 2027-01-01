@@ -75,6 +75,9 @@ class ChatController extends Controller
 
             'messages' => $messages,
 
+            // Lot 41 : réactions déjà posées, affichées dès l'ouverture (avant : elles disparaissaient à l'actualisation).
+            'reactions' => app(\App\Services\ChatService::class)->reactionsFor(collect($messages instanceof \Illuminate\Contracts\Pagination\Paginator ? $messages->items() : $messages)),
+
             'lastId' => $lastId,
 
             'unread' => $unread,

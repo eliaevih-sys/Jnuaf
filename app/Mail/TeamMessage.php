@@ -46,9 +46,9 @@ class TeamMessage extends Mailable
 
         return new Envelope(
 
-            from: new Address('no-reply@jnuaf.org', 'JNUAF'),
+            from: new Address(config('jnuaf.team_email'), config('jnuaf.newsletter_sender_name', 'Team JNUAF')), // message écrit par une personne de l'équipe
 
-            replyTo: [new Address('team@jnuaf.org', 'JNUAF')],
+            replyTo: [new Address(config('jnuaf.team_email'), 'JNUAF')],
 
             subject: $this->subjectLine,
 

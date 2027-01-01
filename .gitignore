@@ -27,3 +27,7 @@ yarn-error.log
 
 old/
 backups/
+
+# Fichiers locaux à ne pas publier
+jnuaf_backup.sql
+TRAVAUX DIRIGES*.pdf

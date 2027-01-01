@@ -27,15 +27,26 @@
   <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=13">
   <link rel="stylesheet" href="{{ asset('css/cookie-banner.css') }}?v=1">
   <link rel="stylesheet" href="{{ asset('css/sponsors.css') }}?v=1">
+  <link rel="stylesheet" href="{{ asset('css/proposal.css') }}?v=1">
+  <link rel="stylesheet" href="{{ asset('css/proposal-pages.css') }}?v=1">
+  <link rel="stylesheet" href="{{ asset('css/jnuaf-design.css') }}?v=4">
 </head>
-<body>
+<body class="proposal" data-jnuaf-design="public">
 
-<header class="nav">
+<div class="topbar">
   <div class="wrap">
+    <span><strong>{{ config('jnuaf.organisation.name') }}</strong> · Journée du Numérique au Féminin</span>
+    <a href="{{ route('v2.committee') }}">Candidatures au comité d’organisation ouvertes · rejoignez le mouvement</a>
+  </div>
+</div>
+
+<header class="nav site-header">
+  <div class="wrap header-wrap">
     <a class="brand" href="{{ route('home') }}#top" aria-label="JNUAF, accueil">
       <img class="brand-logo" src="{{ asset('images/logo.jpg') }}" alt="JNUAF" width="200" height="200">
+      <span class="brand__text"><b>JNUAF</b><small>Numérique au féminin</small></span>
     </a>
-    <nav id="mainNav" aria-label="Navigation principale">
+    <nav id="mainNav" class="main-nav" aria-label="Navigation principale">
       <ul>
         <li><a href="{{ route('home') }}#qui-sommes-nous">Qui sommes-nous</a></li>
         <li><a href="{{ route('home') }}#programmes">Programmes</a></li>
@@ -45,9 +56,9 @@
         <li><a href="{{ route('home') }}#faq">FAQ</a></li>
       </ul>
     </nav>
-    <div class="nav-actions">
+    <div class="nav-actions header-actions">
       <button type="button" id="theme-toggle" aria-label="Changer le mode d'affichage" title="Mode sombre ou clair" style="background:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--ink);font:inherit;cursor:pointer">&#9790;</button>
-      <a class="btn btn-orange" href="{{ route('home') }}#inscription">S'inscrire</a>
+      <a class="btn btn-orange btn-primary" href="{{ route('home') }}#inscription">S'inscrire <span class="arrow" aria-hidden="true">→</span></a>
       <button class="burger" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>
     </div>
   </div>
@@ -71,11 +82,11 @@
         @endforeach
       </p>
 
-      <x-social-links />
+      <x-proposal-social-links />
 
     </div>
     <div><h4>{{ config('jnuaf.organisation.name') }}</h4><ul><li><a href="{{ route('home') }}#qui-sommes-nous">Qui sommes-nous</a></li><li><a href="{{ route('home') }}#programmes">Programmes</a></li><li><a href="{{ route('home') }}#organisation">Gouvernance</a></li><li><a href="{{ route('home') }}#territoires">Territoires</a></li><li><a href="{{ route('home') }}#partenaires">Devenir partenaire</a></li></ul></div>
-    <div><h4>Pratique</h4><ul><li><a href="{{ route('home') }}#evenement">JNUAF {{ config('jnuaf.edition') }}</a></li><li><a href="{{ route('home') }}#inscription">Inscription</a></li><li><a href="{{ route('home') }}#galerie">Galerie</a></li><li><a href="{{ route('home') }}#comite">Rejoindre le comité</a></li><li><a href="{{ route('home') }}#faq">FAQ</a></li><li><a href="{{ route('home') }}#confidentialite">Confidentialité</a></li><li><a href="{{ route('cookies') }}">Cookies</a></li><li><a href="{{ route('login') }}">Espace équipe</a></li></ul></div>
+    <div><h4>Pratique</h4><ul><li><a href="{{ route('home') }}#evenement">JNUAF {{ config('jnuaf.edition') }}</a></li><li><a href="{{ route('home') }}#inscription">Inscription</a></li><li><a href="{{ route('home') }}#galerie">Galerie</a></li><li><a href="{{ route('home') }}#comite">Rejoindre le comité</a></li><li><a href="{{ route('home') }}#faq">FAQ</a></li><li><a href="{{ route('home') }}#confidentialite">Confidentialité</a></li><li><a href="{{ route('cookies') }}">Cookies</a></li><li><a href="{{ route('account.show') }}">Mon espace</a></li></ul></div>
     <p class="fine"><span>© {{ config('jnuaf.edition') }} JNUAF · Journée du Numérique au Féminin</span><span>Pôle Tech &amp; Outils Numériques</span></p>
   </div>
 </footer>
@@ -109,7 +120,8 @@
 
 </script>
 
-<link rel="stylesheet" href="{{ asset('vendor/jnuaf-chatbot/chatbot.css') }}?v=s107">
-<script src="{{ asset('vendor/jnuaf-chatbot/chatbot.js') }}?v=s107" data-base="{{ url('chatbot') }}" defer></script>
+<link rel="stylesheet" href="{{ asset('css/phenixia.css') }}?v=3">
+<script src="{{ asset('js/phenixia.js') }}?v=5" data-base="{{ url('chatbot') }}" data-chat-url="{{ route('v2.chat') }}" data-home-url="{{ url('/') }}" defer></script>
+<script src="{{ asset('js/input-guard.js') }}?v=2" defer></script>
 </body>
 </html>

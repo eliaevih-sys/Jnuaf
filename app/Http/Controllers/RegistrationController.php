@@ -21,11 +21,13 @@ class RegistrationController extends Controller
         [$registration] = $service->register($request->safe()->except(['photo', 'cv']));
         $this->storeSpeakerFiles($request, $registration);
 
-        return redirect()->to(route('home').'#inscription')->with('registration', [
+        return redirect()->to(route('v2.register'))->with('registration', [
             'first_name' => $registration->first_name,
             'badge_code' => $registration->badge_code,
             'email' => $registration->email,
             'waitlisted' => $registration->status === RegistrationStatus::Waitlisted,
+            'pending' => $registration->status === RegistrationStatus::Pending,
+            'parent' => (bool) $registration->under15,
             'city' => $registration->territory->city,
         ]);
     }

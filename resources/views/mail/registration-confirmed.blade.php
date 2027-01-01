@@ -10,6 +10,7 @@
   <p style="text-align:center;margin:24px 0">
     <a href="{{ $manageUrl }}" style="background:#F26B1D;color:#fff;text-decoration:none;font-weight:bold;padding:13px 22px;border-radius:999px;display:inline-block">Gérer mon inscription</a>
   </p>
+  <p style="text-align:center;margin:0 0 20px"><a href="{{ $registration->calendarUrl() }}" style="background:#14592A;color:#fff;text-decoration:none;font-weight:bold;padding:13px 22px;border-radius:999px;display:inline-block">📅 Ajouter à mon agenda</a></p>
   <p style="font-size:13px;color:#55685B">Ce lien est personnel : ne le transférez pas. Un rappel vous sera envoyé quelques jours avant l'événement.</p>
   <p style="margin-bottom:0">À très bientôt,<br>Le Bureau de Pilotage de la JNUAF</p>
 </x-mail-layout>

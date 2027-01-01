@@ -37,7 +37,7 @@ class PartnerInquiryController extends Controller
             url: route('admin.partners.show', $inquiry),
         ));
 
-        return redirect()->to(route('home').'#partenaires')
+        return redirect()->to(route('v2.partners'))
             ->with('partner', ['organization' => $inquiry->organization]);
     }
 }

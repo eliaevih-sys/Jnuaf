@@ -48,5 +48,15 @@ class Event extends Model
 
     }
 
-}
+    /** Lien public d'inscription à partager (JNUAF : formulaire verrouillé sur la ville). */
+    public function publicUrl(): string
+    {
+        if ($this->type === 'jnuaf') {
+            return $this->territory
+                ? route('v2.register.city', strtolower((string) $this->territory->code))
+                : route('v2.register');
+        }
 
+        return route('events.show', $this->slug);
+    }
+}

@@ -278,7 +278,14 @@ class TrashService
 
             }
 
-        }if ($item->restored_at === null) {
+        }
+
+        // Suppression définitive d'une candidature : ses photos archivées partent aussi (RGPD).
+        if ($item->restored_at === null && ($data['table'] ?? null) === 'committee_applications' && ! empty($data['row']['id'])) {
+            app(PhotoArchiveService::class)->purge('application', (int) $data['row']['id']);
+        }
+
+        if ($item->restored_at === null) {
 
             foreach (($data['children']['registrations'] ?? []) as $row) {
 

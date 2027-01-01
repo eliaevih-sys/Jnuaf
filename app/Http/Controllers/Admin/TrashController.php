@@ -91,7 +91,7 @@ class TrashController extends Controller
 
 
 
-        return back()->with('status', 'Element supprime definitivement de la corbeille.');
+        return back()->with('status', 'Élément supprimé définitivement de la corbeille.');
 
     }
 

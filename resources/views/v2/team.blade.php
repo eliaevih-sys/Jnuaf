@@ -1,52 +1,106 @@
-@extends('layouts.v2')
+@extends('proposal.layout')
 
-
-
-@section('title', "\u{c9}quipe")
-
-
+@section('title', 'Équipe · JNUAF')
 
 @section('content')
+@php
+  $all = collect($groups)->flatten(1);
+  // Pays d'une fiche : son pays, plus toute sa zone si sa fonction la mentionne (ex. « Président JNUAF Afrique »).
+  $zones = ['afrique' => ["Côte d'Ivoire", 'Sénégal', 'Maroc'], 'europe' => ['France']];
+  $countriesOf = function ($m) use ($zones) {
+      $list = array_filter([trim(explode('·', (string) $m['scope'])[0])]);
+      foreach ($zones as $word => $cs) {
+          if (str_contains(mb_strtolower((string) $m['role']), $word)) { $list = array_merge($list, $cs); }
+      }
+      return array_values(array_unique($list));
+  };
+  $countries = $all->flatMap(fn ($m) => $countriesOf($m))->unique()->sort()->values();
+  $icons = ['Comité de direction' => '⭐', 'Responsables pays & villes' => '📍'];
+  $flag = fn ($c) => ['France' => '🇫🇷', "Côte d'Ivoire" => '🇨🇮', 'Sénégal' => '🇸🇳', 'Maroc' => '🇲🇦'][$c] ?? '🌍';
 
-<section><div class="wrap"><div class="sec-head"><p class="eyebrow">&Eacute;quipe</p><h2>Les visages de la <span class="o">JNUAF</span></h2><p class="lede">Les membres du comit&eacute; d&rsquo;organisation, par pays et par ville.</p></div>
+  // Le html des fiches est construit ici avec les vraies données, puis injecté dans un bloc du moteur.
+  ob_start();
+@endphp
+<style>.pblock--html .ptext{max-width:none}</style>
+@if ($countries->count() > 1)
+  <div class="pfilters" role="group" aria-label="Filtrer par pays">
+    <button class="is-active" type="button" data-team-filter="all" data-c="" aria-pressed="true">Tous <span>{{ $all->count() }}</span></button>
+    @foreach ($countries as $c)
+      <button type="button" data-team-filter="{{ $c }}" data-c="{{ $c }}" aria-pressed="false">{{ $flag($c) }} {{ $c }} <span>{{ $all->filter(fn ($m) => in_array($c, $countriesOf($m), true))->count() }}</span></button>
+    @endforeach
+  </div>
+@endif
 
-@forelse ($groups as $country => $cities)
-
-  <h3 style="margin:32px 0 8px">{{ $country }}</h3>
-
-  @foreach ($cities as $city => $members)
-
-    @if ($city !== '')<h4 class="muted" style="margin:16px 0 8px">{{ $city }}</h4>@endif
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px">
-
-      @foreach ($members as $m)
-
-        <figure style="margin:0">
-
-          @if (! empty($m['photo']))
-            <img src="{{ route('v2.team.photo', [$m['id'], $m['v']]) }}" alt="Portrait de {{ $m['name'] }}" width="300" height="375" loading="lazy" style="width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px">
-          @else
-            <div style="width:100%;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:#E3F1E5;border-radius:10px;font-weight:700;color:#14592A">{{ mb_strtoupper(mb_substr($m['name'], 0, 1)) }}</div>
-          @endif
-
-          <figcaption><strong>{{ $m['name'] }}</strong><br><span class="muted">{{ $m['pole'] }}</span></figcaption>
-
-        </figure>
-
-      @endforeach
-
-    </div>
-
+<div class="pteam">
+  @foreach ($groups as $group => $members)
+    <section class="team-group" data-team-group data-group="{{ $group }}">
+      <header class="team-group__head" data-reveal>
+        <h3><span aria-hidden="true">{{ $icons[$group] ?? '◆' }}</span> {{ $group }}</h3>
+        <span>{{ count($members) }} @choice('membre|membres', count($members))</span>
+      </header>
+      <div class="team-grid">
+        @foreach ($members as $i => $m)
+          @php
+            $memberCountries = $countriesOf($m);
+          @endphp
+          <article class="team-card" data-countries="{{ implode('|', $memberCountries) }}" data-c="{{ implode('|', $memberCountries) }}" data-reveal style="--d: {{ ($i % 4) * 60 }}ms">
+            <div class="team-card__photo">
+              <img src="{{ $m['kind'] === 'account' ? route('v2.team.account-photo', [$m['id'], $m['v']]) : route('v2.team.photo', [$m['id'], $m['v']]) }}" alt="Portrait de {{ $m['name'] }}" loading="lazy">
+            </div>
+            <div class="team-card__body">
+              <h4>{{ $m['name'] }}</h4>
+              <p class="team-card__role">{{ $m['role'] }}</p>
+              @if ($m['scope'])
+                <p class="team-card__scope">{{ $flag(trim(explode('·', (string) $m['scope'])[0])) }} {{ $m['scope'] }}</p>
+              @endif
+              @if ($m['linkedin'])
+                <a class="team-card__link" href="{{ $m['linkedin'] }}" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+              @endif
+            </div>
+          </article>
+        @endforeach
+      </div>
+    </section>
   @endforeach
+</div>
+@if (empty($groups))
+  <p class="muted">L’équipe sera présentée ici très bientôt.</p>
+@endif
+@php
+  $teamHtml = ob_get_clean();
+@endphp
 
-@empty
-
-  <p class="muted">L&rsquo;&eacute;quipe sera pr&eacute;sent&eacute;e ici tr&egrave;s bient&ocirc;t.</p>
-
-@endforelse
-
-</div></section>
-
+@php
+  $page = [
+    'eyebrow' => 'Le mouvement JNUAF',
+    'title' => ['Les visages de la', 'JNUAF'],
+    'lead' => 'Des bénévoles engagé(e)s en Afrique et en Europe : la direction, les responsables pays et villes, puis chaque pôle.',
+    'meta' => [$all->count() . ' membres', $countries->count() . ' pays', count($groups) . ' équipes'],
+    'blocks' => [
+      [
+        'type' => 'stats',
+        'eyebrow' => 'L’équipe en chiffres',
+        'title' => 'Des femmes et des hommes <em>engagés</em>',
+        'items' => [
+          ['icon' => '👥', 'value' => (string) $all->count(), 'label' => 'Membres', 'note' => 'Fiches publiées avec leur accord'],
+          ['icon' => '🌍', 'value' => (string) $countries->count(), 'label' => 'Pays', 'note' => 'Afrique et Europe'],
+          ['icon' => '◆', 'value' => (string) count($groups), 'label' => 'Équipes', 'note' => 'Direction, territoires et pôles'],
+        ],
+      ],
+      [
+        'type' => 'html',
+        'eyebrow' => 'Notre organisation',
+        'title' => 'La direction, les territoires, <em>les pôles</em>',
+        'html' => $teamHtml,
+      ],
+    ],
+    'cta' => [
+      'title' => 'Envie de faire bouger les lignes ?',
+      'text' => 'Rejoignez le comité d’organisation de la JNUAF dans votre ville ou votre pays.',
+      'label' => 'Nous rejoindre',
+      'href' => route('v2.committee'),
+    ],
+  ];
+@endphp
+@include('proposal.partials.page-content', ['page' => $page, 'slug' => 'team'])
 @endsection
-

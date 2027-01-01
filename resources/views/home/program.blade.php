@@ -1,9 +1,9 @@
-<section id="programme">
+<section class="pblock" id="programme">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head phead">
       <p class="eyebrow">Programme</p>
       <h2>Le déroulé <span class="o">de la journée</span></h2>
-      <p class="lede">Programme type, commun aux territoires. Les horaires, salles et noms des intervenantes de chaque territoire sont publiés ici dès leur validation.</p>
+      <p class="lede">Programme type, commun aux territoires. Les horaires, salles et noms des intervenant(e)s de chaque territoire sont publiés ici dès leur validation.</p>
     </div>
     <div class="prog-tabs" role="tablist" aria-label="Territoire">
       @foreach ($territories as $t)

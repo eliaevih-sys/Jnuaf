@@ -1,6 +1,6 @@
-<section id="territoires" class="terr">
+<section id="territoires" class="terr pblock">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head phead">
       <p class="eyebrow">Notre déploiement territorial</p>
       <h2>Inscrivez-vous <span class="o">près de chez vous</span></h2>
       <p class="lede">En France, en Côte d'Ivoire, au Sénégal et au Maroc, un Point focal coordonne localement la mobilisation, les partenariats et les bénévoles. Chaque inscription est rattachée à un territoire : votre coordination locale vous accompagne avant et pendant l'événement.</p>

@@ -1,19 +1,22 @@
-<section id="evenement">
+<section class="pblock" id="evenement">
   <div class="wrap">
     <div class="about-grid">
-      <div class="sec-head" style="margin-bottom:0">
+      <div class="sec-head phead" style="margin-bottom:0">
         <p class="eyebrow">JNUAF {{ config('jnuaf.edition') }} · le grand temps fort</p>
         <h2>La journée <span class="o">au féminin</span></h2>
         <svg class="underline" viewBox="0 0 180 12" aria-hidden="true"><path d="M2 9 C 50 2, 120 2, 178 7"/></svg>
         <div class="about-text">
-          <p>Chaque année, la Journée du Numérique au Féminin réunit étudiantes, professionnelles, mentors et intervenantes autour d'une même ambition : donner aux femmes toute leur place dans le numérique.</p>
+          <p>Chaque année, la Journée du Numérique au Féminin réunit étudiantes, professionnelles, mentors et intervenant(e)s autour d'une même ambition : donner aux femmes toute leur place dans le numérique.</p>
           <p>L'édition {{ config('jnuaf.edition') }} est organisée par {{ config('jnuaf.organisation.name') }} : le Bureau de Pilotage coordonne, les Points focaux l'organisent sur chacun des territoires.</p>
         </div>
       </div>
-      <div class="figures">
-        <div class="fig"><b>{{ $territories->count() }}</b><span>territoires</span></div>
-        <div class="fig"><b>{{ count($profiles) }}</b><span>profils d'inscription</span></div>
-        <div class="fig"><b>1</b><span>badge QR par personne</span></div>
+      <div class="event-side">
+        <img class="event-photo" src="{{ asset('images/site/accueil-temps-fort.jpeg') }}" alt="Participantes de la JNUAF à Abidjan" width="560" height="420" loading="lazy">
+        <div class="mini-figs">
+          <article class="t-card"><span class="t-code">{{ $territories->count() }}</span><span class="t-city">territoires</span></article>
+          <article class="t-card"><span class="t-code">{{ count($profiles) }}</span><span class="t-city">profils d’inscription</span></article>
+          <article class="t-card"><span class="t-code">1</span><span class="t-city">badge QR par personne</span></article>
+        </div>
       </div>
     </div>
 

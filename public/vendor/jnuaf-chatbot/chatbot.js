@@ -4,6 +4,9 @@
 
   var base = (script && script.getAttribute('data-base')) || '/chatbot';
 
+  var chatUrl = (script && script.getAttribute('data-chat-url')) || '/chat';
+  var homeUrl = (script && script.getAttribute('data-home-url')) || '/';
+
   var tokenEl = document.querySelector('meta[name=csrf-token]');
 
   var token = tokenEl ? tokenEl.content : '';
@@ -216,15 +219,20 @@
 
   function build(c) {
 
+    var pageRoot = document.getElementById('jc-chat-page');
+    var pageMode = !!pageRoot;
+    if (pageMode) { document.body.classList.add('jc-chat-page-active'); }
+
     cfg = c;
 
     toggle = el('button'); toggle.id = 'jc-toggle'; toggle.type = 'button'; toggle.textContent = '\uD83D\uDCAC';
 
-    toggle.setAttribute('aria-label', 'Ouvrir l\u2019assistant JNUAF'); toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Ouvrir ' + (c.name || 'PHENIXIA') + ', l\u2019assistant JNUAF'); toggle.setAttribute('aria-expanded', 'false');
 
-    panel = el('div'); panel.id = 'jc-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Assistant JNUAF');
+    panel = el('div'); panel.id = 'jc-panel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', (c.name || 'PHENIXIA') + ', assistant JNUAF');
+    if (pageMode) { panel.classList.add('jc-page'); }
 
-    var head = el('div', 'jc-head'); head.appendChild(el('span', '', 'Assistant JNUAF'));
+    var head = el('div', 'jc-head'); head.appendChild(el('span', '', (c.name || 'PHENIXIA') + ' \u00b7 Assistant JNUAF'));
 
     var close = el('button', '', '\u00d7'); close.type = 'button'; close.setAttribute('aria-label', 'Fermer'); head.appendChild(close);
 
@@ -244,7 +252,12 @@
 
     panel.appendChild(head); panel.appendChild(log); panel.appendChild(sendBar); panel.appendChild(foot);
 
-    document.body.appendChild(toggle); document.body.appendChild(panel);
+    if (pageMode) {
+      pageRoot.appendChild(panel);
+    } else {
+      document.body.appendChild(toggle);
+      document.body.appendChild(panel);
+    }
 
     say(c.welcome);
 
@@ -252,11 +265,25 @@
 
     function open(v) { panel.classList.toggle('open', v); toggle.setAttribute('aria-expanded', v ? 'true' : 'false'); if (v) { input.focus(); } else { toggle.focus(); } }
 
-    toggle.addEventListener('click', function () { open(!panel.classList.contains('open')); });
+    toggle.addEventListener('click', function () {
+      if (window.matchMedia('(max-width: 767px)').matches) {
+        window.location.href = chatUrl;
+        return;
+      }
+      open(!panel.classList.contains('open'));
+    });
 
-    close.addEventListener('click', function () { open(false); });
+    close.addEventListener('click', function () {
+      if (pageMode) { window.location.href = homeUrl; }
+      else { open(false); }
+    });
 
-    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { open(false); } });
+    panel.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (pageMode) { window.location.href = homeUrl; }
+        else { open(false); }
+      }
+    });
 
     sendBar.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value; input.value = ''; send(v, null); });
 

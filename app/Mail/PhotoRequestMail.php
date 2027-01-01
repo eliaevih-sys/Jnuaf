@@ -39,7 +39,7 @@ class PhotoRequestMail extends Mailable
 
     {
 
-        return new Envelope(from: new Address('no-reply@jnuaf.org', 'JNUAF'), subject: 'Action requise : envoyez votre photo pour votre carte de membre JNUAF');
+        return new Envelope(from: new Address('no-reply@jnuaf.org', config('jnuaf.sender_name', 'PHENIXIA de la JNUAF')), subject: 'Action requise : envoyez votre photo pour votre carte de membre JNUAF');
 
     }
 

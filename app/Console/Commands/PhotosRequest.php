@@ -108,7 +108,7 @@ class PhotosRequest extends Command
 
             try {
 
-                Mail::mailer('team')->to($email)->send(new PhotoRequestMail($first, url('/photo/'.$raw), PhotoCollectionService::DAYS));
+                Mail::to($email)->send(new PhotoRequestMail($first, url('/photo/'.$raw), PhotoCollectionService::DAYS));
 
                 DB::table('photo_requests')->where('token_hash', hash('sha256', $raw))->update(['sent_at' => now()]);
 

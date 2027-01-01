@@ -42,7 +42,7 @@ class MemberCardService
 
         'CO' => 'Comité d\'organisation',
 
-        'IM' => 'Intervenante / Mentor',
+        'IM' => 'Intervenant(e) / Mentor',
 
     ];
 
@@ -279,7 +279,7 @@ class MemberCardService
 
         if ($old && is_file($old)) {
 
-            @unlink($old);
+            app(PhotoArchiveService::class)->archive($old, 'card', (int) $card->id);
 
         }
 

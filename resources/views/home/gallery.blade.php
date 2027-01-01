@@ -25,9 +25,9 @@ $groups = $photos->filter(fn($p) => $p->url())->groupBy(function($p) {
 
 @endphp
 
-<section id="galerie"><div class="wrap">
+<section class="pblock" id="galerie"><div class="wrap">
 
-<div class="sec-head"><p class="eyebrow">Galerie</p><h2>Retour sur <span class="o">nos éditions</span></h2><p class="lede">Ouvrez un dossier, puis touchez une photo pour l’agrandir.</p></div>
+<div class="sec-head phead"><p class="eyebrow">Galerie</p><h2>Retour sur <span class="o">nos éditions</span></h2><p class="lede">Ouvrez un dossier, puis touchez une photo pour l’agrandir.</p></div>
 
 <div class="gal-folders" id="galFolders">
 

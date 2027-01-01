@@ -45,6 +45,8 @@ class AccountAnonymizer
 
         $oldEmail = (string) $user->email;
 
+        $oldAvatar = $user->avatar_path ?? null;
+
         app(SessionService::class)->endAll($user);
 
         $user->forceFill([
@@ -86,6 +88,14 @@ class AccountAnonymizer
         }
 
         \App\Models\KnownDevice::where('user_id', $id)->delete();
+
+        // Photo de profil et archives : données personnelles supprimées avec le compte.
+        try {
+            app(AvatarService::class)->delete($oldAvatar);
+            app(PhotoArchiveService::class)->purge('avatar', (int) $id);
+        } catch (\Throwable $e) {
+            report($e);
+        }
 
         if (Schema::hasTable('two_factor_challenges')) {
 

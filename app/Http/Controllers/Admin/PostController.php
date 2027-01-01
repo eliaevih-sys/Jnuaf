@@ -176,7 +176,22 @@ class PostController extends Controller
 
             'tags' => 'nullable|string|max:500',
 
+            // Lot 38 : photos du carrousel (dossier de la Galerie, ou photos téléversées et réordonnées).
+            'gallery' => ['nullable', 'string', 'max:60', 'regex:/^[A-Za-z0-9_\-]+$/'],
+            'gallery_keep' => ['nullable', 'array', 'max:40'],
+            'gallery_keep.*' => ['string', 'max:255', 'regex:#^posts/gallery/[A-Za-z0-9_\-./]+\.(jpe?g|png|webp)$#i'],
+            'gallery_files' => ['nullable', 'array', 'max:20'],
+            'gallery_files.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:6144'],
+
         ]);
+        $files = $request->file('gallery_files', []);
+        $list = array_values(array_unique((array) ($data['gallery_keep'] ?? [])));
+        foreach ($files as $file) {
+            $list[] = $file->store('posts/gallery', 'public');
+        }
+        unset($data['gallery_keep'], $data['gallery_files']);
+        $data['gallery_images'] = $list ?: null;
+        $data['gallery'] = ($data['gallery'] ?? '') !== '' && is_dir(public_path('images/galerie/'.$data['gallery'])) ? $data['gallery'] : null;
 
         $data['slug'] = \Illuminate\Support\Str::slug($data['slug'] ?: $data['title']);
         $data['content'] = \App\Support\HtmlCleaner::clean($data['content']);

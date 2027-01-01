@@ -51,7 +51,7 @@
 
     <h1>Cartes de membre</h1>
 
-    <p class="muted" style="margin:0">Bureau de Pilotage, points focaux, comité d'organisation, intervenantes et mentors.</p>
+    <p class="muted" style="margin:0">Bureau de Pilotage, points focaux, comité d'organisation, intervenant(e)s et mentors.</p>
 
   </div>
 
@@ -110,13 +110,39 @@
 
 
 
+<form id="bulkCards" class="card" method="POST" action="{{ route('admin.cards.bulk') }}" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px">
+  @csrf
+  <label style="display:flex;gap:6px;align-items:center;font-weight:700"><input type="checkbox" id="cardsAll"> Tout cocher</label>
+  <span class="muted" id="cardsCount">0 carte cochée</span>
+  <button class="btn sm ghost" type="submit" name="action" value="verify">Vérifier</button>
+  <button class="btn sm" type="submit" name="action" value="send">Envoyer par e-mail</button>
+  <button class="btn sm ghost" type="submit" name="action" value="renew">Renouveler</button>
+  <button class="btn sm ghost" type="submit" name="action" value="revoke">Révoquer</button>
+  <button class="btn sm danger" type="submit" name="action" value="delete">Supprimer</button>
+</form>
+<script>
+(function () {
+  var all = document.getElementById('cardsAll'), out = document.getElementById('cardsCount'), form = document.getElementById('bulkCards');
+  function boxes() { return document.querySelectorAll('input[name="ids[]"][form="bulkCards"]'); }
+  function upd() { var n = Array.prototype.filter.call(boxes(), function (b) { return b.checked; }).length; out.textContent = n + (n > 1 ? ' cartes cochées' : ' carte cochée'); }
+  all.addEventListener('change', function () { boxes().forEach(function (b) { b.checked = all.checked; }); upd(); });
+  document.addEventListener('change', function (e) { if (e.target.matches('input[name="ids[]"]')) upd(); });
+  form.addEventListener('submit', function (e) {
+    var n = Array.prototype.filter.call(boxes(), function (b) { return b.checked; }).length, a = e.submitter ? e.submitter.value : '';
+    var label = { verify: 'Vérifier', send: 'Envoyer par e-mail', renew: 'Renouveler', revoke: 'Révoquer', 'delete': 'Supprimer' }[a] || a;
+    if (!n) { e.preventDefault(); alert('Cochez au moins une carte.'); return; }
+    if (a !== 'verify' && !confirm(label + ' : ' + n + ' carte(s) ?')) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+})();
+</script>
+
 <div class="card">
 
   <table class="stack">
 
     <thead>
 
-      <tr><th>Numéro</th><th>Nom</th><th>Catégorie</th><th>Territoire</th><th>Valide jusqu'au</th><th>Statut</th><th></th></tr>
+      <tr><th style="width:28px"></th><th>Numéro</th><th>Nom</th><th>Catégorie</th><th>Territoire</th><th>Valide jusqu'au</th><th>Statut</th><th></th></tr>
 
     </thead>
 
@@ -125,6 +151,8 @@
       @forelse ($cards as $card)
 
         <tr>
+
+          <td><input type="checkbox" name="ids[]" value="{{ $card->id }}" form="bulkCards" aria-label="Sélectionner la carte {{ $card->number }}"></td>
 
           <td data-label="Numéro"><code>{{ $card->number }}</code></td>
 

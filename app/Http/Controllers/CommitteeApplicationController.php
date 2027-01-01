@@ -22,12 +22,14 @@ class CommitteeApplicationController extends Controller
             'email' => mb_strtolower($data['email']),
             'phone' => $data['phone'],
             'country' => $data['country'],
+            'linkedin' => $data['linkedin'],
             'pole' => $data['pole'],
             'cv_path' => $request->file('cv')->store('committee', 'local'),
             'letter_path' => $request->file('letter')->store('committee', 'local'),
             'consented_at' => now(),
         ]);
 
+        $application->forceFill(['territory_id' => (int) $data['territory_id']])->save();
         $this->storePhoto($request, $application);
 
 
@@ -40,19 +42,20 @@ class CommitteeApplicationController extends Controller
 
         Mail::to($application->email)->send(new CommitteeApplicationReceived($application));
 
-        $notifier->send(new AdminAlert(
+        $notifier->sendWithLocal(new AdminAlert(
             title: 'nouvelle candidature au comité',
             intro: "{$application->full_name} propose sa candidature au comité d'organisation.",
             details: [
                 'Pôle' => $application->pole,
                 'Pays' => $application->country,
+                'Ville' => (string) \App\Models\Territory::whereKey($application->territory_id)->value('city'),
                 'Email' => $application->email,
                 'WhatsApp' => $application->phone,
             ],
             url: route('admin.committee.show', $application),
-        ));
+        ), $application->territory_id, $application->country);
 
-        return redirect()->to(route('home').'#candidature')
+        return redirect()->to(route('v2.committee'))
             ->with('committee', ['pole' => $application->pole]);
     }
 

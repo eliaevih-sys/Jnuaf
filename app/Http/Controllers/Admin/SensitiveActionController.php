@@ -44,7 +44,7 @@ class SensitiveActionController extends Controller
 
 
 
-    public function verify(Request $request, SensitiveActionService $svc): RedirectResponse
+    public function verify(Request $request, SensitiveActionService $svc): RedirectResponse|View
 
     {
 
@@ -75,6 +75,9 @@ class SensitiveActionController extends Controller
 
 
         $request->session()->forget('sensitive.challenge');
+        if (! empty($challenge['back'])) {
+            $request->session()->put('sensitive.return_to', $challenge['back']);
+        }
 
 
 
@@ -83,6 +86,7 @@ class SensitiveActionController extends Controller
             if ($user->isSuperAdmin()) {
 
                 $request->session()->put('sensitive.fresh.'.$challenge['fingerprint'], time());
+                $request->session()->put('sensitive.critical_at', time());
 
             } else {
 
@@ -106,6 +110,16 @@ class SensitiveActionController extends Controller
 
             return redirect()->to($challenge['url']);
 
+        }
+
+        // Code correct : l'action est relancée tout de suite avec les mêmes données (le journal de sécurité garde la trace).
+        if (is_array($challenge['input'] ?? null)) {
+            return view('admin.sensitive.replay', [
+                'url' => (string) $challenge['url'],
+                'method' => strtoupper((string) $challenge['method']),
+                'fields' => self::flatten($challenge['input']),
+                'label' => (string) ($challenge['label'] ?? ''),
+            ]);
         }
 
 
@@ -183,7 +197,7 @@ if ($action->action_key === 'confirm_delete_user') {
 
             $action->forceFill(['status' => 'consumed', 'decided_by' => $user->id, 'decided_at' => now(), 'consumed_at' => now()])->save();
 
-            $svc->notify($user, 'Compte supprime apres validation', ['Demandeur' => (string) $action->user?->email, 'Compte' => (string) ($payload['email'] ?? '')], $request);
+            $svc->notify($user, 'Compte supprimé après validation', ['Demandeur' => (string) $action->user?->email, 'Compte' => (string) ($payload['email'] ?? '')], $request);
 
 
 
@@ -348,7 +362,7 @@ if ($action->action_key === 'confirm_delete_user') {
 
         if ($skipped) {
 
-            $msg .= ', '.$skipped.' ignoree(s) (deja traitee, expiree, votre propre demande ou suppression de compte a valider une par une)';
+            $msg .= ', '.$skipped.' ignorée(s) (déjà traitée, expirée, votre propre demande ou suppression de compte à valider une par une)';
 
         }
 
@@ -372,5 +386,26 @@ if ($action->action_key === 'confirm_delete_user') {
 
     }
 
-}
 
+    /**
+     * Données du formulaire en paires nom => valeur (tableaux : « champ[clé] »).
+     *
+     * @return array<int, array{0: string, 1: string}>
+     */
+    private static function flatten(array $input, string $prefix = ''): array
+    {
+        $out = [];
+
+        foreach ($input as $key => $value) {
+            $name = $prefix === '' ? (string) $key : $prefix.'['.$key.']';
+
+            if (is_array($value)) {
+                array_push($out, ...self::flatten($value, $name));
+            } elseif ($value !== null) {
+                $out[] = [$name, is_bool($value) ? ($value ? '1' : '0') : (string) $value];
+            }
+        }
+
+        return $out;
+    }
+}

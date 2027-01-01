@@ -40,7 +40,7 @@ class InvitationController extends Controller
 
             'token' => ['required'],
 
-            'email' => ['required', 'email'],
+            'email' => ['required', 'email', 'max:150'],
 
             'password' => ['required', 'confirmed', new StrongPassword(null, (string) $request->input('email'))],
 

@@ -4,7 +4,7 @@
 
   <h2 style="margin-top:0">Inviter &agrave; candidater</h2>
 
-  <p class="muted">Collez des adresses (une par ligne, 20 au maximum). Chaque personne re&ccedil;oit un message individuel envoy&eacute; depuis team@jnuaf.org, avec le lien du formulaire de candidature. Les adresses d&eacute;j&agrave; invit&eacute;es, d&eacute;j&agrave; candidates ou d&eacute;j&agrave; titulaires d&rsquo;un compte sont ignor&eacute;es.</p>
+  <p class="muted">Collez des adresses (une par ligne, 20 au maximum). Chaque personne re&ccedil;oit un message individuel envoy&eacute; depuis {{ config('jnuaf.team_email') }}, avec le lien du formulaire de candidature. Les adresses d&eacute;j&agrave; invit&eacute;es, d&eacute;j&agrave; candidates ou d&eacute;j&agrave; titulaires d&rsquo;un compte sont ignor&eacute;es.</p>
 
   @if (is_array($plan))
 
@@ -32,7 +32,7 @@
 
       @if (! empty($plan['todo']))
 
-        <form method="POST" action="{{ route('admin.grades.invite.send') }}" data-confirm="Envoyer {{ count($plan['todo']) }} invitation(s) depuis team@jnuaf.org ?">
+        <form method="POST" action="{{ route('admin.grades.invite.send') }}" data-confirm="Envoyer {{ count($plan['todo']) }} invitation(s) depuis {{ config('jnuaf.team_email') }} ?">
 
           @csrf
 

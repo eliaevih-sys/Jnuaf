@@ -42,7 +42,7 @@ class PhotoRejectedMail extends Mailable
 
         return new Envelope(
 
-            from: new Address('no-reply@jnuaf.org', 'JNUAF'),
+            from: new Address(config('jnuaf.team_email'), config('jnuaf.sender_name', 'PHENIXIA de la JNUAF')),
 
             subject: "Votre photo doit \u{ea}tre remplac\u{e9}e : photo d'identit\u{e9} pr\u{e9}sentable requise"
 

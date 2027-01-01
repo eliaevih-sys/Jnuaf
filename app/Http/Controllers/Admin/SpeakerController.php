@@ -47,7 +47,7 @@ class SpeakerController extends Controller
                 'photo' => 'Ajout impossible. Consultez le journal Laravel et les droits du dossier images/speakers.',
             ]);
         }
-        return back()->with('status', 'Intervenante ajoutée.');
+        return back()->with('status', 'Intervenant(e) ajouté(e).');
     }
 
     public function update(Request $request, Speaker $speaker, SpeakerPhotoService $photos): RedirectResponse
@@ -98,6 +98,7 @@ class SpeakerController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'session' => ['required', 'string', 'max:150'],
+            'linkedin' => ['nullable', 'url', 'max:255', 'regex:#^https://([a-z]{2,3}\.)?linkedin\.com/(in|company)/#i'],
             'bio' => ['nullable', 'string', 'max:1500'],
             'territory_id' => ['nullable', Rule::exists('territories', 'id')],
             'position' => ['required', 'integer', 'min:0', 'max:999'],

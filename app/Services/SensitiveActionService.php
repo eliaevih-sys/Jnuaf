@@ -30,6 +30,7 @@ class SensitiveActionService
 
     public const APPROVAL_HOURS = 24;
 
+
     private const MAX_ATTEMPTS = 5;
 
     private const LOCK_SECONDS = 900;
@@ -92,6 +93,13 @@ class SensitiveActionService
             'toggle_public_page' =>
  "Publication ou masquage d'une page publique",
             'switch_home_page' => "Changement de la page d'accueil",
+            'update_committee_grade' => "Changement de grade d'un membre du comit\u{e9} (r\u{f4}le et p\u{e9}rim\u{e8}tre)",
+            'update_user_scopes' => "Modification du p\u{e9}rim\u{e8}tre d'un compte",
+            'bulk_committee_grades' => "Action group\u{e9}e sur les grades et comptes du comit\u{e9}",
+            'update_team_profile' => "Ville et p\u{f4}le affich\u{e9}s d'un compte (page \u{c9}quipe)",
+            'send_letter' => 'Envoyer un courrier du pôle Partenariats',
+            'bulk_member_cards' => 'Action groupée sur les cartes de membre',
+            'bulk_registrations' => 'Action groupée sur les inscriptions',
             default => $key,
 
         };
@@ -109,6 +117,17 @@ class SensitiveActionService
             ->map(fn ($v) => is_object($v) && method_exists($v, 'getKey') ? (string) $v->getKey() : (is_scalar($v) ? (string) $v : ''))
 
             ->all();
+
+        ksort($params);
+
+        // La validation porte aussi sur les valeurs envoyées : une approbation donnée pour un
+        // contenu précis (grade, rôle, périmètre, paramètres…) ne peut pas servir à en appliquer un autre.
+        $input = collect($request->except(['_token', '_method']))
+            ->reject(fn ($v) => $v instanceof \Illuminate\Http\UploadedFile || (is_array($v) && collect($v)->contains(fn ($x) => $x instanceof \Illuminate\Http\UploadedFile)))
+            ->map(fn ($v) => is_array($v) ? json_encode($v) : trim((string) $v))
+            ->sortKeys()
+            ->all();
+        $params['input'] = hash('sha256', json_encode($input));
 
         ksort($params);
 

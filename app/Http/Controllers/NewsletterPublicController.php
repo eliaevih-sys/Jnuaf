@@ -36,6 +36,14 @@ class NewsletterPublicController extends Controller
         $delivery = $service->delivery($token);
         return $this->secure(response()->view('newsletter.unsubscribe', compact('delivery', 'token')));
     }
+    /** Lot 34 : désinscription en un clic depuis la messagerie (Gmail, Yahoo, Outlook). */
+    public function oneClick(string $token, NewsletterService $service)
+    {
+        $service->unsubscribe($service->delivery($token));
+
+        return response('Désinscription enregistrée.', 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+    }
+
     public function confirm(string $token, NewsletterService $service)
     {
         $service->unsubscribe($service->delivery($token));

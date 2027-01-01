@@ -63,10 +63,11 @@ class DatabaseSeeder extends Seeder
         }
 
         $password = config('jnuaf.admin.password') ?: Str::password(16);
-        $admin = User::firstOrCreate(
-            ['email' => config('jnuaf.admin.email')],
-            ['name' => 'Bureau de Pilotage', 'password' => $password, 'role' => Role::Admin],
-        );
+        $admin = User::firstOrNew(['email' => config('jnuaf.admin.email')]);
+
+        if (! $admin->exists) {
+            $admin->forceFill(['name' => 'Bureau de Pilotage', 'password' => $password, 'role' => Role::Admin])->save();
+        }
 
         if ($admin->wasRecentlyCreated && ! config('jnuaf.admin.password')) {
             $this->command?->warn("Compte admin créé : {$admin->email} / {$password} (à changer).");

@@ -52,17 +52,15 @@ class DeployController extends Controller
         }
 
         $ok = $ok && $run('migrate', ['--force' => true]);
-        // Le seeder est idempotent : territoires mis à jour, contenus et compte admin créés une seule fois.
-        $ok = $ok && $run('db:seed', ['--force' => true]);
+        // Pas de db:seed en production : il peut recréer un compte administrateur.
 
         if ($ok && ! file_exists(public_path('storage'))) {
             $ok = $run('storage:link');
         }
 
+        // Aucune mise en cache : sur l'hébergement (site servi sous /me/public, chemins différents
+        // entre le terminal et le web), config:cache et route:cache cassent le site (incident du 20/11/2026).
         $ok = $ok && $run('optimize:clear');
-        $ok = $ok && $run('config:cache');
-        $ok = $ok && $run('route:cache');
-        $ok = $ok && $run('view:cache');
 
         $log[] = $ok ? 'Mise à jour terminée.' : 'ÉCHEC : voir la dernière commande ci-dessus.';
 

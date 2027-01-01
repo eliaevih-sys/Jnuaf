@@ -1,6 +1,6 @@
-<section id="programmes" class="terr">
+<section id="programmes" class="terr pblock">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head phead">
       <p class="eyebrow">Nos programmes</p>
       <h2>Toute l'année, <span class="o">pas seulement un jour</span></h2>
       <p class="lede">Chaque programme sert une étape du modèle d'intervention. La JNUAF {{ config('jnuaf.edition') }} en est le grand temps fort.</p>

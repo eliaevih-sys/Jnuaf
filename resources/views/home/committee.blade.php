@@ -1,15 +1,4 @@
 @php($ce = $errors->committee)
-<section id="comite" class="recruit">
-  <div class="wrap">
-    <button class="poster" type="button" data-lb-src="{{ asset('images/affiche-comite.jpg') }}" data-lb-title="Affiche : rejoignez le comité d'organisation" data-lb-ed="2026-2027" aria-label="Agrandir l'affiche de recrutement">
-      <img src="{{ asset('images/affiche-comite.jpg') }}" alt="Affiche : Rejoignez le comité d'organisation de la JNUAF" loading="lazy">
-    </button>
-    <div class="recruit-body">
-      <p class="eyebrow">Recrutement en cours</p>
-      <h2>Rejoignez <span class="o">le comité</span> d'organisation</h2>
-      <p class="lede">La JNUAF recrute des volontaires en Côte d'Ivoire et en France dans le cadre du plan d'action 2026-2027, pour préparer un événement inspirant, impactant et porteur d'avenir.</p>
-      <div class="cond"><p><b>Conditions :</b> un CV et une lettre de motivation. Déposez-les ci-dessous : votre candidature arrive directement au Bureau de Pilotage.</p></div>
-
       <form class="form-card cand" id="candidature" method="POST" action="{{ route('committee.store') }}" enctype="multipart/form-data" data-validate>
         @csrf
         @if (session('committee'))
@@ -28,8 +17,26 @@
         </div>
         <div class="row">
           <div @class(['field', 'invalid' => $ce->has('phone')])><label for="c-tel">WhatsApp *</label><input id="c-tel" name="phone" type="tel" value="{{ old('phone') }}" placeholder="+225 07 …" required pattern="\+?[0-9 ().\-]{8,20}"><span class="err">{{ $ce->first('phone') }}</span></div>
+          <div @class(['field', 'invalid' => $ce->has('linkedin')])><label for="c-linkedin">Profil LinkedIn *</label><input id="c-linkedin" name="linkedin" type="url" value="{{ old('linkedin') }}" placeholder="https://www.linkedin.com/in/votre-profil" required data-linkedin><span class="err">{{ $ce->first('linkedin') }}</span></div>
           <div @class(['field', 'invalid' => $ce->has('country')])><label for="c-pays">Pays *</label>
             <select id="c-pays" name="country">@foreach (config('jnuaf.committee.countries') as $country)<option @selected(old('country') === $country)>{{ $country }}</option>@endforeach</select><span class="err">{{ $ce->first('country') }}</span></div>
+          {{-- Ville : seules les villes où la JNUAF est présente dans le pays choisi (gérées dans Admin → Territoires). --}}
+          @php($cityList = \App\Models\Territory::active()->get(['id', 'city', 'country']))
+          <div @class(['field', 'invalid' => $ce->has('territory_id')])><label for="c-ville">Ville de candidature *</label>
+            <select id="c-ville" name="territory_id" required><option value="">Choisissez d’abord le pays…</option>@foreach ($cityList as $t)<option value="{{ $t->id }}" data-country="{{ $t->country }}" @selected((int) old('territory_id') === (int) $t->id)>{{ $t->city }}</option>@endforeach</select><span class="err">{{ $ce->first('territory_id') }}</span></div>
+          <script>
+          (function () {
+            var c = document.getElementById('c-pays'), v = document.getElementById('c-ville'); if (!c || !v) return;
+            var all = Array.prototype.slice.call(v.querySelectorAll('option[data-country]'));
+            function sync() {
+              var kept = 0;
+              all.forEach(function (o) { var ok = o.dataset.country === c.value; o.hidden = !ok; o.disabled = !ok; if (ok) kept++; if (!ok && o.selected) v.value = ''; });
+              v.options[0].textContent = kept ? 'Choisissez votre ville…' : 'Aucune ville ouverte dans ce pays pour le moment';
+              if (kept === 1 && !v.value) { all.forEach(function (o) { if (!o.disabled) v.value = o.value; }); }
+            }
+            c.addEventListener('change', sync); sync();
+          })();
+          </script>
         </div>
         <div @class(['field', 'invalid' => $ce->has('pole')])><label for="c-pole">Pôle souhaité *</label>
           <select id="c-pole" name="pole">@foreach (config('jnuaf.committee.poles') as $pole)<option @selected(old('pole') === $pole)>{{ $pole }}</option>@endforeach</select><span class="err">{{ $ce->first('pole') }}</span></div>
@@ -55,7 +62,8 @@
         @if ($ce->has('consent'))<span class="err" style="color:var(--orange);font-weight:600;font-size:.8rem">{{ $ce->first('consent') }}</span>@endif
         <button class="btn btn-green" type="submit">Envoyer ma candidature</button>
       </form>
-
+      <div class="cond"><p><b>Conditions :</b> un CV et une lettre de motivation. Déposez-les ci-dessous : votre candidature arrive directement au Bureau de Pilotage.</p></div>
+    <div class="rg-contact">
       <p class="note-dark">Vous préférez WhatsApp ? Les numéros restent disponibles :</p>
       <div class="contact-strip">
         @foreach (config('jnuaf.contacts') as $key => $c)
@@ -64,5 +72,22 @@
       </div>
       <p class="script" style="font-size:1.6rem">Intéressé(e) ? <span class="o">Faites partie de l'aventure !</span></p>
     </div>
-  </div>
-</section>
+    <div class="pf-top">
+    <div class="sec-head phead"><p class="eyebrow">Tournée du Numérique</p><h2>Devenez <span class="o">Point focal</span> dans votre ville</h2>
+      <p class="lede">Représentant(e) officiel(le) de JNUAF dans sa ville, le Point focal coordonne les activités locales de la Tournée du Numérique, sous la supervision du Bureau de Pilotage. Mandat bénévole d’un an, renouvelable.</p></div>
+    <figure class="pf-photo"><img src="{{ asset('images/site/points-focaux.jpeg') }}" alt="Équipe de la JNUAF Paris 2026" width="480" height="320" loading="lazy"></figure>
+    </div>
+    <div class="pf-grid">
+      <article class="pf-card"><h3>Missions</h3><ul><li>Organiser conférences, ateliers et visites d’établissements</li><li>Mobiliser collégiennes, lycéennes et étudiantes</li><li>Nouer les partenariats locaux (écoles, mairies, entreprises)</li><li>Animer l’équipe de bénévoles et transmettre les bilans</li></ul></article>
+      <article class="pf-card"><h3>Profil</h3><ul><li>Étudiant(e) en fin de cycle ou jeune professionnel(le)</li><li>Au moins 1 an d’expérience associative ou de projet</li><li>Bonne connaissance de l’écosystème de sa ville</li><li>Leadership, organisation, aisance à l’oral et à l’écrit</li></ul></article>
+      <article class="pf-card"><h3>Villes recherchées</h3><p class="pf-cities">Dijon · Angers · Brest · Casablanca · Bouaké · Dakar</p><p class="pf-note">Candidatures féminines vivement encouragées.</p>
+        <a class="btn btn-orange cta-glow" href="#candidature" data-pole="Point focal / délégation territoriale">Candidater comme Point focal &rarr;</a></article>
+    </div>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('[data-pole]');
+  if (!a) return;
+  var sel = document.getElementById('c-pole');
+  if (sel) { sel.value = a.getAttribute('data-pole'); sel.dispatchEvent(new Event('change')); }
+});
+</script>

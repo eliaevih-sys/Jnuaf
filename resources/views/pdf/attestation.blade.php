@@ -17,11 +17,11 @@
 
   .inner { position: absolute; top: 32px; left: 32px; right: 32px; bottom: 32px; border: 1px solid #F26B1D; }
 
-  .band { position: absolute; top: 32px; left: 32px; width: 16px; bottom: 32px; background: #14592A; }
+  .band { position: absolute; top: 32px; left: 32px; width: 16px; bottom: 32px; background: #14592A; opacity: .9; }
 
   .content { position: absolute; top: 56px; left: 110px; right: 80px; text-align: center; }
 
-  .logo { height: 66px; }
+  .logo { height: 50px; }
 
   .brand { font-size: 34px; font-weight: bold; letter-spacing: 2px; color: #14592A; }
 
@@ -73,6 +73,9 @@
 
 
 
+  {{-- Fond décoratif (motif hexagonal, chevrons JNUAF, filigrane) : lot 31. --}}
+  @php($bgFile = public_path('images/pdf/attestation-fond.png'))
+  @if (is_file($bgFile))<img src="data:image/png;base64,{{ base64_encode(file_get_contents($bgFile)) }}" alt="" style="position:fixed;top:0;left:0;width:297mm;height:210mm;">@endif
   <div class="frame"></div>
 
   <div class="inner"></div>
@@ -103,11 +106,12 @@
 
     <div class="lead">Le Bureau de Pilotage de la JNUAF atteste que</div>
 
-    <div class="name">{{ $registration->fullName() }}</div>
+    <div class="name">@if ($registration->honorific() !== ''){{ $registration->honorific() }} @endif{{ $registration->fullName() }}</div>
 
     <div class="text">
 
-      a participé en tant que <b>{{ mb_strtolower($registration->profile->label()) }}</b> @if ($registration->isEventOnly()) &agrave; <b>{{ $registration->eventTitle() }}</b>, @else &agrave; la Journ&eacute;e du Num&eacute;rique au F&eacute;minin {{ $registration->edition }}, @endif sur le territoire <b>{{ $registration->territory->cityWithPreposition() }} ({{ $registration->territory->country }})</b>,
+      @php($role = $registration->attestationRole())
+      @if ($role) a participé en tant que <b>{{ $role }}</b> @elseif ($registration->profile?->value === 'intervenante') a pris la parole @else a pris part @endif @if ($registration->isEventOnly()) &agrave; <b>{{ $registration->eventTitle() }}</b>, @else &agrave; la Journ&eacute;e du Num&eacute;rique au F&eacute;minin {{ $registration->edition }}, @endif sur le territoire <b>{{ $registration->territory->cityWithPreposition() }} ({{ $registration->territory->country }})</b>,
 
       le {{ $eventDate->translatedFormat('j F Y') }}.
 

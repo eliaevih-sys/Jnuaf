@@ -4,6 +4,7 @@
   <label>Territoire<select name="territory_id"><option value="">Tous</option>@foreach ($territories as $t)<option value="{{ $t->id }}" @selected($s?->territory_id === $t->id)>{{ $t->city }}</option>@endforeach</select></label>
   <label>Ordre<input type="number" name="position" min="0" value="{{ $s?->position ?? 0 }}" required></label>
 </div>
+<label>Profil LinkedIn (rend le nom cliquable sur le site)<input name="linkedin" type="url" inputmode="url" maxlength="255" value="{{ $s?->linkedin }}" placeholder="https://www.linkedin.com/in/prenom-nom"></label>
 <label>Biographie (affichée sur le site : les 3 premières lignes sur la carte, le texte complet en cliquant)
   <textarea name="bio" maxlength="1500" rows="5" placeholder="Parcours, fonction actuelle, domaines d'expertise, engagements…">{{ $s?->bio }}</textarea>
 </label>

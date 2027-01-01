@@ -2,6 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\MeaningfulText;
+use App\Rules\PersonName;
+
 use App\Enums\Profile;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -21,7 +24,7 @@ class StoreRegistrationRequest extends FormRequest
 
     protected function getRedirectUrl(): string
     {
-        return route('home').'#inscription';
+        return route('v2.register');
     }
 
     protected function prepareForValidation(): void
@@ -36,28 +39,45 @@ class StoreRegistrationRequest extends FormRequest
 
         return [
             'profile' => ['required', Rule::enum(Profile::class)],
-            'last_name' => ['required', 'string', 'min:2', 'max:80'],
-            'first_name' => ['required', 'string', 'min:2', 'max:80'],
+            'last_name' => ['required', 'string', 'min:2', 'max:80', new PersonName],
+            'first_name' => ['required', 'string', 'min:2', 'max:80', new PersonName],
+            'civility' => ['nullable', 'in:f,m'],
             'email' => [
-                'required', 'email:rfc', 'max:150',
-                Rule::unique('registrations')->where('edition', config('jnuaf.edition')),
+                'required',
+                'email:rfc',
+                'max:150',
+                Rule::unique('registrations', 'email')->where(function ($query) {
+                    $eventId = \App\Models\Event::where('type', 'jnuaf')
+                        ->where('territory_id', (int) $this->input('territory_id'))
+                        ->orderBy('id')
+                        ->value('id');
+
+                    // Une fois par événement JNUAF ; sans événement créé pour la ville : une fois par ville et par édition.
+                    return $eventId
+                        ? $query->where('event_id', $eventId)
+                        : $query->whereNull('event_id')->where('territory_id', (int) $this->input('territory_id'))->where('edition', config('jnuaf.edition'));
+                }),
             ],
             'phone' => ['required', 'regex:/^\+?[0-9 ().-]{8,20}$/'],
             'territory_id' => ['required', Rule::exists('territories', 'id')->where('is_active', true)],
-            'city' => ['required', 'string', 'min:2', 'max:80'],
+            'city' => ['required', 'string', 'min:2', 'max:80', new MeaningfulText],
 
-            'organization' => ['nullable', 'string', 'max:150'],
-            'motivation' => ['nullable', 'string', 'max:1500'],
+            'organization' => ['nullable', 'string', 'max:150', new MeaningfulText],
+            'motivation' => ['nullable', 'string', 'max:1500', new MeaningfulText(10)],
             'skills' => ['nullable', 'string', 'max:255'],
             'availability' => ['nullable', 'string', 'max:255'],
             'experience' => ['nullable', 'string', 'max:1500'],
             // Le Bureau a besoin de ces informations pour évaluer une proposition de mentorat ou d'intervention.
-            'expertise' => [Rule::requiredIf($speaker), 'nullable', 'string', 'max:150'],
+            'expertise' => [Rule::requiredIf($speaker), 'nullable', 'string', 'max:150', new MeaningfulText(3)],
             'bio' => [Rule::requiredIf($speaker), 'nullable', 'string', 'max:1500'],
-            'topic' => [Rule::requiredIf($profile === Profile::Intervenante), 'nullable', 'string', 'max:200'],
+            'topic' => [Rule::requiredIf($profile === Profile::Intervenante), 'nullable', 'string', 'max:200', new MeaningfulText(3)],
 
             'accessibility_needs' => ['nullable', 'string', 'max:255'],
             'consent_data' => ['accepted'],
+            // Lot 39 : moins de 15 ans → nom et e-mail d'un parent (son accord est demandé par e-mail).
+            'under15' => ['nullable', 'boolean', \Illuminate\Validation\Rule::prohibitedIf(fn () => $this->filled('under15') && $this->boolean('under15') && $this->input('profile') !== 'participante')],
+            'parent_name' => ['nullable', 'required_if_accepted:under15', 'string', 'min:3', 'max:120', new \App\Rules\PersonName],
+            'parent_email' => ['nullable', 'required_if_accepted:under15', 'email:rfc', 'max:150', 'different:email'],
             'consent_image' => ['nullable', 'boolean'],
             // Champ piège anti-robots : doit rester vide.
             
@@ -116,9 +136,13 @@ class StoreRegistrationRequest extends FormRequest
             'cv.max' => "Le CV ne doit pas d\u{e9}passer 4 Mo.",
 
             'photo.uploaded' => "La photo n'a pas pu \u{ea}tre envoy\u{e9}e (fichier trop lourd pour le serveur).",
-            'email.unique' => "Une inscription existe déjà pour cet email. Pour la modifier ou l'annuler, utilisez le lien personnel reçu dans votre email de confirmation.",
+            'email.unique' => "Une inscription existe déjà pour cet événement. Pour la modifier ou l'annuler, utilisez le lien personnel reçu dans votre email de confirmation.",
             'phone.regex' => "Numéro invalide, indiquez l'indicatif, ex. +225…",
             'consent_data.accepted' => 'Cochez la case pour autoriser le traitement de vos données.',
+            'under15.prohibited' => 'Les candidatures bénévole, mentor et intervenant(e) sont réservées aux 15 ans et plus.',
+            'parent_name.required_if_accepted' => 'Indiquez le nom d’un parent ou responsable légal.',
+            'parent_email.required_if_accepted' => 'Indiquez l’e-mail d’un parent : il recevra la demande d’autorisation.',
+            'parent_email.different' => 'L’e-mail du parent doit être différent du tien.',
         ];
     }
 

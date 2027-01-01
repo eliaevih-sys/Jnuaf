@@ -8,58 +8,59 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
-<meta name="robots" content="@yield('robots', 'noindex,nofollow')">
+@include('partials.seo')
 @yield('head')
 
 <meta name="csrf-token" content="{{ csrf_token() }}">
+@include('partials.favicons')
 
-<title>@yield('title', 'V2 - Prévisualisation') · JNUAF</title>
+
 
 <link rel="stylesheet" href="{{ asset('fonts/fonts.css') }}?v=1">
 
 <link rel="stylesheet" href="{{ asset('css/site.css') }}?v=14">
 
+<link rel="stylesheet" href="{{ asset('css/sponsors.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('css/footer.css') }}?v=10">
+<link rel="stylesheet" href="{{ asset('css/lot31.css') }}?v=8">
+<link rel="stylesheet" href="{{ asset('css/proposal.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/proposal-pages.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/jnuaf-design.css') }}?v=4">
 </head>
 
-<body>
+<body class="v2-bg proposal" data-jnuaf-design="public">
 
-<header class="nav">
-
+<div class="topbar">
   <div class="wrap">
+    <span><strong>{{ config('jnuaf.organisation.name') }}</strong> · Journée du Numérique au Féminin</span>
+    <a href="{{ route('v2.committee') }}">Candidatures au comité d’organisation ouvertes · rejoignez le mouvement</a>
+  </div>
+</div>
+
+<header class="nav site-header">
+
+  <div class="wrap header-wrap">
 
     <a class="brand" href="{{ route('home') }}" aria-label="JNUAF v2">
 
       <img class="brand-logo" src="{{ asset('images/logo.jpg') }}" alt="JNUAF" width="200" height="200">
+      <span class="brand__text"><b>JNUAF</b><small>Numérique au féminin</small></span>
 
     </a>
 
-    <nav id="mainNav" aria-label="Navigation v2">
-
-      <ul>
-
-        <li><a href="{{ route('home') }}">Accueil</a></li>
-
-        
-        <li><a href="{{ route('v2.editions') }}">&Eacute;ditions</a></li>
-        
-        <li><a href="{{ route('v2.speakers') }}">Intervenantes</a></li>
-        <li><a href="{{ route('v2.committee') }}">Comit&eacute;</a></li>
-        <li><a href="{{ route('v2.team') }}">&Eacute;quipe</a></li>
-        <li><a href="{{ route('v2.partners') }}">Partenaires</a></li>
-        <li><a href="{{ route('v2.about') }}">&Agrave; propos</a></li>
-        <li><a href="{{ route('v2.faq') }}">FAQ</a></li>
-        <li><a href="{{ route('blog.index') }}">Actualit&eacute;s</a></li>
-        
-
-      </ul>
-
+    <nav id="mainNav" class="main-nav" aria-label="Navigation principale">
+      @include('partials.nav')
     </nav>
 
-    <div class="nav-actions">
+    <div class="nav-actions header-actions">
 
       <button type="button" id="theme-toggle" aria-label="Changer le mode d'affichage" title="Mode sombre ou clair" style="background:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--ink);font:inherit;cursor:pointer">☾</button>
 
-      <a class="btn btn-orange" href="{{ route('v2.register') }}">S&#39;inscrire</a>
+      <a class="btn btn-ghost nav-space account-link" href="{{ route('account.show') }}" aria-label="Mon espace">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c.6-3.6 3.6-6 7.5-6s6.9 2.4 7.5 6"/></svg>
+        <span>Mon espace</span>
+      </a>
+      <a class="btn btn-orange btn-primary" href="{{ route('v2.register') }}">S&#39;inscrire <span class="arrow" aria-hidden="true">→</span></a>
       <button class="burger" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>
 
     </div>
@@ -69,28 +70,36 @@
 </header>
 
 <main id="top">
+@if (session('flash'))
+    <div class="flash" role="status">
+        <div class="wrap">{{ session('flash') }}</div>
+    </div>
+@endif
 @if (! empty($pageDraft))<div class="flash" role="status"><div class="wrap">Brouillon : cette page n'est visible que par les administrateurs.</div></div>@endif
 
   @yield('content')
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <div style="display:grid;gap:12px">
-      <span class="brand"><img class="brand-logo" src="{{ asset('images/logo.jpg') }}" alt="JNUAF" width="200" height="200"></span>
-      <p style="opacity:.8;max-width:42ch">
-        @foreach (config('jnuaf.contacts') as $c)
-          {{ $c['label'] }} : <a class="call-link" href="tel:{{ preg_replace('/[^\d+]/', '', $c['phone']) }}" data-call="{{ $c['phone'] }}">{{ $c['phone'] }}</a>@if (! $loop->last)<br>@endif
-        @endforeach
-      </p>
-      <x-social-links />
-    </div>
-    <div><h4>{{ config('jnuaf.organisation.name') }}</h4><ul><li><a href="{{ route('v2.about') }}#qui-sommes-nous">Qui sommes-nous</a></li><li><a href="{{ route('v2.editions') }}#programmes">Programmes</a></li></ul></div>
-    <div><h4>Pratique</h4><ul><li><a href="{{ route('home') }}#evenement">JNUAF {{ config('jnuaf.edition') }}</a></li><li><a href="{{ route('v2.register') }}">Inscription</a></li><li><a href="{{ route('v2.team') }}">&Eacute;quipe</a></li><li><a href="{{ route('v2.legal') }}">Mentions l&eacute;gales</a></li></ul></div>
-    <p class="fine"><span>&copy; {{ config('jnuaf.edition') }} JNUAF &middot; Journ&eacute;e du Num&eacute;rique au F&eacute;minin</span><span>P&ocirc;le Tech &amp; Outils Num&eacute;riques</span><span>Version 2 (pr&eacute;visualisation)</span></p>
-  </div>
-</footer><!-- jnuaf-s60b -->
+@if (! request()->routeIs('v2.chat', 'v2.components', 'v2.partners', 'admin.*'))
+    @include('partials.partner-band')
+@endif
+
+@if (! request()->routeIs('v2.chat', 'v2.home', 'v2.old_index', 'v2.components', 'admin.*'))
+    @include('home.sponsors')
+@endif
+
+@if (! request()->routeIs('v2.chat', 'v2.components', 'admin.*'))
+    @include('partials.newsletter-band')
+@endif
+
+{{-- Invitation à s'inscrire : sur toutes les pages publiques (accueil, blog, pages…), sauf l'inscription elle-même et le chat. --}}
+@if (! request()->routeIs('v2.register', 'v2.register.*', 'v2.chat', 'v2.components', 'v2.team.consent.*', 'v2.team.linkedin.*', 'admin.*'))
+    @include('partials.signup-nudge')
+@endif
+
+
+@include('partials.footer')<!-- jnuaf-s60b -->
 
 <script>
 
@@ -114,9 +123,25 @@
 
 </script>
 
-<link rel="stylesheet" href="{{ asset('vendor/jnuaf-chatbot/chatbot.css') }}?v=s107">
-<script src="{{ asset('vendor/jnuaf-chatbot/chatbot.js') }}?v=s107" data-base="{{ url('chatbot') }}" defer></script><!-- jnuaf-s105 -->
-<script>(function(){var h=document.querySelector('.nav'),b=document.querySelector('.burger');if(!h||!b){return;}var s=function(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');};b.addEventListener('click',function(){s(!h.classList.contains('open'));});document.querySelectorAll('#mainNav a').forEach(function(a){a.addEventListener('click',function(){s(false);});});document.addEventListener('keydown',function(e){if(e.key==='Escape'){s(false);}});document.addEventListener('click',function(e){if(!h.contains(e.target)){s(false);}});})();</script>
+<link rel="stylesheet" href="{{ asset('css/phenixia.css') }}?v=3">
+<script src="{{ asset('js/site.js') }}?v=10" defer></script>
+<script src="{{ asset('js/phenixia.js') }}?v=5" data-base="{{ url('chatbot') }}" data-chat-url="{{ route('v2.chat') }}" data-home-url="{{ url('/') }}" defer></script><!-- jnuaf-s108 -->
+
+<script>
+// Menu : sous-menus au clic (téléphone et clavier) ; au survol sur ordinateur (CSS).
+document.querySelectorAll('#mainNav .sub-toggle').forEach(function (b) {
+  b.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var li = b.parentElement, open = !li.classList.contains('open');
+    document.querySelectorAll('#mainNav .has-sub.open').forEach(function (x) { x.classList.remove('open'); x.querySelector('.sub-toggle').setAttribute('aria-expanded', 'false'); });
+    if (open) { li.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  });
+});
+document.addEventListener('click', function () { document.querySelectorAll('#mainNav .has-sub.open').forEach(function (x) { x.classList.remove('open'); }); });
+</script>
+<link rel="stylesheet" href="{{ asset('css/cookie-banner.css') }}?v=1">
+@include('partials.cookie-banner')
+<script src="{{ asset('js/input-guard.js') }}?v=2" defer></script>
 </body>
 
 </html>

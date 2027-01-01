@@ -29,7 +29,8 @@
 
   .kind { position: absolute; right: 12px; top: 15px; font-size: 7px; letter-spacing: 2px; text-transform: uppercase; color: #14592A; font-weight: bold; }
 
-  .orange { position: absolute; top: 40px; left: 0; right: 0; height: 3px; background: #F26B1D; }
+  .orange { display: none; }
+  .bg { position: absolute; top: 0; left: 0; width: 323px; height: 204px; z-index: -1; }
 
 
 
@@ -53,15 +54,15 @@
 
 
 
-  .bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: #14592A; color: #fff; }
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; color: #fff; }
 
-  .num { position: absolute; left: 14px; top: 10px; font-family: DejaVu Sans Mono, monospace; font-size: 9px; letter-spacing: 1px; }
+  .num { position: absolute; left: 14px; top: 10px; background: #14592A; padding: 1px 4px; font-family: DejaVu Sans Mono, monospace; font-size: 9px; letter-spacing: 1px; }
 
-  .valid { position: absolute; right: 12px; top: 11px; font-size: 7.5px; }
+  .valid { position: absolute; right: 12px; top: 11px; font-size: 7.5px; background: #14592A; padding: 1px 4px; }
 
 
 
-  .b-top { position: absolute; top: 0; left: 0; right: 0; height: 18px; background: #14592A; color: #fff; font-size: 7px; letter-spacing: 2px; text-transform: uppercase; padding: 5px 12px 0; }
+  .b-top { position: absolute; top: 0; left: 0; right: 0; height: 18px; color: #fff; font-weight: bold; font-size: 7px; letter-spacing: 2px; text-transform: uppercase; padding: 5px 12px 0; }
 
   .qr { position: absolute; left: 14px; top: 30px; width: 84px; height: 84px; }
 
@@ -79,7 +80,7 @@
 
   .sign b { color: #13281A; }
 
-  .b-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #E3F1E5; color: #14592A; font-size: 7px; }
+  .b-bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; color: #14592A; font-size: 7px; }
 
   .b-num { position: absolute; left: 14px; top: 7px; font-family: DejaVu Sans Mono, monospace; letter-spacing: 1px; }
 
@@ -101,11 +102,12 @@
 
       $signerTitle = trim((string) ($signer['title'] ?? ''));
 
+      // Lot 41 : fonds à motifs d'inspiration africaine (bandes tissées, losanges), comme le badge.
+      $bgRecto = is_file(public_path('images/pdf/carte-recto.png')) ? 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('images/pdf/carte-recto.png'))) : null;
+      $bgVerso = is_file(public_path('images/pdf/carte-verso.png')) ? 'data:image/png;base64,'.base64_encode(file_get_contents(public_path('images/pdf/carte-verso.png'))) : null;
   @endphp
-
-
-
   <div class="page break">
+    @if ($bgRecto)<img class="bg" src="{{ $bgRecto }}" alt="">@endif
 
     <div class="top">
 
@@ -170,7 +172,7 @@
 
 
   <div class="page">
-
+    @if ($bgVerso)<img class="bg" src="{{ $bgVerso }}" alt="">@endif
     <div class="b-top">JNUAF.ORG · Carte de membre</div>
 
 

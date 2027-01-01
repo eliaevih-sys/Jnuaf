@@ -38,7 +38,7 @@
   <p>Ce n'était pas vous ? <a href="{{ route('password.request') }}">Réinitialisez votre mot de passe maintenant</a>.</p>
   <p>Si c'est bien vous, vous n'avez rien à faire.</p>
 
-  <p>Sinon, changez votre mot de passe sans attendre avec « Mot de passe oublié » sur la page de connexion, et prévenez l'équipe à <a href="mailto:team@jnuaf.org">team@jnuaf.org</a>.</p>
+  <p>Sinon, changez votre mot de passe sans attendre avec « Mot de passe oublié » sur la page de connexion, et prévenez l'équipe à <a href="mailto:{{ config('jnuaf.team_email') }}">{{ config('jnuaf.team_email') }}</a>.</p>
 
 </x-mail-layout>
 

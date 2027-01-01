@@ -1,0 +1,1502 @@
+[
+{
+"company": "BNP Paribas",
+"sector": "Banque & Assurance",
+"budget": "100 000 € - 500 000 €",
+"event_types": "Sportif, Culturel, Solidarité",
+"channel": "Fondation BNP Paribas",
+"website": "https://group.bnpparibas/mecenat",
+"notes": "Très actif sur le mécénat culturel et sportif",
+"priority": false
+},
+{
+"company": "Société Générale",
+"sector": "Banque & Assurance",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Sportif, Insertion professionnelle",
+"channel": "Direction RSE",
+"website": "https://www.societegenerale.com/fr/responsabilite",
+"notes": "Sponsor historique du rugby français",
+"priority": true
+},
+{
+"company": "Crédit Agricole",
+"sector": "Banque & Assurance",
+"budget": "30 000 € - 200 000 €",
+"event_types": "Sportif, Rural, Environnement",
+"channel": "Caisses régionales",
+"website": "https://www.credit-agricole.com/responsable-et-engage",
+"notes": "Fort ancrage local via les caisses régionales",
+"priority": false
+},
+{
+"company": "AXA",
+"sector": "Banque & Assurance",
+"budget": "50 000 € - 400 000 €",
+"event_types": "Santé, Prévention, Sportif",
+"channel": "Fondation AXA",
+"website": "https://www.axa.com/fr/a-propos-d-axa/responsabilite-entreprise",
+"notes": "Focus prévention et recherche médicale",
+"priority": false
+},
+{
+"company": "Groupama",
+"sector": "Banque & Assurance",
+"budget": "20 000 € - 150 000 €",
+"event_types": "Sportif, Rural, Prévention",
+"channel": "Direction Communication",
+"website": "https://www.groupama.com/fr/engagements/",
+"notes": "Historiquement lié au monde agricole",
+"priority": false
+},
+{
+"company": "MAIF",
+"sector": "Banque & Assurance",
+"budget": "30 000 € - 200 000 €",
+"event_types": "Éducation, Environnement, Solidarité",
+"channel": "Fondation MAIF",
+"website": "https://www.maif.fr/la-maif/engagements",
+"notes": "Mutuelle engagée, forte sensibilité sociale",
+"priority": true
+},
+{
+"company": "Crédit Mutuel",
+"sector": "Banque & Assurance",
+"budget": "20 000 € - 150 000 €",
+"event_types": "Culture, Sport amateur, Solidarité",
+"channel": "Fédérations régionales",
+"website": "https://www.creditmutuel.fr/fr/groupe/engagements.html",
+"notes": "Décisions locales, accessible aux petites assos",
+"priority": false
+},
+{
+"company": "La Banque Postale",
+"sector": "Banque & Assurance",
+"budget": "25 000 € - 180 000 €",
+"event_types": "Inclusion, Solidarité, Environnement",
+"channel": "Direction Engagement",
+"website": "https://www.labanquepostale.com/groupe/responsabilite.html",
+"notes": "Mission d'intérêt général",
+"priority": true
+},
+{
+"company": "Allianz",
+"sector": "Banque & Assurance",
+"budget": "40 000 € - 250 000 €",
+"event_types": "Sportif, Jeunesse, Paralympique",
+"channel": "Fondation Allianz France",
+"website": "https://www.allianz.fr/fondation.html",
+"notes": "Sponsor des Jeux Olympiques",
+"priority": true
+},
+{
+"company": "MACIF",
+"sector": "Banque & Assurance",
+"budget": "20 000 € - 120 000 €",
+"event_types": "Prévention routière, Solidarité",
+"channel": "Fondation MACIF",
+"website": "https://www.macif.fr/assurance/particuliers/qui-sommes-nous/fondation",
+"notes": "Focus économie sociale et solidaire",
+"priority": false
+},
+{
+"company": "Caisse d'Épargne",
+"sector": "Banque & Assurance",
+"budget": "15 000 € - 100 000 €",
+"event_types": "Sportif, Patrimoine, Solidarité",
+"channel": "Fondation Caisses d'Épargne",
+"website": "https://www.caisse-epargne.fr/groupe/fondation/",
+"notes": "Approche territoriale",
+"priority": false
+},
+{
+"company": "Natixis",
+"sector": "Banque & Assurance",
+"budget": "30 000 € - 200 000 €",
+"event_types": "Environnement, Inclusion, Culture",
+"channel": "Direction RSE",
+"website": "https://natixis.groupebpce.com/csr/",
+"notes": "Engagements climat forts",
+"priority": true
+},
+{
+"company": "AG2R La Mondiale",
+"sector": "Banque & Assurance",
+"budget": "25 000 € - 180 000 €",
+"event_types": "Sportif, Santé, Solidarité",
+"channel": "Direction Sponsoring",
+"website": "https://www.ag2rlamondiale.fr/nous-connaitre/nos-engagements",
+"notes": "Sponsor cyclisme professionnel",
+"priority": false
+},
+{
+"company": "Generali",
+"sector": "Banque & Assurance",
+"budget": "30 000 € - 200 000 €",
+"event_types": "Environnement, Prévention, Culture",
+"channel": "Fondation Generali",
+"website": "https://www.generali.fr/actu/fondation-generali/",
+"notes": "Programme The Human Safety Net",
+"priority": false
+},
+{
+"company": "Swiss Life",
+"sector": "Banque & Assurance",
+"budget": "20 000 € - 150 000 €",
+"event_types": "Santé, Bien-être, Culture",
+"channel": "Direction Communication",
+"website": "https://www.swisslife.fr/groupe/nos-engagements.html",
+"notes": "Focus prévoyance et santé",
+"priority": false
+},
+{
+"company": "Carrefour",
+"sector": "Grande Distribution",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Solidarité alimentaire, Environnement",
+"channel": "Fondation Carrefour",
+"website": "https://www.fondation-carrefour.org/",
+"notes": "Leader anti-gaspillage alimentaire",
+"priority": false
+},
+{
+"company": "Leclerc",
+"sector": "Grande Distribution",
+"budget": "20 000 € - 150 000 €",
+"event_types": "Local, Environnement, Sport",
+"channel": "Directions régionales",
+"website": "https://www.e-leclerc.com/nos-engagements",
+"notes": "Décisions au niveau des adhérents",
+"priority": false
+},
+{
+"company": "Auchan",
+"sector": "Grande Distribution",
+"budget": "30 000 € - 200 000 €",
+"event_types": "Jeunesse, Insertion, Alimentation",
+"channel": "Fondation Auchan",
+"website": "https://www.auchan-retail.com/nos-engagements/",
+"notes": "Programme Révéler les talents",
+"priority": true
+},
+{
+"company": "Intermarché",
+"sector": "Grande Distribution",
+"budget": "15 000 € - 100 000 €",
+"event_types": "Pêche durable, Local, Sport",
+"channel": "Les Mousquetaires",
+"website": "https://www.mousquetaires.com/nos-engagements/",
+"notes": "Fort ancrage territorial",
+"priority": false
+},
+{
+"company": "Système U",
+"sector": "Grande Distribution",
+"budget": "15 000 € - 80 000 €",
+"event_types": "Local, Environnement, Solidarité",
+"channel": "Coopérative U",
+"website": "https://www.magasins-u.com/cooperative-u/nos-engagements",
+"notes": "Coopérative de commerçants",
+"priority": false
+},
+{
+"company": "Lidl",
+"sector": "Grande Distribution",
+"budget": "25 000 € - 150 000 €",
+"event_types": "Sportif, Jeunesse, Insertion",
+"channel": "Direction Communication",
+"website": "https://emploi.lidl.fr/nos-engagements",
+"notes": "Sponsor handball français",
+"priority": true
+},
+{
+"company": "Danone",
+"sector": "Agroalimentaire",
+"budget": "50 000 € - 400 000 €",
+"event_types": "Santé, Nutrition, Environnement",
+"channel": "Fonds Danone pour l'Écosystème",
+"website": "https://www.danone.com/fr/impact.html",
+"notes": "Société à mission",
+"priority": false
+},
+{
+"company": "Nestlé France",
+"sector": "Agroalimentaire",
+"budget": "40 000 € - 300 000 €",
+"event_types": "Nutrition, Jeunesse, Environnement",
+"channel": "Direction RSE",
+"website": "https://www.nestle.fr/csv",
+"notes": "Programme Nestlé pour les jeunes",
+"priority": true
+},
+{
+"company": "Lactalis",
+"sector": "Agroalimentaire",
+"budget": "30 000 € - 200 000 €",
+"event_types": "Rural, Sportif, Solidarité",
+"channel": "Direction Communication",
+"website": "https://www.lactalis.fr/groupe/engagements/",
+"notes": "Ancrage terroirs français",
+"priority": false
+},
+{
+"company": "Bonduelle",
+"sector": "Agroalimentaire",
+"budget": "20 000 € - 150 000 €",
+"event_types": "Alimentation, Environnement, Éducation",
+"channel": "Fondation Bonduelle",
+"website": "https://www.bonduelle.com/fr/rse.html",
+"notes": "Focus transition alimentaire",
+"priority": true
+},
+{
+"company": "Fleury Michon",
+"sector": "Agroalimentaire",
+"budget": "15 000 € - 100 000 €",
+"event_types": "Nutrition, Local, Bien-être",
+"channel": "Direction Communication",
+"website": "https://www.fleurymichon.fr/engagements/",
+"notes": "Entreprise à mission",
+"priority": false
+},
+{
+"company": "Bel",
+"sector": "Agroalimentaire",
+"budget": "25 000 € - 180 000 €",
+"event_types": "Nutrition, Solidarité, Jeunesse",
+"channel": "Fondation Bel",
+"website": "https://www.groupe-bel.com/fr/responsabilite/",
+"notes": "Programmes solidaires internationaux",
+"priority": true
+},
+{
+"company": "EDF",
+"sector": "Énergie",
+"budget": "100 000 € - 500 000 €",
+"event_types": "Environnement, Sportif, Solidarité",
+"channel": "Fondation EDF",
+"website": "https://fondation.edf.com/",
+"notes": "Mécène majeur en France",
+"priority": false
+},
+{
+"company": "Engie",
+"sector": "Énergie",
+"budget": "80 000 € - 400 000 €",
+"event_types": "Environnement, Solidarité, Innovation",
+"channel": "Fondation ENGIE",
+"website": "https://www.engie.com/groupe/responsabilite-societale",
+"notes": "Engagements transition énergétique",
+"priority": false
+},
+{
+"company": "TotalEnergies",
+"sector": "Énergie",
+"budget": "100 000 € - 600 000 €",
+"event_types": "Culture, Environnement, Sportif",
+"channel": "Fondation TotalEnergies",
+"website": "https://foundation.totalenergies.com/fr",
+"notes": "Programmes jeunesse et culture",
+"priority": true
+},
+{
+"company": "Veolia",
+"sector": "Environnement",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Environnement, Solidarité, Eau",
+"channel": "Fondation Veolia",
+"website": "https://www.fondation.veolia.com/",
+"notes": "Expert économie circulaire",
+"priority": false
+},
+{
+"company": "Suez",
+"sector": "Environnement",
+"budget": "40 000 € - 250 000 €",
+"event_types": "Environnement, Eau, Solidarité",
+"channel": "Fondation Suez",
+"website": "https://www.suez.com/fr/qui-sommes-nous/fondation",
+"notes": "Focus accès à l'eau",
+"priority": false
+},
+{
+"company": "GRDF",
+"sector": "Énergie",
+"budget": "30 000 € - 180 000 €",
+"event_types": "Environnement, Mobilité, Innovation",
+"channel": "Direction Communication",
+"website": "https://www.grdf.fr/institutionnel/role-transition-ecologique",
+"notes": "Gaz vert et territoires",
+"priority": false
+},
+{
+"company": "RTE",
+"sector": "Énergie",
+"budget": "25 000 € - 150 000 €",
+"event_types": "Biodiversité, Patrimoine, Culture",
+"channel": "Fondation RTE",
+"website": "https://www.rte-france.com/fondation-rte",
+"notes": "Focus biodiversité",
+"priority": true
+},
+{
+"company": "Schneider Electric",
+"sector": "Énergie",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Éducation, Inclusion, Environnement",
+"channel": "Fondation Schneider Electric",
+"website": "https://www.se.com/fr/fr/about-us/sustainability/foundation/",
+"notes": "Formation et insertion",
+"priority": true
+},
+{
+"company": "Renault Group",
+"sector": "Automobile",
+"budget": "80 000 € - 400 000 €",
+"event_types": "Sportif, Mobilité, Insertion",
+"channel": "Fondation Renault",
+"website": "https://www.renaultgroup.com/nos-engagements/",
+"notes": "Diversité et inclusion",
+"priority": true
+},
+{
+"company": "Stellantis",
+"sector": "Automobile",
+"budget": "70 000 € - 350 000 €",
+"event_types": "Sportif, Innovation, Mobilité",
+"channel": "Direction Communication",
+"website": "https://www.stellantis.com/fr/responsabilite-sociale",
+"notes": "Mobilité durable",
+"priority": false
+},
+{
+"company": "Michelin",
+"sector": "Automobile",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Sportif, Environnement, Solidarité",
+"channel": "Fondation Michelin",
+"website": "https://www.michelin.com/fondation-dentreprise/",
+"notes": "Très présent en Auvergne",
+"priority": false
+},
+{
+"company": "SNCF",
+"sector": "Transport",
+"budget": "60 000 € - 350 000 €",
+"event_types": "Solidarité, Culture, Insertion",
+"channel": "Fondation SNCF",
+"website": "https://www.fondation-sncf.org/",
+"notes": "Mécénat de compétences actif",
+"priority": true
+},
+{
+"company": "RATP",
+"sector": "Transport",
+"budget": "40 000 € - 200 000 €",
+"event_types": "Inclusion, Culture, Environnement",
+"channel": "Fondation RATP",
+"website": "https://www.ratp.fr/groupe-ratp/etre-une-entreprise-socialement-responsable",
+"notes": "Focus mobilité inclusive",
+"priority": true
+},
+{
+"company": "Air France",
+"sector": "Transport",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Humanitaire, Enfance, Environnement",
+"channel": "Fondation Air France",
+"website": "https://corporate.airfrance.com/fr/fondation-air-france",
+"notes": "Aide humanitaire et enfance",
+"priority": false
+},
+{
+"company": "Transdev",
+"sector": "Transport",
+"budget": "20 000 € - 120 000 €",
+"event_types": "Mobilité, Insertion, Local",
+"channel": "Direction RSE",
+"website": "https://www.transdev.com/fr/engagement-societal/",
+"notes": "Transport public territorial",
+"priority": true
+},
+{
+"company": "Keolis",
+"sector": "Transport",
+"budget": "20 000 € - 100 000 €",
+"event_types": "Mobilité, Insertion, Handicap",
+"channel": "Direction RSE",
+"website": "https://www.keolis.com/fr/engagements",
+"notes": "Transport adapté",
+"priority": true
+},
+{
+"company": "Orange",
+"sector": "Télécoms",
+"budget": "80 000 € - 500 000 €",
+"event_types": "Numérique, Éducation, Culture",
+"channel": "Fondation Orange",
+"website": "https://www.fondationorange.com/",
+"notes": "Leader mécénat numérique solidaire",
+"priority": true
+},
+{
+"company": "SFR",
+"sector": "Télécoms",
+"budget": "40 000 € - 200 000 €",
+"event_types": "Numérique, Jeunesse, Culture",
+"channel": "Fondation SFR",
+"website": "https://www.sfr.com/group/responsabilite-sociale",
+"notes": "Inclusion numérique",
+"priority": true
+},
+{
+"company": "Bouygues Telecom",
+"sector": "Télécoms",
+"budget": "30 000 € - 180 000 €",
+"event_types": "Numérique, Environnement, Local",
+"channel": "Direction RSE",
+"website": "https://www.corporate.bouyguestelecom.fr/groupe/responsabilite/",
+"notes": "Programmes environnementaux",
+"priority": true
+},
+{
+"company": "Free (Iliad)",
+"sector": "Télécoms",
+"budget": "20 000 € - 100 000 €",
+"event_types": "Numérique, Éducation, Innovation",
+"channel": "Direction Communication",
+"website": "https://www.iliad.fr/fr/rse",
+"notes": "Xavier Niel Foundation (hors Free)",
+"priority": true
+},
+{
+"company": "Microsoft France",
+"sector": "Technologie",
+"budget": "100 000 € - 500 000 €",
+"event_types": "Éducation, Numérique, Inclusion",
+"channel": "Microsoft Philanthropies",
+"website": "https://www.microsoft.com/fr-fr/about/philanthropies",
+"notes": "Programmes AI for Good",
+"priority": true
+},
+{
+"company": "Google France",
+"sector": "Technologie",
+"budget": "80 000 € - 400 000 €",
+"event_types": "Numérique, Éducation, Innovation",
+"channel": "Google.org",
+"website": "https://about.google/intl/fr/commitment-to-france/",
+"notes": "Google Impact Challenge",
+"priority": true
+},
+{
+"company": "Amazon France",
+"sector": "Technologie",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Logistique solidaire, Éducation",
+"channel": "Amazon en France",
+"website": "https://www.aboutamazon.fr/",
+"notes": "Programmes communautaires locaux",
+"priority": true
+},
+{
+"company": "Salesforce",
+"sector": "Technologie",
+"budget": "40 000 € - 250 000 €",
+"event_types": "Éducation, Environnement, Égalité",
+"channel": "Salesforce.org",
+"website": "https://www.salesforce.com/fr/company/philanthropy/",
+"notes": "Modèle 1-1-1",
+"priority": true
+},
+{
+"company": "SAP France",
+"sector": "Technologie",
+"budget": "30 000 € - 200 000 €",
+"event_types": "Éducation, Insertion, Numérique",
+"channel": "SAP CSR",
+"website": "https://www.sap.com/france/about/company/purpose-and-sustainability.html",
+"notes": "Code pour tous",
+"priority": true
+},
+{
+"company": "Capgemini",
+"sector": "Technologie",
+"budget": "40 000 € - 250 000 €",
+"event_types": "Numérique, Insertion, Éducation",
+"channel": "Direction RSE",
+"website": "https://www.capgemini.com/fr-fr/a-propos/responsabilite-sociale-et-environnementale/",
+"notes": "Mécénat de compétences tech",
+"priority": true
+},
+{
+"company": "Atos",
+"sector": "Technologie",
+"budget": "25 000 € - 150 000 €",
+"event_types": "Environnement, Numérique, Sport",
+"channel": "Direction RSE",
+"website": "https://atos.net/fr/raison-detre-rse",
+"notes": "Sponsor Jeux Olympiques IT",
+"priority": true
+},
+{
+"company": "Dassault Systèmes",
+"sector": "Technologie",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Éducation, Innovation, Recherche",
+"channel": "La Fondation Dassault Systèmes",
+"website": "https://www.3ds.com/fr/a-propos/fondation/",
+"notes": "Focus STEM education",
+"priority": true
+},
+{
+"company": "OVHcloud",
+"sector": "Technologie",
+"budget": "20 000 € - 100 000 €",
+"event_types": "Numérique, Open source, Local",
+"channel": "Direction Communication",
+"website": "https://www.ovhcloud.com/fr/about-us/company/",
+"notes": "Cloud souverain, ancrage Roubaix",
+"priority": true
+},
+{
+"company": "Sopra Steria",
+"sector": "Technologie",
+"budget": "30 000 € - 180 000 €",
+"event_types": "Numérique, Insertion, Handicap",
+"channel": "Fondation Sopra Steria",
+"website": "https://www.soprasteria.com/fr/groupe/fondation",
+"notes": "Insertion par le numérique",
+"priority": true
+},
+{
+"company": "Ubisoft",
+"sector": "Jeux vidéo",
+"budget": "25 000 € - 150 000 €",
+"event_types": "Jeunesse, Culture, Éducation",
+"channel": "Direction RSE",
+"website": "https://www.ubisoft.com/fr-fr/company/about-us/social-impact",
+"notes": "Gaming éducatif",
+"priority": true
+},
+{
+"company": "Bouygues Construction",
+"sector": "BTP",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Insertion, Habitat, Environnement",
+"channel": "Fondation Bouygues",
+"website": "https://www.bouygues-construction.com/developpement-durable",
+"notes": "Chantiers d'insertion",
+"priority": true
+},
+{
+"company": "Vinci",
+"sector": "BTP",
+"budget": "80 000 € - 400 000 €",
+"event_types": "Insertion, Mobilité, Solidarité",
+"channel": "Fondation Vinci",
+"website": "https://www.fondation-vinci.com/",
+"notes": "Leader insertion professionnelle",
+"priority": true
+},
+{
+"company": "Eiffage",
+"sector": "BTP",
+"budget": "40 000 € - 250 000 €",
+"event_types": "Insertion, Biodiversité, Local",
+"channel": "Fondation Eiffage",
+"website": "https://www.eiffage.com/groupe/responsabilite-societale",
+"notes": "Programmes biodiversité",
+"priority": true
+},
+{
+"company": "Saint-Gobain",
+"sector": "BTP",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Habitat, Insertion, Environnement",
+"channel": "Fondation Saint-Gobain",
+"website": "https://www.saint-gobain-initiatives.com/fr",
+"notes": "Habitat durable",
+"priority": true
+},
+{
+"company": "Nexity",
+"sector": "Immobilier",
+"budget": "30 000 € - 180 000 €",
+"event_types": "Logement, Insertion, Solidarité",
+"channel": "Fondation Nexity",
+"website": "https://www.nexity.fr/groupe/nos-engagements",
+"notes": "Accès au logement",
+"priority": true
+},
+{
+"company": "Icade",
+"sector": "Immobilier",
+"budget": "25 000 € - 150 000 €",
+"event_types": "Santé, Immobilier social, Environnement",
+"channel": "Direction RSE",
+"website": "https://www.icade.fr/responsabilite-societale",
+"notes": "Immobilier de santé",
+"priority": false
+},
+{
+"company": "Kaufman & Broad",
+"sector": "Immobilier",
+"budget": "20 000 € - 100 000 €",
+"event_types": "Logement, Architecture, Local",
+"channel": "Direction Communication",
+"website": "https://www.kaufmanbroad.fr/groupe/nos-engagements",
+"notes": "Programmes locaux",
+"priority": false
+},
+{
+"company": "Colas",
+"sector": "BTP",
+"budget": "35 000 € - 200 000 €",
+"event_types": "Insertion, Routes, Environnement",
+"channel": "Direction RSE",
+"website": "https://www.colas.com/responsabilite",
+"notes": "Infrastructure durable",
+"priority": true
+},
+{
+"company": "LVMH",
+"sector": "Luxe",
+"budget": "200 000 € - 1 000 000 €",
+"event_types": "Culture, Artisanat, Jeunesse",
+"channel": "Fondation Louis Vuitton",
+"website": "https://www.lvmh.fr/groupe/engagements/mecenat/",
+"notes": "Mécène culturel majeur",
+"priority": true
+},
+{
+"company": "Kering",
+"sector": "Luxe",
+"budget": "100 000 € - 500 000 €",
+"event_types": "Femmes, Environnement, Culture",
+"channel": "Fondation Kering",
+"website": "https://www.kering.com/fr/groupe/fondation/",
+"notes": "Stop violences femmes",
+"priority": true
+},
+{
+"company": "L'Oréal",
+"sector": "Cosmétiques",
+"budget": "80 000 € - 400 000 €",
+"event_types": "Femmes, Science, Beauté inclusive",
+"channel": "Fondation L'Oréal",
+"website": "https://www.fondationloreal.com/",
+"notes": "For Women in Science",
+"priority": true
+},
+{
+"company": "Hermès",
+"sector": "Luxe",
+"budget": "100 000 € - 500 000 €",
+"event_types": "Artisanat, Culture, Biodiversité",
+"channel": "Fondation d'entreprise Hermès",
+"website": "https://www.fondationdentreprisehermes.org/",
+"notes": "Savoir-faire et transmission",
+"priority": true
+},
+{
+"company": "Chanel",
+"sector": "Luxe",
+"budget": "80 000 € - 400 000 €",
+"event_types": "Culture, Arts, Femmes",
+"channel": "Fondation Chanel",
+"website": "https://www.chanel.com/fr/a-propos-de-chanel/",
+"notes": "Émancipation des femmes",
+"priority": true
+},
+{
+"company": "Sephora",
+"sector": "Cosmétiques",
+"budget": "30 000 € - 150 000 €",
+"event_types": "Femmes, Confiance en soi, Insertion",
+"channel": "Programme SEPHORA Stands",
+"website": "https://www.sephora.fr/beaute-engagee.html",
+"notes": "Classes de confiance",
+"priority": true
+},
+{
+"company": "Decathlon",
+"sector": "Sport & Distribution",
+"budget": "40 000 € - 250 000 €",
+"event_types": "Sport pour tous, Jeunesse, Handicap",
+"channel": "Fondation Decathlon",
+"website": "https://www.decathlon.com/pages/fondation-decathlon",
+"notes": "Accessibilité sport",
+"priority": true
+},
+{
+"company": "Lacoste",
+"sector": "Mode & Sport",
+"budget": "30 000 € - 180 000 €",
+"event_types": "Tennis, Jeunesse, Environnement",
+"channel": "Direction Communication",
+"website": "https://www.lacoste.com/fr/responsible/",
+"notes": "Heritage tennis",
+"priority": true
+},
+{
+"company": "Clarins",
+"sector": "Cosmétiques",
+"budget": "30 000 € - 180 000 €",
+"event_types": "Environnement, Femmes, Biodiversité",
+"channel": "Fondation Clarins",
+"website": "https://www.clarinsprixpourlesfemmes.com/",
+"notes": "Femmes et développement",
+"priority": true
+},
+{
+"company": "Yves Rocher",
+"sector": "Cosmétiques",
+"budget": "25 000 € - 150 000 €",
+"event_types": "Biodiversité, Femmes, Environnement",
+"channel": "Fondation Yves Rocher",
+"website": "https://www.yves-rocher-fondation.org/",
+"notes": "Femmes de la Terre",
+"priority": true
+},
+{
+"company": "Sanofi",
+"sector": "Pharmacie",
+"budget": "100 000 € - 500 000 €",
+"event_types": "Santé, Recherche, Solidarité",
+"channel": "Fondation Sanofi Espoir",
+"website": "https://www.sanofi.com/fr/notre-responsabilite/",
+"notes": "Accès aux soins",
+"priority": false
+},
+{
+"company": "Servier",
+"sector": "Pharmacie",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Recherche médicale, Cardio, Santé",
+"channel": "Fondation Servier",
+"website": "https://servier.com/notre-engagement-societal/",
+"notes": "Recherche cardiovasculaire",
+"priority": false
+},
+{
+"company": "Pierre Fabre",
+"sector": "Pharmacie",
+"budget": "40 000 € - 200 000 €",
+"event_types": "Dermatologie, Afrique, Botanique",
+"channel": "Fondation Pierre Fabre",
+"website": "https://www.fondationpierrefabre.org/",
+"notes": "Accès santé Afrique",
+"priority": false
+},
+{
+"company": "Ipsen",
+"sector": "Pharmacie",
+"budget": "30 000 € - 180 000 €",
+"event_types": "Oncologie, Maladies rares, Recherche",
+"channel": "Fondation Ipsen",
+"website": "https://www.ipsen.com/fr/nos-engagements/",
+"notes": "Neurosciences",
+"priority": false
+},
+{
+"company": "Roche France",
+"sector": "Pharmacie",
+"budget": "40 000 € - 250 000 €",
+"event_types": "Oncologie, Diagnostic, Recherche",
+"channel": "Direction Affaires Publiques",
+"website": "https://www.roche.fr/fr/engagement-societal.html",
+"notes": "Innovation santé",
+"priority": false
+},
+{
+"company": "Novartis France",
+"sector": "Pharmacie",
+"budget": "35 000 € - 200 000 €",
+"event_types": "Maladies chroniques, Accès soins",
+"channel": "Direction RSE",
+"website": "https://www.novartis.com/fr-fr/a-propos/responsabilite-societale",
+"notes": "Programmes patients",
+"priority": false
+},
+{
+"company": "Bioderma (NAOS)",
+"sector": "Cosmétiques santé",
+"budget": "20 000 € - 100 000 €",
+"event_types": "Dermatologie, Prévention, Recherche",
+"channel": "Direction Communication",
+"website": "https://www.naos.com/fr/group/commitments/",
+"notes": "Ecobiologie cutanée",
+"priority": false
+},
+{
+"company": "Urgo",
+"sector": "Santé",
+"budget": "15 000 € - 80 000 €",
+"event_types": "Recherche, Cicatrisation, Innovation",
+"channel": "Direction RSE",
+"website": "https://www.urgo.com/fr/engagements",
+"notes": "Medtech solidaire",
+"priority": true
+},
+{
+"company": "TF1 Group",
+"sector": "Médias",
+"budget": "40 000 € - 250 000 €",
+"event_types": "Diversité, Jeunesse, Solidarité",
+"channel": "Association TF1 Initiatives",
+"website": "https://www.groupe-tf1.fr/fr/rse",
+"notes": "Sensibilisation via l'antenne",
+"priority": true
+},
+{
+"company": "France Télévisions",
+"sector": "Médias",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Culture, Citoyenneté, Environnement",
+"channel": "Direction RSE",
+"website": "https://www.francetelevisions.fr/groupe/responsabilite-societale",
+"notes": "Service public",
+"priority": false
+},
+{
+"company": "M6 Group",
+"sector": "Médias",
+"budget": "30 000 € - 150 000 €",
+"event_types": "Jeunesse, Culture, Solidarité",
+"channel": "Direction Communication",
+"website": "https://www.groupem6.fr/responsabilite-societale/",
+"notes": "Programmes jeunesse",
+"priority": true
+},
+{
+"company": "Canal+",
+"sector": "Médias",
+"budget": "40 000 € - 200 000 €",
+"event_types": "Cinéma, Sport, Afrique",
+"channel": "Canal+ Afrique",
+"website": "https://www.canalplusgroup.com/fr/responsabilite-societale",
+"notes": "Création africaine",
+"priority": false
+},
+{
+"company": "Radio France",
+"sector": "Médias",
+"budget": "30 000 € - 150 000 €",
+"event_types": "Culture, Musique, Citoyenneté",
+"channel": "Direction RSE",
+"website": "https://www.radiofrance.com/rse",
+"notes": "Médiation musicale",
+"priority": false
+},
+{
+"company": "Vivendi",
+"sector": "Médias & Culture",
+"budget": "80 000 € - 400 000 €",
+"event_types": "Culture, Éducation, Solidarité",
+"channel": "Create Joy",
+"website": "https://www.vivendi.com/notre-engagement/create-joy/",
+"notes": "Groupe média diversifié",
+"priority": true
+},
+{
+"company": "Publicis",
+"sector": "Communication",
+"budget": "40 000 € - 200 000 €",
+"event_types": "Diversité, Jeunesse, Pro bono",
+"channel": "Direction RSE",
+"website": "https://www.publicisgroupe.com/fr/rse",
+"notes": "Pro bono communication",
+"priority": true
+},
+{
+"company": "Havas",
+"sector": "Communication",
+"budget": "30 000 € - 150 000 €",
+"event_types": "Diversité, Impact social, Pro bono",
+"channel": "Direction RSE",
+"website": "https://www.havas.com/fr/rse/",
+"notes": "Communication responsable",
+"priority": true
+},
+{
+"company": "JCDecaux",
+"sector": "Communication",
+"budget": "35 000 € - 200 000 €",
+"event_types": "Culture, Environnement, Solidarité",
+"channel": "Fondation JCDecaux",
+"website": "https://www.jcdecaux.com/fr/developpement-durable",
+"notes": "Affichage solidaire",
+"priority": false
+},
+{
+"company": "Lagardère",
+"sector": "Médias",
+"budget": "40 000 € - 200 000 €",
+"event_types": "Culture, Jeunesse, Sport",
+"channel": "Direction RSE",
+"website": "https://www.lagardere.com/groupe/responsabilite-societale/",
+"notes": "Édition et médias",
+"priority": true
+},
+{
+"company": "FDJ",
+"sector": "Jeux",
+"budget": "60 000 € - 350 000 €",
+"event_types": "Sport, Insertion, Territoire",
+"channel": "Fondation FDJ",
+"website": "https://www.groupefdj.com/fr/engagement-societal/fondation-fdj.html",
+"notes": "Sport amateur massif",
+"priority": true
+},
+{
+"company": "PMU",
+"sector": "Jeux",
+"budget": "40 000 € - 200 000 €",
+"event_types": "Hippique, Rural, Insertion",
+"channel": "Direction Communication",
+"website": "https://entreprise.pmu.fr/responsabilite-societale/",
+"notes": "Filière équine",
+"priority": true
+},
+{
+"company": "AccorHotels",
+"sector": "Hôtellerie",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Solidarité, Environnement, Local",
+"channel": "Fondation Accor",
+"website": "https://group.accor.com/fr-FR/commitment",
+"notes": "Heartist Fund",
+"priority": false
+},
+{
+"company": "Sodexo",
+"sector": "Services",
+"budget": "40 000 € - 250 000 €",
+"event_types": "Alimentation, Stop Hunger, Inclusion",
+"channel": "Stop Hunger",
+"website": "https://fr.sodexo.com/notre-impact.html",
+"notes": "Lutte contre la faim",
+"priority": true
+},
+{
+"company": "Club Med",
+"sector": "Tourisme",
+"budget": "30 000 € - 150 000 €",
+"event_types": "Tourisme solidaire, Jeunesse, Local",
+"channel": "Fondation Club Med",
+"website": "https://www.clubmed.fr/l/la-fondation-club-med",
+"notes": "Vacances solidaires",
+"priority": true
+},
+{
+"company": "Pierre & Vacances",
+"sector": "Tourisme",
+"budget": "20 000 € - 100 000 €",
+"event_types": "Environnement, Patrimoine, Local",
+"channel": "Direction RSE",
+"website": "https://www.groupepvcp.com/fr/developpement-durable",
+"notes": "Tourisme durable",
+"priority": false
+},
+{
+"company": "Elior",
+"sector": "Restauration",
+"budget": "25 000 € - 150 000 €",
+"event_types": "Alimentation, Insertion, Anti-gaspi",
+"channel": "Direction RSE",
+"website": "https://www.eliorgroup.com/fr/rse",
+"notes": "Restauration collective solidaire",
+"priority": true
+},
+{
+"company": "Compass Group",
+"sector": "Restauration",
+"budget": "25 000 € - 150 000 €",
+"event_types": "Alimentation, Diversité, Environnement",
+"channel": "Direction RSE",
+"website": "https://www.compass-group.fr/",
+"notes": "Restauration durable",
+"priority": true
+},
+{
+"company": "Airbus",
+"sector": "Aéronautique",
+"budget": "100 000 € - 500 000 €",
+"event_types": "Éducation, Jeunesse, Environnement",
+"channel": "Fondation Airbus",
+"website": "https://www.airbus.com/fr/sustainability/airbus-foundation",
+"notes": "Flying Challenge",
+"priority": true
+},
+{
+"company": "Safran",
+"sector": "Aéronautique",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Éducation, Insertion, Sciences",
+"channel": "Fondation Safran",
+"website": "https://www.safran-group.com/fr/groupe/fondation",
+"notes": "Jeunes et sciences",
+"priority": true
+},
+{
+"company": "Thales",
+"sector": "Défense & Tech",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Éducation, Numérique, Jeunesse",
+"channel": "Direction RSE",
+"website": "https://www.thalesgroup.com/fr/france/responsabilite",
+"notes": "STEM et insertion",
+"priority": true
+},
+{
+"company": "Naval Group",
+"sector": "Défense",
+"budget": "30 000 € - 180 000 €",
+"event_types": "Maritime, Jeunesse, Local",
+"channel": "Direction Communication",
+"website": "https://www.naval-group.com/fr/responsabilite-societale",
+"notes": "Bassins navals",
+"priority": true
+},
+{
+"company": "Legrand",
+"sector": "Électrique",
+"budget": "25 000 € - 150 000 €",
+"event_types": "Électricité solidaire, Logement",
+"channel": "Fondation Legrand",
+"website": "https://www.legrandgroup.com/fr/rse",
+"notes": "Accès à l'électricité",
+"priority": false
+},
+{
+"company": "Valeo",
+"sector": "Automobile",
+"budget": "35 000 € - 200 000 €",
+"event_types": "Éducation, Innovation, Mobilité",
+"channel": "Fondation Valeo",
+"website": "https://www.valeo.com/fr/rse/",
+"notes": "Formation technique",
+"priority": true
+},
+{
+"company": "Arkema",
+"sector": "Chimie",
+"budget": "30 000 € - 180 000 €",
+"event_types": "Sciences, Environnement, Éducation",
+"channel": "Direction RSE",
+"website": "https://www.arkema.com/france/fr/responsabilite-societale/",
+"notes": "Chimie responsable",
+"priority": true
+},
+{
+"company": "Air Liquide",
+"sector": "Industrie",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Santé, Environnement, Recherche",
+"channel": "Fondation Air Liquide",
+"website": "https://www.airliquide.com/fr/groupe/fondation",
+"notes": "Respirer et santé",
+"priority": false
+},
+{
+"company": "Plastic Omnium",
+"sector": "Automobile",
+"budget": "25 000 € - 150 000 €",
+"event_types": "Environnement, Éducation, Innovation",
+"channel": "Fondation Plastic Omnium",
+"website": "https://www.plasticomnium.com/fr/responsabilite/",
+"notes": "Mobilité durable",
+"priority": true
+},
+{
+"company": "Faurecia (Forvia)",
+"sector": "Automobile",
+"budget": "30 000 € - 180 000 €",
+"event_types": "Éducation, Environnement, Innovation",
+"channel": "Direction RSE",
+"website": "https://www.forvia.com/fr/responsabilite",
+"notes": "Mobilité propre",
+"priority": true
+},
+{
+"company": "Bureau Veritas",
+"sector": "Services",
+"budget": "25 000 € - 150 000 €",
+"event_types": "Insertion, Formation, Qualité",
+"channel": "Direction RSE",
+"website": "https://group.bureauveritas.com/fr/developpement-durable",
+"notes": "Formation métiers",
+"priority": true
+},
+{
+"company": "Essilor Luxottica",
+"sector": "Optique",
+"budget": "40 000 € - 250 000 €",
+"event_types": "Vue, Santé, Inclusion",
+"channel": "Fondation Essilor",
+"website": "https://www.essilorluxottica.com/fr/responsabilite",
+"notes": "Vision pour tous",
+"priority": true
+},
+{
+"company": "Leroy Merlin",
+"sector": "Bricolage",
+"budget": "30 000 € - 200 000 €",
+"event_types": "Habitat, Insertion, Local",
+"channel": "Fondation Leroy Merlin",
+"website": "https://www.leroymerlin.fr/landing/fondation.html",
+"notes": "Rénovation solidaire",
+"priority": true
+},
+{
+"company": "Castorama",
+"sector": "Bricolage",
+"budget": "20 000 € - 120 000 €",
+"event_types": "Habitat, Solidarité, Jeunesse",
+"channel": "Direction RSE",
+"website": "https://www.kingfisher.com/en/sustainability.html",
+"notes": "Habitat pour tous",
+"priority": true
+},
+{
+"company": "IKEA France",
+"sector": "Ameublement",
+"budget": "40 000 € - 250 000 €",
+"event_types": "Refugiés, Enfance, Environnement",
+"channel": "Fondation IKEA",
+"website": "https://www.ikea.com/fr/fr/this-is-ikea/sustainable-everyday/",
+"notes": "Let's Play for Change",
+"priority": false
+},
+{
+"company": "Fnac Darty",
+"sector": "Électronique",
+"budget": "25 000 € - 150 000 €",
+"event_types": "Culture, Réemploi, Numérique",
+"channel": "Direction RSE",
+"website": "https://www.fnacdarty.com/le-groupe/nos-engagements/",
+"notes": "Réparation solidaire",
+"priority": true
+},
+{
+"company": "Boulanger",
+"sector": "Électronique",
+"budget": "15 000 € - 80 000 €",
+"event_types": "Numérique, Handicap, Local",
+"channel": "Direction Communication",
+"website": "https://www.boulanger.com/ref/engagement",
+"notes": "Emploi et handicap",
+"priority": true
+},
+{
+"company": "Nature & Découvertes",
+"sector": "Commerce",
+"budget": "15 000 € - 80 000 €",
+"event_types": "Biodiversité, Éducation nature",
+"channel": "Fondation Nature & Découvertes",
+"website": "https://fondation.natureetdecouvertes.com/",
+"notes": "Protection nature",
+"priority": true
+},
+{
+"company": "Maisons du Monde",
+"sector": "Ameublement",
+"budget": "20 000 € - 120 000 €",
+"event_types": "Environnement, Artisanat, Solidarité",
+"channel": "Fondation Maisons du Monde",
+"website": "https://corporate.maisonsdumonde.com/fr/engagements",
+"notes": "Commerce équitable",
+"priority": false
+},
+{
+"company": "Picard",
+"sector": "Alimentaire",
+"budget": "15 000 € - 80 000 €",
+"event_types": "Alimentation, Solidarité, Local",
+"channel": "Direction RSE",
+"website": "https://www.picard.fr/nos-engagements",
+"notes": "Dons alimentaires",
+"priority": false
+},
+{
+"company": "Monoprix",
+"sector": "Distribution",
+"budget": "20 000 € - 120 000 €",
+"event_types": "Solidarité, Environnement, Local",
+"channel": "Direction RSE",
+"website": "https://www.monoprix.fr/engagements",
+"notes": "Commerce urbain responsable",
+"priority": false
+},
+{
+"company": "Cultura",
+"sector": "Culture & Loisirs",
+"budget": "15 000 € - 80 000 €",
+"event_types": "Culture, Éducation, Créativité",
+"channel": "Direction Communication",
+"website": "https://www.cultura.com/",
+"notes": "Accessibilité culture",
+"priority": true
+},
+{
+"company": "Deloitte France",
+"sector": "Conseil",
+"budget": "40 000 € - 200 000 €",
+"event_types": "Éducation, Insertion, Pro bono",
+"channel": "Direction RSE",
+"website": "https://www2.deloitte.com/fr/fr/pages/about-deloitte/articles/responsabilite-sociale-d-entreprise.html",
+"notes": "WorldClass skills",
+"priority": true
+},
+{
+"company": "PwC France",
+"sector": "Conseil",
+"budget": "35 000 € - 180 000 €",
+"event_types": "Éducation, Diversité, Pro bono",
+"channel": "Direction RSE",
+"website": "https://www.pwc.fr/fr/pwc-responsable.html",
+"notes": "New world, New skills",
+"priority": true
+},
+{
+"company": "KPMG France",
+"sector": "Conseil",
+"budget": "30 000 € - 150 000 €",
+"event_types": "Insertion, Jeunesse, Pro bono",
+"channel": "Direction RSE",
+"website": "https://home.kpmg/fr/fr/home/about/responsabilite.html",
+"notes": "Mécénat de compétences",
+"priority": true
+},
+{
+"company": "EY France",
+"sector": "Conseil",
+"budget": "30 000 € - 150 000 €",
+"event_types": "Entrepreneuriat, Jeunesse, Pro bono",
+"channel": "EY Ripples",
+"website": "https://www.ey.com/fr_fr/corporate-responsibility",
+"notes": "Entrepreneuriat social",
+"priority": true
+},
+{
+"company": "Accenture France",
+"sector": "Conseil",
+"budget": "40 000 € - 200 000 €",
+"event_types": "Numérique, Insertion, Skills",
+"channel": "Direction RSE",
+"website": "https://www.accenture.com/fr-fr/about/responsible-business/corporate-citizenship",
+"notes": "Skills to Succeed",
+"priority": true
+},
+{
+"company": "McKinsey France",
+"sector": "Conseil",
+"budget": "50 000 € - 250 000 €",
+"event_types": "Éducation, Social, Pro bono",
+"channel": "McKinsey Social Initiative",
+"website": "https://www.mckinsey.com/fr/overview",
+"notes": "Pro bono stratégique",
+"priority": true
+},
+{
+"company": "BCG France",
+"sector": "Conseil",
+"budget": "45 000 € - 220 000 €",
+"event_types": "Social, Environnement, Pro bono",
+"channel": "BCG Social Impact",
+"website": "https://www.bcg.com/fr-fr/about/social-impact",
+"notes": "Consulting pro bono",
+"priority": false
+},
+{
+"company": "Bain France",
+"sector": "Conseil",
+"budget": "40 000 € - 200 000 €",
+"event_types": "Éducation, Social, Pro bono",
+"channel": "Direction RSE",
+"website": "https://www.bain.com/fr/a-propos/responsabilite-sociale/",
+"notes": "Impact social",
+"priority": true
+},
+{
+"company": "Pernod Ricard",
+"sector": "Boissons",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Culture, Responsabilité alcool",
+"channel": "Fondation Pernod Ricard",
+"website": "https://www.pernod-ricard.com/fr/rse",
+"notes": "Art contemporain",
+"priority": false
+},
+{
+"company": "Heineken France",
+"sector": "Boissons",
+"budget": "30 000 € - 180 000 €",
+"event_types": "Sportif, Festival, Local",
+"channel": "Direction Marketing",
+"website": "https://www.heineken.com/fr/fr/notre-histoire/nos-engagements",
+"notes": "Événementiel musical",
+"priority": false
+},
+{
+"company": "Coca-Cola France",
+"sector": "Boissons",
+"budget": "40 000 € - 250 000 €",
+"event_types": "Sport, Jeunesse, Environnement",
+"channel": "Fondation Coca-Cola",
+"website": "https://www.coca-cola-france.fr/nos-engagements",
+"notes": "Sport et jeunesse",
+"priority": true
+},
+{
+"company": "Red Bull France",
+"sector": "Boissons",
+"budget": "50 000 € - 300 000 €",
+"event_types": "Sport extrême, Culture, Jeunesse",
+"channel": "Direction Marketing",
+"website": "https://www.redbull.com/fr-fr",
+"notes": "Sports et arts urbains",
+"priority": true
+},
+{
+"company": "Andros",
+"sector": "Agroalimentaire",
+"budget": "20 000 € - 120 000 €",
+"event_types": "Fruits, Agriculture, Local",
+"channel": "Direction Communication",
+"website": "https://www.andros.fr/nos-engagements/",
+"notes": "Filière fruits française",
+"priority": false
+},
+{
+"company": "Pasquier",
+"sector": "Agroalimentaire",
+"budget": "15 000 € - 80 000 €",
+"event_types": "Patrimoine, Local, Alimentation",
+"channel": "Direction Communication",
+"website": "https://www.pasquier.fr/decouvrir-pasquier/nos-engagements",
+"notes": "Entreprise familiale Vendée",
+"priority": false
+},
+{
+"company": "Savencia",
+"sector": "Agroalimentaire",
+"budget": "25 000 € - 150 000 €",
+"event_types": "Nutrition, Solidarité, Terroirs",
+"channel": "Direction RSE",
+"website": "https://www.savencia.com/responsabilite/",
+"notes": "Fromages et solidarité",
+"priority": false
+},
+{
+"company": "Sodiaal",
+"sector": "Agroalimentaire",
+"budget": "20 000 € - 120 000 €",
+"event_types": "Rural, Agriculture, Local",
+"channel": "Direction Communication",
+"website": "https://www.sodiaal.coop/nos-engagements/",
+"notes": "Coopérative laitière",
+"priority": false
+},
+{
+"company": "BlaBlaCar",
+"sector": "Tech",
+"budget": "20 000 € - 100 000 €",
+"event_types": "Mobilité, Environnement, Partage",
+"channel": "Direction RSE",
+"website": "https://blog.blablacar.fr/blablalife",
+"notes": "Covoiturage solidaire",
+"priority": true
+},
+{
+"company": "Doctolib",
+"sector": "Tech Santé",
+"budget": "30 000 € - 150 000 €",
+"event_types": "Santé, Numérique, Accès soins",
+"channel": "Direction RSE",
+"website": "https://about.doctolib.fr/",
+"notes": "E-santé pour tous",
+"priority": true
+},
+{
+"company": "Deezer",
+"sector": "Tech",
+"budget": "20 000 € - 100 000 €",
+"event_types": "Musique, Culture, Jeunesse",
+"channel": "Direction Communication",
+"website": "https://www.deezer.com/fr/company",
+"notes": "Musique et éducation",
+"priority": true
+},
+{
+"company": "Leboncoin",
+"sector": "Tech",
+"budget": "25 000 € - 120 000 €",
+"event_types": "Économie circulaire, Local, Solidarité",
+"channel": "Direction RSE",
+"website": "https://www.leboncoin.fr/dc/a-propos/nos-engagements",
+"notes": "Dons solidaires",
+"priority": true
+},
+{
+"company": "Back Market",
+"sector": "Tech",
+"budget": "20 000 € - 100 000 €",
+"event_types": "Environnement, Économie circulaire",
+"channel": "Direction RSE",
+"website": "https://www.backmarket.fr/fr-fr/about-us",
+"notes": "Reconditionné solidaire",
+"priority": true
+},
+{
+"company": "ManoMano",
+"sector": "Tech",
+"budget": "15 000 € - 80 000 €",
+"event_types": "Bricolage, Formation, DIY",
+"channel": "Direction Communication",
+"website": "https://www.manomano.fr/notre-histoire",
+"notes": "Formation artisans",
+"priority": true
+},
+{
+"company": "Vinted",
+"sector": "Tech",
+"budget": "20 000 € - 100 000 €",
+"event_types": "Seconde main, Environnement, Mode",
+"channel": "Direction RSE",
+"website": "https://www.vinted.fr/about",
+"notes": "Mode circulaire",
+"priority": true
+},
+{
+"company": "Alan",
+"sector": "Tech Santé",
+"budget": "25 000 € - 120 000 €",
+"event_types": "Santé mentale, Bien-être, Tech",
+"channel": "Direction RSE",
+"website": "https://alan.com/fr-fr",
+"notes": "Santé mentale au travail",
+"priority": true
+},
+{
+"company": "Veepee",
+"sector": "E-commerce",
+"budget": "20 000 € - 100 000 €",
+"event_types": "Économie circulaire, Solidarité",
+"channel": "Direction RSE",
+"website": "https://about.veepee.com/fr/",
+"notes": "Ventes solidaires",
+"priority": false
+},
+{
+"company": "Criteo",
+"sector": "Tech",
+"budget": "25 000 € - 150 000 €",
+"event_types": "Numérique, Diversité, Éducation",
+"channel": "Direction RSE",
+"website": "https://www.criteo.com/fr/company/about-us/",
+"notes": "Tech et inclusion",
+"priority": true
+}
+]

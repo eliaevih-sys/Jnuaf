@@ -14,7 +14,7 @@ class Registration extends Model
     use HasFactory;
 
     protected $fillable = [
-        'edition', 'profile', 'status',
+        'edition', 'profile', 'civility', 'status', 'under15', 'parent_name', 'parent_email',
         'last_name', 'first_name', 'email', 'phone', 'territory_id', 'city',
         'organization', 'motivation',
         'skills', 'availability', 'experience',
@@ -119,5 +119,42 @@ class Registration extends Model
         $ids = $user->visibleTerritoryIds();
 
         return $ids === null ? $query : $query->whereIn('territory_id', $ids);
+    }
+
+    /**
+     * Lot 32 : rôle accordé pour l'attestation selon la civilité (« participante » / « participant »).
+     * Null quand la civilité n'est pas connue et que le mot change selon le genre : la phrase devient alors neutre.
+     */
+    public function attestationRole(): ?string
+    {
+        $c = in_array($this->civility, ['f', 'm'], true) ? $this->civility : null;
+
+        return match ($this->profile?->value) {
+            'participante' => $c === null ? null : ($c === 'f' ? 'participante' : 'participant'),
+            'intervenante' => $c === null ? null : ($c === 'f' ? 'intervenante' : 'intervenant'),
+            'benevole' => 'bénévole',
+            'mentor' => 'mentor',
+            default => null,
+        };
+    }
+
+    /** « Madame » / « Monsieur » si la civilité est connue. */
+    public function honorific(): string
+    {
+        return match ($this->civility) { 'f' => 'Madame', 'm' => 'Monsieur', default => '' };
+    }
+
+    /** Lot 34 : lien « Ajouter à Google Agenda » (journée entière, lieu = ville du territoire). */
+    public function calendarUrl(): string
+    {
+        $d = $this->eventDate();
+        $allDay = $d->format('H:i') === '00:00';
+        $dates = $allDay ? $d->format('Ymd').'/'.$d->copy()->addDay()->format('Ymd') : $d->copy()->utc()->format('Ymd\THis\Z').'/'.$d->copy()->addHours(6)->utc()->format('Ymd\THis\Z');
+        $place = $this->territory ? trim($this->territory->city.', '.$this->territory->country) : '';
+
+        return 'https://calendar.google.com/calendar/render?'.http_build_query([
+            'action' => 'TEMPLATE', 'text' => $this->eventTitle().' – Journée du Numérique au Féminin', 'dates' => $dates,
+            'details' => 'Badge : '.$this->badge_code.' (QR code à présenter à l’entrée). Infos : '.route('home'), 'location' => $place,
+        ], '', '&', PHP_QUERY_RFC3986);
     }
 }

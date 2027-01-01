@@ -35,6 +35,7 @@ class BadgeService
         $registration->loadMissing('territory');
 
         return Pdf::loadView('pdf.badge', [
+            'logo' => $this->logoDataUri(),
             'registration' => $registration,
             'qr' => $this->qrDataUri($registration),
         ])->setOption('isFontSubsettingEnabled', true)
@@ -68,14 +69,12 @@ class BadgeService
 
     {
 
-        $path = public_path('images/logo.jpg');
-
-
+        // Logo net (identité des courriers) ; à défaut, l'ancien logo.
+        $path = is_file(public_path('icons/logo-courrier.png')) ? public_path('icons/logo-courrier.png') : public_path('images/logo.jpg');
+        $mime = str_ends_with($path, '.png') ? 'image/png' : 'image/jpeg';
 
         return is_file($path)
-
-            ? 'data:image/jpeg;base64,'.base64_encode((string) file_get_contents($path))
-
+            ? 'data:'.$mime.';base64,'.base64_encode((string) file_get_contents($path))
             : null;
 
     }

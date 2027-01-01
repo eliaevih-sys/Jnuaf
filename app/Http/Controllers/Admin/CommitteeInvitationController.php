@@ -86,7 +86,7 @@ class CommitteeInvitationController extends Controller
 
 
 
-        return back()->with('status', $sent.' invitation(s) envoyee(s) sur '.count($plan['todo']).' preparee(s).');
+        return back()->with('status', $sent.' invitation(s) envoyée(s) sur '.count($plan['todo']).' preparee(s).');
 
     }
 

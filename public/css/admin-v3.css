@@ -1,0 +1,190 @@
+/* Admin JNUAF, nouveau look (lot 32) : clair, aéré, dans l'esprit de PHENIXIA. Se charge après admin.css et admin-nav.css. */
+:root,:root[data-theme="light"]{
+  --bg:#F3F7F2;--card:#fff;--ink:#14281A;--muted:#5D6F62;--line:#E1EAE2;
+  --green:#1E7B35;--green-deep:#14592A;--green-soft:#E6F3E8;--orange:#F26B1D;--orange-soft:#FEEEE3;
+  --shadow:0 1px 2px rgba(20,40,26,.06),0 10px 28px -18px rgba(20,40,26,.35);--r:16px;color-scheme:light
+}
+body{background:radial-gradient(1200px 600px at 100% -10%,#FFF1E7 0,transparent 55%),radial-gradient(900px 500px at -10% 110%,#E6F3E8 0,transparent 60%),var(--bg);background-attachment:fixed}
+
+/* Barre latérale claire */
+.side{background:#fff!important;color:var(--ink)!important;border-right:1px solid var(--line);box-shadow:4px 0 24px -20px rgba(20,40,26,.4);padding:16px 12px!important}
+.side .brand{margin:0 4px 14px!important;padding:12px;border-radius:16px;background:linear-gradient(120deg,var(--green-deep),#1E7B35);display:block}
+.side .brand .brand-logo{background:#fff;border-radius:10px}
+.side a.nav,.side details.grp>summary{color:var(--ink)!important;opacity:1!important;border-radius:12px!important}
+.side details.grp>summary{font-size:.72rem!important;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)!important;font-weight:800!important;margin-top:6px}
+.side details.grp>summary:hover,.side a.nav:hover{background:var(--green-soft)!important;color:var(--green-deep)!important}
+.side details.grp>a.nav{margin-left:4px!important;font-weight:600;font-size:.92rem!important}
+.side a.nav[aria-current="page"]{background:linear-gradient(120deg,var(--green-deep),#1E7B35)!important;color:#fff!important;box-shadow:0 8px 18px -12px rgba(20,89,42,.8)}
+.side .who{border-top:1px solid var(--line)!important;color:var(--ink)}
+.side .who button{color:var(--orange)!important}
+.side .menu-toggle{background:var(--green-soft)!important;color:var(--green-deep)!important;border-color:var(--line)!important}
+
+/* Contenu */
+.main{animation:adm-in .35s ease both}
+@keyframes adm-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font-size:1.75rem;letter-spacing:-.01em;color:var(--green-deep)}
+h2{color:var(--green-deep)}
+.page-head,.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px;padding:18px 20px;border-radius:var(--r);background:linear-gradient(120deg,#fff 0,#fff 55%,var(--green-soft) 100%);border:1px solid var(--line);box-shadow:var(--shadow)}
+.page-head h1,.top h1{margin:0}
+.card{border-radius:var(--r)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.card:hover{box-shadow:0 1px 2px rgba(20,40,26,.06),0 16px 34px -20px rgba(20,40,26,.4)}
+.stat b{color:var(--green-deep)}
+
+/* Boutons façon PHENIXIA */
+.btn{background:linear-gradient(120deg,var(--green-deep),#1E7B35);box-shadow:0 8px 16px -12px rgba(20,89,42,.9);transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn.o,.btn.btn-orange{background:linear-gradient(120deg,#F26B1D,#FF8A3D);box-shadow:0 8px 16px -12px rgba(242,107,29,.9)}
+.btn.btn-green{background:linear-gradient(120deg,#1E7B35,#2C9A4B)}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--green-deep);box-shadow:none}
+.btn.ghost:hover{border-color:var(--green);background:var(--green-soft)}
+.btn.danger{background:#fff;box-shadow:none}
+
+/* Tableaux */
+.tbl,table{background:var(--card)}
+.tbl{border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:auto}
+th{background:var(--green-soft);color:var(--green-deep);position:sticky;top:0;z-index:1}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:#F7FBF7}
+tbody tr:last-child td{border-bottom:0}
+
+/* Formulaires */
+input,select,textarea{border-radius:12px!important;border:1.5px solid var(--line)!important;background:#fff!important;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green)!important;box-shadow:0 0 0 4px rgba(30,123,53,.12)}
+details>summary{cursor:pointer}
+
+/* Messages */
+.flash{border-left:5px solid var(--green);background:#fff;box-shadow:var(--shadow);animation:adm-in .35s ease both}
+.flash::before{content:"✔ ";color:var(--green)}
+.errors{border-left:5px solid var(--red,#B42318);background:#fff;box-shadow:var(--shadow)}
+.pill,.badge{border-radius:999px}
+
+/* Onglets des pages fusionnées */
+.adm-tabs{background:#fff;border:1px solid var(--line)!important;border-radius:999px;padding:4px;gap:2px!important;box-shadow:var(--shadow);display:inline-flex!important}
+.adm-tabs a{border-radius:999px!important;margin:0!important;border:0!important;padding:8px 16px!important}
+.adm-tabs a[aria-current="page"]{background:linear-gradient(120deg,var(--green-deep),#1E7B35)!important;color:#fff!important}
+
+/* Tableau de bord */
+.dh-tile{border-radius:18px!important;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.dh-tile::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:var(--green-soft);opacity:.7;z-index:0}
+.dh-tile>*{position:relative;z-index:1}
+.dh-todo a{border-radius:14px!important;box-shadow:var(--shadow)}
+
+@media (max-width:760px){.side .brand{padding:6px}.page-head,.top{padding:14px}}
+@media (prefers-reduced-motion:reduce){.main,.flash{animation:none}.btn:hover{transform:none}}
+
+/* Lot 34 : fenêtre « Confirmation de sécurité » (code de l'application d'authentification) au nouveau look. */
+.sx-modal{backdrop-filter:blur(4px);background:rgba(20,40,26,.45)!important}
+.sx-box{border-radius:22px!important;border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(0,0,0,.6)!important;overflow:hidden;animation:adm-in .25s ease both}
+.sx-kicker{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--green-soft);color:var(--green-deep)!important;font-weight:800!important;font-size:.72rem!important;letter-spacing:.06em;text-transform:uppercase}
+.sx-code{border-radius:14px!important;border:2px solid var(--line)!important;font-family:ui-monospace,Menlo,monospace}
+.sx-code:focus{border-color:var(--green)!important;box-shadow:0 0 0 4px rgba(30,123,53,.14)}
+
+/* Lot 35 : formulaires compacts (champs courts côte à côte au lieu de cases pleine largeur). */
+.card > form.form:not(.filters){display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px 18px;align-items:start;max-width:1000px}
+.card > form.form > :is(h2,h3,p,div,fieldset,details,.row,button,.btn,input[type=hidden]),
+.card > form.form > label:has(textarea),
+.card > form.form > label.consent,
+.card > form.form > label:has(input[name=title]),
+.card > form.form > label:has(input[name=subject]),
+.card > form.form > label:has(input[type=file]){grid-column:1/-1}
+.card > form.form > button,.card > form.form > .btn{justify-self:start}
+.card > form.form label{margin:0}
+.card > form.form textarea{min-height:110px}
+
+/* ===== Lot 37 : densité générale (boutons, champs) et confort mobile ===== */
+.btn{padding:7px 13px!important;font-size:.85rem!important;gap:6px}
+.btn.sm{padding:4px 10px!important;font-size:.78rem!important}
+input,select,textarea{padding:7px 10px!important;font-size:.9rem!important}
+input[type=checkbox],input[type=radio]{width:auto!important;padding:0!important}
+.card{padding:16px!important}
+th,td{padding:9px 10px!important}
+.filters label,.card > form.form label{font-size:.82rem;font-weight:700;color:var(--muted)}
+.filters input,.filters select{max-width:100%}
+@media (max-width:760px){
+  .main{padding:12px!important}
+  .page-head,.top{padding:12px 14px}
+  h1{font-size:1.3rem!important}
+  .btn{padding:7px 11px!important}
+  .tbl{border-radius:12px}
+  .adm-tabs{display:flex!important;overflow-x:auto;flex-wrap:nowrap!important;max-width:100%}
+  .adm-tabs a{white-space:nowrap}
+  .card > form.form:not(.filters){grid-template-columns:1fr}
+}
+
+/* ===== Lot 37 : Discussions, nouveau look (esprit PHENIXIA) ===== */
+body .chat.chat-force{display:grid;grid-template-columns:270px minmax(0,1fr);gap:14px;margin-top:10px}
+body .chat-force .chat-side{border-radius:18px;padding:12px;box-shadow:var(--shadow);border-color:var(--line);position:sticky;top:12px;max-height:calc(100vh - 40px);overflow:auto}
+body .chat-force .chat-h{font-weight:800;color:var(--muted)!important}
+body .chat-force .chat-room{position:relative;padding:9px 10px 9px 44px;border-radius:12px;transition:background .15s}
+body .chat-force .chat-room::before{content:"#";position:absolute;left:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:var(--green-soft);color:var(--green-deep)!important;font-weight:800}
+body .chat-force .chat-room.on{background:linear-gradient(120deg,var(--green-deep),#1E7B35)!important;color:#fff!important}
+body .chat-force .chat-room.on *{color:#fff!important}
+body .chat-force .chat-room.on::before{background:rgba(255,255,255,.2);color:#fff!important}
+body .chat-force .chat-main{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border-color:var(--line)}
+body .chat-force .chat-head{background:linear-gradient(120deg,var(--green-deep),#1E7B35);border:0}
+body .chat-force .chat-head,body .chat-force .chat-head *{color:#fff!important}
+body .chat-force .chat-head .btn{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.3)!important}
+body .chat-force .chat-log{height:calc(100vh - 260px);max-height:none;min-height:340px;background:radial-gradient(600px 300px at 100% 0,#FFF4EC 0,transparent 60%),#F7FAF6}
+body .chat-force .msg{max-width:78%;animation:adm-in .25s ease both}
+body .chat-force .msg .bubble{border-radius:16px 16px 16px 4px;padding:9px 13px;background:#fff!important;border:1px solid var(--line);box-shadow:0 6px 14px -12px rgba(0,0,0,.4)}
+body .chat-force .msg.mine .bubble{border-radius:16px 16px 4px 16px;background:linear-gradient(120deg,#F26B1D,#FF8A3D)!important;color:#fff!important;border:0}
+body .chat-force .msg.mine .bubble *{color:#fff!important}
+body .chat-force .msg .actions button{border-radius:999px!important;padding:3px 9px!important;box-shadow:0 4px 10px -8px rgba(0,0,0,.5)}
+body .chat-force .msg .reactions button{border-radius:999px!important}
+body .chat-force .chat-form{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;align-items:flex-end}
+body .chat-force .chat-form textarea{border-radius:14px!important;min-height:42px!important;max-height:160px}
+body .chat-force .chat-form .btn{border-radius:999px!important}
+.chat-emoji-btn{border:1.5px solid var(--line);background:#fff;border-radius:999px;width:38px;height:38px;font-size:1.1rem;cursor:pointer;flex:0 0 auto}
+.chat-emoji-pop{position:absolute;bottom:58px;left:12px;z-index:5;display:grid;grid-template-columns:repeat(8,32px);gap:4px;padding:8px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.chat-emoji-pop[hidden]{display:none}
+.chat-emoji-pop button{border:0;background:transparent;font-size:1.25rem;border-radius:8px;cursor:pointer;font-family:'Noto Color Emoji','Segoe UI Emoji','Apple Color Emoji',sans-serif}
+.chat-emoji-pop button:hover{background:var(--green-soft)}
+@media (max-width:860px){
+  body .chat.chat-force{grid-template-columns:1fr}
+  body .chat-force .chat-side{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding:8px}
+  body .chat-force .chat-side .chat-h,body .chat-force .chat-side .chat-new{display:none}
+  body .chat-force .chat-room{white-space:nowrap;flex:0 0 auto}
+  body .chat-force .chat-log{height:calc(100vh - 300px)}
+  body .chat-force .msg{max-width:90%}
+}
+
+/* Lot 38 : fenêtre du code identique à la page de confirmation (carreau centré, fond grisé et flouté). */
+.sx-modal{background:rgba(20,40,26,.45)!important;backdrop-filter:blur(5px)}
+.sx-box{max-width:420px!important;border-radius:22px!important;padding:26px 24px 22px!important;text-align:center;gap:8px!important}
+.sx-box::before{content:"🔐";display:grid;place-items:center;width:56px;height:56px;margin:0 auto 4px;border-radius:16px;font-size:1.6rem;background:linear-gradient(140deg,var(--green-soft),#fff)}
+.sx-box h2{font-size:1.35rem!important}
+.sx-code{font-size:1.7rem!important;letter-spacing:.4em!important;padding:12px!important}
+.sx-actions{justify-content:center!important;gap:10px!important;margin-top:8px}
+.sx-actions .btn{min-width:120px;justify-content:center}
+
+/* Lot 38 : réactions sous la bulle, comme WhatsApp (à droite pour mes messages). */
+body .chat-force .msg .reactions{margin-top:-6px;position:relative;z-index:1;padding:0 8px}
+body .chat-force .msg.mine .reactions{justify-content:flex-end}
+body .chat-force .msg .reactions button{background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 4px 10px -6px rgba(0,0,0,.35);font-size:12px!important;padding:1px 7px!important;line-height:1.5}
+body .chat-force .msg .reactions button.on{border-color:var(--green)!important;background:var(--green-soft)!important}
+body .chat-force .msg.mine .actions{justify-content:flex-end}
+body .chat-force .msg:not(.mine) .actions{justify-content:flex-start}
+
+/* Lot 40 : pages Événements, Prospection, Courriers, Newsletter (indicateurs et cartes). */
+.ev-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.ev-kpis .card{display:grid;gap:2px}.ev-kpis b{font-size:1.7rem;color:var(--green-deep)}
+.ev-h{margin:18px 0 10px;font-size:1.05rem}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.ev-card{display:grid;gap:8px;align-content:start}
+.ev-card.past{opacity:.75}
+.ev-card h3{margin:0;font-size:1.05rem}.ev-card p{margin:0}
+.ev-top{display:flex;gap:12px;align-items:center}
+.ev-date{display:grid;place-items:center;flex:0 0 58px;height:58px;border-radius:14px;background:linear-gradient(150deg,var(--orange),#FF8A3D);color:#fff;line-height:1}
+.ev-date b{font-size:1.4rem}.ev-date span{font-size:.68rem;text-transform:uppercase;font-weight:700}
+.ev-meta{display:flex;flex-wrap:wrap;gap:4px}
+.ev-fill{display:grid;gap:5px;text-decoration:none;color:var(--ink)}
+.ev-fill i{display:block;height:8px;border-radius:999px;background:var(--line);position:relative;overflow:hidden}
+.ev-fill i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);border-radius:inherit;background:linear-gradient(90deg,var(--green),#2C9A4B)}
+.ev-fill i.full::after{background:linear-gradient(90deg,var(--orange),#FF8A3D)}
+.ev-actions{display:flex;flex-wrap:wrap;gap:6px}
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi-strip a{display:grid;gap:2px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transition:transform .15s}
+.kpi-strip a:hover{transform:translateY(-2px)}
+.kpi-strip a[aria-current="page"]{border-color:var(--green);background:var(--green-soft)}
+.kpi-strip b{font-size:1.5rem;color:var(--green-deep)}.kpi-strip span{font-size:.8rem;color:var(--muted);font-weight:700}
+.nl-new{margin-bottom:14px}.nl-new>summary{list-style:none;display:inline-flex}.nl-new>summary::-webkit-details-marker{display:none}

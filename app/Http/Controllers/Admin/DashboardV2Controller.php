@@ -56,6 +56,12 @@ class DashboardV2Controller extends Controller
 
     {
 
+        // Un membre du comité n'a pas de tableau de bord : il arrive sur le pointage.
+        if (! $request->user()->canCoordinate()) {
+            return redirect()->route('admin.checkin.index');
+        }
+
+
         try {
 
             return response($this->build($request)->render());
@@ -90,7 +96,9 @@ class DashboardV2Controller extends Controller
 
         $isSuper = $isAdmin && $user->isSuperAdmin();
 
-        abort_unless($isAdmin || $user->territory_id, 404);
+        $visibleIds = $user->visibleTerritoryIds();
+
+        abort_unless($isAdmin || ! empty($visibleIds), 404);
 
 
 
@@ -98,7 +106,15 @@ class DashboardV2Controller extends Controller
 
         $days = in_array($days, [7, 30, 90], true) ? $days : 30;
 
-        $cityId = $isAdmin ? (int) $request->input('ville', 0) : (int) $user->territory_id;
+        $requestedCity = (int) $request->input('ville', 0);
+
+        // Perimetre d'une seule ville : on la fixe. Perimetre plus large : filtre libre dans ce perimetre.
+        $cityId = match (true) {
+            $isAdmin => $requestedCity,
+            count($visibleIds) === 1 => (int) $visibleIds[0],
+            $requestedCity > 0 && $user->canAccessTerritory($requestedCity) => $requestedCity,
+            default => 0,
+        };
 
 
 
@@ -188,7 +204,7 @@ class DashboardV2Controller extends Controller
 
         if (! $isAdmin) {
 
-            $territories = $territories->where('id', $user->territory_id)->values();
+            $territories = $territories->whereIn('id', $visibleIds)->values();
 
         }
 

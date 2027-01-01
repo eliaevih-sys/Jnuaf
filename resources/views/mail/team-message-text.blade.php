@@ -17,6 +17,6 @@ L’équipe de la JNUAF
 
 -- 
 
-Journée du Numérique au Féminin · team@jnuaf.org
+Journée du Numérique au Féminin · {{ config('jnuaf.team_email') }}
 
 @include('mail.partials.footer-text')

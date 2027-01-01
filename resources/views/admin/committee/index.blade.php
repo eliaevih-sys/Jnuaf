@@ -2,6 +2,7 @@
 @section('title', 'Candidatures comité')
 
 @section('content')
+@include('admin.partials.tabs', ['tabs' => [['admin.committee.index', 'admin.committee.*', 'Candidatures'], ['admin.grades.index', 'admin.grades.*', 'Grades & page Équipe']]])
 <div class="top"><div><h1>Candidatures au comité</h1><p class="muted" style="margin:0">{{ $applications->total() }} candidature(s)</p></div><a class="btn ghost" href="{{ route('admin.committee.export', request()->query()) }}">Exporter en CSV</a></div>
 
 <p><a class="btn" href="{{ route('admin.grades.index') }}">Grades du comit&eacute;</a></p>
@@ -23,6 +24,7 @@
   <button class="btn sm o" type="submit" name="status" value="accepted" data-bulk-confirm="Accepter {n} candidature(s) ? Un e-mail de d&eacute;cision sera envoy&eacute; &agrave; chaque personne." disabled>Accepter</button>
 
   <button class="btn sm ghost" type="submit" name="status" value="rejected" data-bulk-confirm="Refuser {n} candidature(s) ? Un e-mail de d&eacute;cision sera envoy&eacute; &agrave; chaque personne." disabled>Refuser</button>
+  <button class="btn sm danger" type="submit" formaction="{{ route('admin.committee.bulk-destroy') }}" data-bulk-confirm="Supprimer {n} candidature(s) ? Elles partent dans la corbeille (restaurables). Les candidatures liées à un compte actif sont ignorées." disabled>Supprimer</button>
 
 </form>
 

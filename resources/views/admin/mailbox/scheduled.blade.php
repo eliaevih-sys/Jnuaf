@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="top">
-  <div><h1>Messages programmés</h1><p class="muted" style="margin:0">Envois différés depuis team@jnuaf.org (heure : {{ $timezone }}).</p></div>
+  <div><h1>Messages programmés</h1><p class="muted" style="margin:0">Envois différés depuis {{ config('jnuaf.team_email') }} (heure : {{ $timezone }}).</p></div>
   <a class="btn" href="{{ route('admin.mailbox.compose') }}">Nouveau message</a>
 </div>
 

@@ -112,9 +112,50 @@ class AccountLoginController extends Controller
 
 
 
-        return redirect()->route('account.show')->with('sent', true);
+        if (! $user) {
+            $this->sendOtherSpaces($email);
+        }
 
-    }public function passwordForm(string $token): View|RedirectResponse
+        // Réponse identique dans tous les cas : on ne révèle jamais si une adresse est connue.
+        return redirect()->route('account.show')->with('sent', true);
+    }
+
+    /**
+     * « Mon espace » pour les personnes sans compte du comité : participant·e (nouveau lien personnel,
+     * l'ancien devient invalide) ou partenaire (nouveau lien vers son espace sécurisé). 3 demandes par heure et par adresse.
+     */
+    private function sendOtherSpaces(string $email): void
+    {
+        $key = 'mon-espace:'.hash('sha256', $email);
+        if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($key, 3)) {
+            return;
+        }
+        \Illuminate\Support\Facades\RateLimiter::hit($key, 3600);
+
+        try {
+            $registration = \App\Models\Registration::whereRaw('lower(email) = ?', [$email])
+                ->whereNull('anonymized_at')->where('status', '!=', 'cancelled')->latest()->first();
+            if ($registration) {
+                // Nouveau lien personnel (l'ancien devient invalide), envoyé dans un message dédié « Mon espace ».
+                $token = \Illuminate\Support\Str::random(48);
+                $registration->forceFill(['manage_token_hash' => \App\Models\Registration::hashToken($token)])->save();
+                Mail::to($registration->email)->send(new \App\Mail\ParticipantSpaceLinkMail($registration, route('registration.manage', $token)));
+            }
+        } catch (\Throwable $e) {
+            report($e);
+        }
+        try {
+            $share = \App\Models\PartnerShare::whereRaw('lower(email) = ?', [$email])
+                ->where('status', 'active')->where('expires_at', '>', now())->latest('invited_at')->first();
+            if ($share) {
+                app(\App\Services\PartnerPortalService::class)->sendInvitation($share);
+            }
+        } catch (\Throwable $e) {
+            report($e);
+        }
+    }
+
+    public function passwordForm(string $token): View|RedirectResponse
 
     {
 
